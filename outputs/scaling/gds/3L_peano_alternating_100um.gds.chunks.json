@@ -1,0 +1,9 @@
+{
+  "original_file": "3L_peano_alternating_100um.gds",
+  "original_size": 73942108,
+  "sha256": "b598772d643f9162b91625622fa46d9c6cc2de80dc52374c9efb8dace84e7e66",
+  "compression": "gzip",
+  "parts": [
+    "3L_peano_alternating_100um.gds.gz.part000"
+  ]
+}

@@ -24,6 +24,11 @@ class SurrogateResult:
     r_series_ohm: float
     footprint_area_um2: float
     density_ff_per_um2: float
+    num_layers: int = 1
+
+    @property
+    def density_per_layer_ff_per_um2(self) -> float:
+        return self.density_ff_per_um2 / max(1, self.num_layers)
 
     @property
     def lat_frac(self) -> float:
@@ -188,4 +193,5 @@ def evaluate_surrogate(layout: CapacitorLayout, stackup: StackupConfig) -> Surro
         r_series_ohm=r_series,
         footprint_area_um2=fp_area,
         density_ff_per_um2=c_total / fp_area,
+        num_layers=layout.num_layers,
     )

@@ -39,3 +39,4 @@ def apply_style(ax: Axes) -> None:
         spine.set_linewidth(2.0)
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
+

@@ -1,0 +1,5 @@
+# Large GDSII files (reconstructed via gds_chunks.py restore)
+outputs/scaling/gds/3L_cross_alternating_100um.gds
+outputs/scaling/gds/3L_hilbert_alternating_100um.gds
+outputs/scaling/gds/3L_peano_alternating_100um.gds
+outputs/scaling/gds/3L_voxel_woven_100um.gds

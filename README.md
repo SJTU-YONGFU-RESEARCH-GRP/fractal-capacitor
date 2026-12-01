@@ -53,6 +53,9 @@ cd fractal-capacitor
 python3 -m venv venv
 source venv/bin/activate
 pip install -e ".[gds,dev]"
+
+# Reconstruct large (>= 25 MB) GDSII files from checked-in chunks
+python3 .agents/skills/capacitor/scripts/gds_chunks.py restore outputs
 ```
 
 ### 2. Run the 1–3 layer exploration
@@ -89,13 +92,23 @@ print(f"DRC passed: {drc_result.passed}, C_total: {surr.c_total_ff:.2f} fF, Dens
 
 ## Agent skill (`capacitor`)
 
-This repository includes an agent skill at [.agents/skills/capacitor/SKILL.md](.agents/skills/capacitor/SKILL.md) for generating new 1-to-3-layer fractal or algorithmic MOM capacitor designs, verifying DRC and 3D connectivity, evaluating analytical surrogate and EM solver backends (`openEMS`, `DeviceCAD`), rendering KLayout GDS-to-PNG images, and running the regression suite.
+This repository includes an agent skill at [.agents/skills/capacitor/SKILL.md](.agents/skills/capacitor/SKILL.md) for developing new 1-to-3-layer fractal or algorithmic MOM capacitor designs targeting higher capacitance density per layer ($\text{density}/L$), verifying DRC and 3D connectivity, evaluating analytical surrogate and EM solver backends (`openEMS`, `DeviceCAD`), rendering KLayout GDS-to-PNG images, and running the regression suite.
 
 Run the bundled pipeline script for a single topology:
 
 ```bash
 PYTHONPATH=src python3 .agents/skills/capacitor/scripts/run_capacitor_pipeline.py \
   --topology hilbert_alternating --layers 3 --stackup freepdk45_m1_m3 --dry-run
+```
+
+Large GDSII files ($\ge 25\ \text{MB}$) are kept intact locally and listed in [.gitignore](.gitignore), while compressed $\le 10\ \text{MB}$ chunks (`*.gds.gz.partNNN` + `*.gds.chunks.json`) are checked into git. Use [gds_chunks.py](.agents/skills/capacitor/scripts/gds_chunks.py) to split or restore them:
+
+```bash
+# Split large .gds files into git-friendly chunks and add originals to .gitignore
+python3 .agents/skills/capacitor/scripts/gds_chunks.py split outputs --untrack
+
+# Restore original .gds files with SHA-256 verification in a new workspace
+python3 .agents/skills/capacitor/scripts/gds_chunks.py restore outputs
 ```
 
 ## Evaluation and baselines
@@ -121,7 +134,10 @@ Full size-scaling tables (10×10 µm through 100×100 µm on `freepdk45_m1_m3`) 
 fractal-capacitor/
 ├── .agents/skills/capacitor/
 │   ├── SKILL.md
-│   └── scripts/run_capacitor_pipeline.py
+│   └── scripts/
+│       ├── gds_chunks.py
+│       └── run_capacitor_pipeline.py
+├── .gitignore
 ├── pyproject.toml
 ├── LICENSE
 ├── README.md

@@ -1,0 +1,9 @@
+{
+  "original_file": "3L_cross_alternating_100um.gds",
+  "original_size": 36495964,
+  "sha256": "c6ee968c5129e6674135fc8c6e4883400d13d750c5971a566e066dc3254cf327",
+  "compression": "gzip",
+  "parts": [
+    "3L_cross_alternating_100um.gds.gz.part000"
+  ]
+}

@@ -15,24 +15,35 @@
   - [Target Footprint: 35×35 µm](#target-footprint-3535-µm)
   - [Target Footprint: 50×50 µm](#target-footprint-5050-µm)
   - [Target Footprint: 100×100 µm](#target-footprint-100100-µm)
-- [3. KLayout GDSII Layout Visualizations (100×100 µm)](#3-klayout-gdsii-layout-visualizations-100100-µm)
-  - [1L `fingers_aligned` (100×100 µm)](#1l-fingers_aligned-100100-µm)
-  - [2L `fingers_aligned` (100×100 µm)](#2l-fingers_aligned-100100-µm)
-  - [3L `fingers_aligned` (100×100 µm)](#3l-fingers_aligned-100100-µm)
-  - [3L `fingers_alternating` (100×100 µm)](#3l-fingers_alternating-100100-µm)
-  - [3L `fingers_staggered` (100×100 µm)](#3l-fingers_staggered-100100-µm)
-  - [3L `cross_alternating` (100×100 µm)](#3l-cross_alternating-100100-µm)
-  - [3L `peano_alternating` (100×100 µm)](#3l-peano_alternating-100100-µm)
-  - [3L `hilbert_alternating` (100×100 µm)](#3l-hilbert_alternating-100100-µm)
-  - [3L `voxel_woven` (100×100 µm)](#3l-voxel_woven-100100-µm)
+- [3. KLayout GDSII Layout Visualizations (20×20 µm)](#3-klayout-gdsii-layout-visualizations-2020-µm)
+  - [1L `fingers_aligned` (20×20 µm)](#1l-fingers_aligned-2020-µm)
+  - [2L `fingers_aligned` (20×20 µm)](#2l-fingers_aligned-2020-µm)
+  - [3L `fingers_aligned` (20×20 µm)](#3l-fingers_aligned-2020-µm)
+  - [3L `fingers_alternating` (20×20 µm)](#3l-fingers_alternating-2020-µm)
+  - [3L `fingers_staggered` (20×20 µm)](#3l-fingers_staggered-2020-µm)
+  - [3L `cross_alternating` (20×20 µm)](#3l-cross_alternating-2020-µm)
+  - [3L `peano_alternating` (20×20 µm)](#3l-peano_alternating-2020-µm)
+  - [3L `hilbert_alternating` (20×20 µm)](#3l-hilbert_alternating-2020-µm)
+  - [3L `voxel_woven` (20×20 µm)](#3l-voxel_woven-2020-µm)
 
 ---
 
 ## 1. Capacitance Density & Scaling Plots
 
-![Capacitance Density and Total Capacitance vs Size](outputs/scaling/scaling_density_and_ctotal.png)
+### Capacitance Density vs. Footprint Size
+![Capacitance Density vs. Footprint Size](outputs/scaling/scaling_density_vs_size.svg)
 
-![3L Capacitance Component Breakdown at 10x10 and 50x50 um](outputs/scaling/scaling_breakdown_10_vs_50um.png)
+### Per-Layer Capacitance Density vs. Footprint Size
+![Per-Layer Capacitance Density vs. Footprint Size](outputs/scaling/scaling_density_per_layer_vs_size.svg)
+
+### Total Capacitance vs. Footprint Size (Log-Log)
+![Total Capacitance vs. Footprint Size (Log-Log)](outputs/scaling/scaling_ctotal_vs_size.svg)
+
+### 3L Component Breakdown at 10×10 µm
+![3L Component Breakdown at 10×10 µm](outputs/scaling/scaling_breakdown_10um.svg)
+
+### 3L Component Breakdown at 100×100 µm
+![3L Component Breakdown at 100×100 µm](outputs/scaling/scaling_breakdown_100um.svg)
 
 ### Key Scaling Observations
 1. **Asymptotic Density Convergence**: As footprint size increases from $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$, busbar/perimeter rail area overhead shrinks relative to the active core, causing capacitance density ($C_{\text{total}} / A$) to converge upward toward each topology's asymptotic limit.
@@ -47,103 +58,103 @@
 
 ### Target Footprint: 10×10 µm
 
-| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
-| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1L | `fingers_aligned` | 99.5 | 51.10 | **0.514** | 87.2% | 0.0% | 12.8% | 1.46 | 426.3 |
-| 2L | `fingers_aligned` | 100.1 | 97.30 | **0.972** | 82.2% | 0.0% | 17.8% | 0.72 | 456.1 |
-| 3L | `fingers_alternating` | 100.1 | 162.07 | **1.619** | 73.3% | 11.2% | 15.5% | 0.51 | 386.3 |
-| 3L | `fingers_aligned` | 100.1 | 149.88 | **1.497** | 81.0% | 0.0% | 19.0% | 0.51 | 413.0 |
-| 3L | `fingers_staggered` | 100.8 | 147.63 | **1.465** | 82.3% | 0.0% | 17.7% | 0.52 | 417.1 |
-| 3L | `cross_alternating` | 116.3 | 84.19 | **0.724** | 44.0% | 28.2% | 27.8% | 0.05 | 8383.9 |
-| 3L | `peano_alternating` | 113.7 | 80.67 | **0.709** | 46.7% | 22.0% | 31.3% | 0.03 | 14218.0 |
-| 3L | `hilbert_alternating` | 95.4 | 63.96 | **0.671** | 48.8% | 22.8% | 28.4% | 0.03 | 15541.1 |
-| 3L | `voxel_woven` | 90.6 | 60.32 | **0.666** | 71.2% | 4.0% | 24.9% | 0.02 | 28583.3 |
+| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
+| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1L | `fingers_aligned` | 99.5 | 51.10 | **0.514** | 0.514 | 87.2% | 0.0% | 12.8% | 1.46 | 426.3 |
+| 2L | `fingers_aligned` | 100.1 | 97.30 | **0.972** | 0.486 | 82.2% | 0.0% | 17.8% | 0.72 | 456.1 |
+| 3L | `fingers_alternating` | 100.1 | 162.07 | **1.619** | 0.540 | 73.3% | 11.2% | 15.5% | 0.51 | 386.3 |
+| 3L | `fingers_aligned` | 100.1 | 149.88 | **1.497** | 0.499 | 81.0% | 0.0% | 19.0% | 0.51 | 413.0 |
+| 3L | `fingers_staggered` | 100.8 | 147.63 | **1.465** | 0.488 | 82.3% | 0.0% | 17.7% | 0.52 | 417.1 |
+| 3L | `cross_alternating` | 116.3 | 84.19 | **0.724** | 0.241 | 44.0% | 28.2% | 27.8% | 0.05 | 8383.9 |
+| 3L | `peano_alternating` | 113.7 | 80.67 | **0.709** | 0.236 | 46.7% | 22.0% | 31.3% | 0.03 | 14218.0 |
+| 3L | `hilbert_alternating` | 95.4 | 63.96 | **0.671** | 0.224 | 48.8% | 22.8% | 28.4% | 0.03 | 15541.1 |
+| 3L | `voxel_woven` | 90.6 | 60.32 | **0.666** | 0.222 | 71.2% | 4.0% | 24.9% | 0.02 | 28583.3 |
 
 ### Target Footprint: 20×20 µm
 
-| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
-| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1L | `fingers_aligned` | 399.1 | 210.85 | **0.528** | 87.1% | 0.0% | 12.9% | 1.50 | 100.8 |
-| 2L | `fingers_aligned` | 399.0 | 399.52 | **1.001** | 82.1% | 0.0% | 17.9% | 0.72 | 110.3 |
-| 3L | `fingers_alternating` | 399.0 | 669.61 | **1.678** | 73.5% | 10.9% | 15.6% | 0.49 | 96.6 |
-| 3L | `fingers_aligned` | 399.0 | 615.41 | **1.542** | 81.0% | 0.0% | 19.0% | 0.50 | 104.5 |
-| 3L | `fingers_staggered` | 400.4 | 605.30 | **1.512** | 82.3% | 0.0% | 17.7% | 0.50 | 106.1 |
-| 3L | `cross_alternating` | 385.3 | 290.28 | **0.753** | 44.9% | 27.3% | 27.8% | 0.02 | 6555.6 |
-| 3L | `peano_alternating` | 405.4 | 298.78 | **0.737** | 47.4% | 21.3% | 31.2% | 0.01 | 11376.9 |
-| 3L | `hilbert_alternating` | 377.5 | 264.47 | **0.701** | 49.6% | 22.1% | 28.3% | 0.01 | 11854.2 |
-| 3L | `voxel_woven` | 420.6 | 292.51 | **0.695** | 71.2% | 3.8% | 24.9% | 0.01 | 15626.0 |
+| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
+| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1L | `fingers_aligned` | 399.1 | 210.85 | **0.528** | 0.528 | 87.1% | 0.0% | 12.9% | 1.50 | 100.8 |
+| 2L | `fingers_aligned` | 399.0 | 399.52 | **1.001** | 0.501 | 82.1% | 0.0% | 17.9% | 0.72 | 110.3 |
+| 3L | `fingers_alternating` | 399.0 | 669.61 | **1.678** | 0.559 | 73.5% | 10.9% | 15.6% | 0.49 | 96.6 |
+| 3L | `fingers_aligned` | 399.0 | 615.41 | **1.542** | 0.514 | 81.0% | 0.0% | 19.0% | 0.50 | 104.5 |
+| 3L | `fingers_staggered` | 400.4 | 605.30 | **1.512** | 0.504 | 82.3% | 0.0% | 17.7% | 0.50 | 106.1 |
+| 3L | `cross_alternating` | 385.3 | 290.28 | **0.753** | 0.251 | 44.9% | 27.3% | 27.8% | 0.02 | 6555.6 |
+| 3L | `peano_alternating` | 405.4 | 298.78 | **0.737** | 0.246 | 47.4% | 21.3% | 31.2% | 0.01 | 11376.9 |
+| 3L | `hilbert_alternating` | 377.5 | 264.47 | **0.701** | 0.234 | 49.6% | 22.1% | 28.3% | 0.01 | 11854.2 |
+| 3L | `voxel_woven` | 420.6 | 292.51 | **0.695** | 0.232 | 71.2% | 3.8% | 24.9% | 0.01 | 15626.0 |
 
 ### Target Footprint: 35×35 µm
 
-| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
-| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1L | `fingers_aligned` | 1226.2 | 655.51 | **0.535** | 87.1% | 0.0% | 12.9% | 1.51 | 32.1 |
-| 2L | `fingers_aligned` | 1222.6 | 1239.71 | **1.014** | 82.1% | 0.0% | 17.9% | 0.72 | 35.5 |
-| 3L | `fingers_alternating` | 1222.6 | 2086.64 | **1.707** | 73.6% | 10.8% | 15.6% | 0.48 | 31.5 |
-| 3L | `fingers_aligned` | 1222.6 | 1909.59 | **1.562** | 81.0% | 0.0% | 19.0% | 0.49 | 34.3 |
-| 3L | `fingers_staggered` | 1225.0 | 1877.06 | **1.532** | 82.4% | 0.0% | 17.6% | 0.49 | 34.9 |
-| 3L | `cross_alternating` | 1291.0 | 972.70 | **0.753** | 44.9% | 27.3% | 27.8% | 0.02 | 1956.4 |
-| 3L | `peano_alternating` | 1144.4 | 843.54 | **0.737** | 47.4% | 21.3% | 31.2% | 0.01 | 4029.6 |
-| 3L | `hilbert_alternating` | 1250.5 | 876.11 | **0.701** | 49.6% | 22.1% | 28.3% | 0.01 | 3578.5 |
-| 3L | `voxel_woven` | 1204.9 | 837.87 | **0.695** | 71.2% | 3.8% | 24.9% | 0.01 | 5455.2 |
+| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
+| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1L | `fingers_aligned` | 1226.2 | 655.51 | **0.535** | 0.535 | 87.1% | 0.0% | 12.9% | 1.51 | 32.1 |
+| 2L | `fingers_aligned` | 1222.6 | 1239.71 | **1.014** | 0.507 | 82.1% | 0.0% | 17.9% | 0.72 | 35.5 |
+| 3L | `fingers_alternating` | 1222.6 | 2086.64 | **1.707** | 0.569 | 73.6% | 10.8% | 15.6% | 0.48 | 31.5 |
+| 3L | `fingers_aligned` | 1222.6 | 1909.59 | **1.562** | 0.521 | 81.0% | 0.0% | 19.0% | 0.49 | 34.3 |
+| 3L | `fingers_staggered` | 1225.0 | 1877.06 | **1.532** | 0.511 | 82.4% | 0.0% | 17.6% | 0.49 | 34.9 |
+| 3L | `cross_alternating` | 1291.0 | 972.70 | **0.753** | 0.251 | 44.9% | 27.3% | 27.8% | 0.02 | 1956.4 |
+| 3L | `peano_alternating` | 1144.4 | 843.54 | **0.737** | 0.246 | 47.4% | 21.3% | 31.2% | 0.01 | 4029.6 |
+| 3L | `hilbert_alternating` | 1250.5 | 876.11 | **0.701** | 0.234 | 49.6% | 22.1% | 28.3% | 0.01 | 3578.5 |
+| 3L | `voxel_woven` | 1204.9 | 837.87 | **0.695** | 0.232 | 71.2% | 3.8% | 24.9% | 0.01 | 5455.2 |
 
 ### Target Footprint: 50×50 µm
 
-| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
-| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1L | `fingers_aligned` | 2499.3 | 1342.30 | **0.537** | 87.1% | 0.0% | 12.9% | 1.52 | 15.6 |
-| 2L | `fingers_aligned` | 2502.5 | 2550.46 | **1.019** | 82.1% | 0.0% | 17.9% | 0.72 | 17.3 |
-| 3L | `fingers_alternating` | 2502.5 | 4298.28 | **1.718** | 73.7% | 10.7% | 15.6% | 0.48 | 15.4 |
-| 3L | `fingers_aligned` | 2502.5 | 3928.58 | **1.570** | 80.9% | 0.0% | 19.1% | 0.48 | 16.8 |
-| 3L | `fingers_staggered` | 2506.0 | 3860.71 | **1.541** | 82.4% | 0.0% | 17.6% | 0.48 | 17.1 |
-| 3L | `cross_alternating` | 2634.7 | 1985.10 | **0.753** | 44.9% | 27.3% | 27.8% | 0.02 | 958.6 |
-| 3L | `peano_alternating` | 2335.6 | 1721.52 | **0.737** | 47.4% | 21.3% | 31.2% | 0.01 | 1974.5 |
-| 3L | `hilbert_alternating` | 2552.0 | 1787.98 | **0.701** | 49.6% | 22.1% | 28.3% | 0.01 | 1753.4 |
-| 3L | `voxel_woven` | 2458.9 | 1709.94 | **0.695** | 71.2% | 3.8% | 24.9% | 0.01 | 2673.1 |
+| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
+| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1L | `fingers_aligned` | 2499.3 | 1342.30 | **0.537** | 0.537 | 87.1% | 0.0% | 12.9% | 1.52 | 15.6 |
+| 2L | `fingers_aligned` | 2502.5 | 2550.46 | **1.019** | 0.510 | 82.1% | 0.0% | 17.9% | 0.72 | 17.3 |
+| 3L | `fingers_alternating` | 2502.5 | 4298.28 | **1.718** | 0.573 | 73.7% | 10.7% | 15.6% | 0.48 | 15.4 |
+| 3L | `fingers_aligned` | 2502.5 | 3928.58 | **1.570** | 0.523 | 80.9% | 0.0% | 19.1% | 0.48 | 16.8 |
+| 3L | `fingers_staggered` | 2506.0 | 3860.71 | **1.541** | 0.514 | 82.4% | 0.0% | 17.6% | 0.48 | 17.1 |
+| 3L | `cross_alternating` | 2634.7 | 1985.10 | **0.753** | 0.251 | 44.9% | 27.3% | 27.8% | 0.02 | 958.6 |
+| 3L | `peano_alternating` | 2335.6 | 1721.52 | **0.737** | 0.246 | 47.4% | 21.3% | 31.2% | 0.01 | 1974.5 |
+| 3L | `hilbert_alternating` | 2552.0 | 1787.98 | **0.701** | 0.234 | 49.6% | 22.1% | 28.3% | 0.01 | 1753.4 |
+| 3L | `voxel_woven` | 2458.9 | 1709.94 | **0.695** | 0.232 | 71.2% | 3.8% | 24.9% | 0.01 | 2673.1 |
 
 ### Target Footprint: 100×100 µm
 
-| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
-| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1L | `fingers_aligned` | 10003.5 | 5402.11 | **0.540** | 87.1% | 0.0% | 12.9% | 1.53 | 3.9 |
-| 2L | `fingers_aligned` | 10003.0 | 10254.53 | **1.025** | 82.1% | 0.0% | 17.9% | 0.72 | 4.3 |
-| 3L | `fingers_alternating` | 10003.0 | 17303.17 | **1.730** | 73.7% | 10.6% | 15.6% | 0.48 | 3.9 |
-| 3L | `fingers_aligned` | 10003.0 | 15795.37 | **1.579** | 80.9% | 0.0% | 19.1% | 0.48 | 4.2 |
-| 3L | `fingers_staggered` | 10010.0 | 15651.31 | **1.564** | 81.7% | 0.0% | 18.3% | 0.48 | 4.3 |
-| 3L | `cross_alternating` | 10538.7 | 7940.41 | **0.753** | 44.9% | 27.3% | 27.8% | 0.02 | 239.7 |
-| 3L | `peano_alternating` | 9342.3 | 6886.06 | **0.737** | 47.4% | 21.3% | 31.2% | 0.01 | 493.6 |
-| 3L | `hilbert_alternating` | 10208.0 | 7151.92 | **0.701** | 49.6% | 22.1% | 28.3% | 0.01 | 438.4 |
-| 3L | `voxel_woven` | 9835.6 | 6839.78 | **0.695** | 71.2% | 3.8% | 24.9% | 0.01 | 668.3 |
+| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
+| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1L | `fingers_aligned` | 10003.5 | 5402.11 | **0.540** | 0.540 | 87.1% | 0.0% | 12.9% | 1.53 | 3.9 |
+| 2L | `fingers_aligned` | 10003.0 | 10254.53 | **1.025** | 0.513 | 82.1% | 0.0% | 17.9% | 0.72 | 4.3 |
+| 3L | `fingers_alternating` | 10003.0 | 17303.17 | **1.730** | 0.577 | 73.7% | 10.6% | 15.6% | 0.48 | 3.9 |
+| 3L | `fingers_aligned` | 10003.0 | 15795.37 | **1.579** | 0.526 | 80.9% | 0.0% | 19.1% | 0.48 | 4.2 |
+| 3L | `fingers_staggered` | 10010.0 | 15651.31 | **1.564** | 0.521 | 81.7% | 0.0% | 18.3% | 0.48 | 4.3 |
+| 3L | `cross_alternating` | 10538.7 | 7940.41 | **0.753** | 0.251 | 44.9% | 27.3% | 27.8% | 0.02 | 239.7 |
+| 3L | `peano_alternating` | 9342.3 | 6886.06 | **0.737** | 0.246 | 47.4% | 21.3% | 31.2% | 0.01 | 493.6 |
+| 3L | `hilbert_alternating` | 10208.0 | 7151.92 | **0.701** | 0.234 | 49.6% | 22.1% | 28.3% | 0.01 | 438.4 |
+| 3L | `voxel_woven` | 9835.6 | 6839.78 | **0.695** | 0.232 | 71.2% | 3.8% | 24.9% | 0.01 | 668.3 |
 
 ---
 
-## 3. KLayout GDSII Layout Visualizations (100×100 µm)
+## 3. KLayout GDSII Layout Visualizations (20×20 µm)
 
-Rendered directly from exported 100×100 µm GDSII files using headless KLayout (`M1` blue, `M2` green, `M3` red, `Vias` orange):
+Rendered directly from exported 20×20 µm GDSII files using headless KLayout (`M1` blue, `M2` green, `M3` red, `Vias` orange):
 
-### 1L `fingers_aligned` (100×100 µm)
-![1L `fingers_aligned` (100×100 µm)](outputs/scaling/images/1L_fingers_aligned_100um.png)
+### 1L `fingers_aligned` (20×20 µm)
+![1L `fingers_aligned` (20×20 µm)](outputs/scaling/images/1L_fingers_aligned_20um.png)
 
-### 2L `fingers_aligned` (100×100 µm)
-![2L `fingers_aligned` (100×100 µm)](outputs/scaling/images/2L_fingers_aligned_100um.png)
+### 2L `fingers_aligned` (20×20 µm)
+![2L `fingers_aligned` (20×20 µm)](outputs/scaling/images/2L_fingers_aligned_20um.png)
 
-### 3L `fingers_aligned` (100×100 µm)
-![3L `fingers_aligned` (100×100 µm)](outputs/scaling/images/3L_fingers_aligned_100um.png)
+### 3L `fingers_aligned` (20×20 µm)
+![3L `fingers_aligned` (20×20 µm)](outputs/scaling/images/3L_fingers_aligned_20um.png)
 
-### 3L `fingers_alternating` (100×100 µm)
-![3L `fingers_alternating` (100×100 µm)](outputs/scaling/images/3L_fingers_alternating_100um.png)
+### 3L `fingers_alternating` (20×20 µm)
+![3L `fingers_alternating` (20×20 µm)](outputs/scaling/images/3L_fingers_alternating_20um.png)
 
-### 3L `fingers_staggered` (100×100 µm)
-![3L `fingers_staggered` (100×100 µm)](outputs/scaling/images/3L_fingers_staggered_100um.png)
+### 3L `fingers_staggered` (20×20 µm)
+![3L `fingers_staggered` (20×20 µm)](outputs/scaling/images/3L_fingers_staggered_20um.png)
 
-### 3L `cross_alternating` (100×100 µm)
-![3L `cross_alternating` (100×100 µm)](outputs/scaling/images/3L_cross_alternating_100um.png)
+### 3L `cross_alternating` (20×20 µm)
+![3L `cross_alternating` (20×20 µm)](outputs/scaling/images/3L_cross_alternating_20um.png)
 
-### 3L `peano_alternating` (100×100 µm)
-![3L `peano_alternating` (100×100 µm)](outputs/scaling/images/3L_peano_alternating_100um.png)
+### 3L `peano_alternating` (20×20 µm)
+![3L `peano_alternating` (20×20 µm)](outputs/scaling/images/3L_peano_alternating_20um.png)
 
-### 3L `hilbert_alternating` (100×100 µm)
-![3L `hilbert_alternating` (100×100 µm)](outputs/scaling/images/3L_hilbert_alternating_100um.png)
+### 3L `hilbert_alternating` (20×20 µm)
+![3L `hilbert_alternating` (20×20 µm)](outputs/scaling/images/3L_hilbert_alternating_20um.png)
 
-### 3L `voxel_woven` (100×100 µm)
-![3L `voxel_woven` (100×100 µm)](outputs/scaling/images/3L_voxel_woven_100um.png)
+### 3L `voxel_woven` (20×20 µm)
+![3L `voxel_woven` (20×20 µm)](outputs/scaling/images/3L_voxel_woven_20um.png)

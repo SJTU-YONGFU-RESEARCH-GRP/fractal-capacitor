@@ -1,0 +1,9 @@
+{
+  "original_file": "3L_hilbert_alternating_100um.gds",
+  "original_size": 61416030,
+  "sha256": "dac7a140e8eff43b8742e10d9ad5199042e810efb69646df11a1e4a5b390551a",
+  "compression": "gzip",
+  "parts": [
+    "3L_hilbert_alternating_100um.gds.gz.part000"
+  ]
+}

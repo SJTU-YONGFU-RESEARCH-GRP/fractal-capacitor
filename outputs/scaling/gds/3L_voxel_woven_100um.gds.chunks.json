@@ -1,0 +1,9 @@
+{
+  "original_file": "3L_voxel_woven_100um.gds",
+  "original_size": 62390870,
+  "sha256": "5aa9b6d6a55ad0d0da32cb26978e14225edb025fc6d473ecb1b8ca7c7850144f",
+  "compression": "gzip",
+  "parts": [
+    "3L_voxel_woven_100um.gds.gz.part000"
+  ]
+}

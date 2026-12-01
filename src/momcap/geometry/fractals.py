@@ -214,9 +214,9 @@ def generate_hilbert_mom(
     add_vias: bool = True,
     name: str | None = None,
 ) -> CapacitorLayout:
-    """Generate a 1-to-3-layer Hilbert space-filling fractal MOM capacitor (order 1..4)."""
-    if not (1 <= order <= 4):
-        raise ValueError(f"Hilbert order must be in [1, 4], got {order}")
+    """Generate a 1-to-3-layer Hilbert space-filling fractal MOM capacitor (order 1..6)."""
+    if not (1 <= order <= 6):
+        raise ValueError(f"Hilbert order must be in [1, 6], got {order}")
     n = 2**order
     pts = [_hilbert_d2xy(n, d) for d in range(n * n)]
     base_2d = _build_complementary_curve_layer(pts, n)
@@ -237,9 +237,9 @@ def generate_peano_mom(
     add_vias: bool = True,
     name: str | None = None,
 ) -> CapacitorLayout:
-    """Generate a 1-to-3-layer Peano space-filling fractal MOM capacitor (order 1..3)."""
-    if not (1 <= order <= 3):
-        raise ValueError(f"Peano order must be in [1, 3], got {order}")
+    """Generate a 1-to-3-layer Peano space-filling fractal MOM capacitor (order 1..4)."""
+    if not (1 <= order <= 4):
+        raise ValueError(f"Peano order must be in [1, 4], got {order}")
     n = 3**order
     pts = _peano_points(order)
     base_2d = _build_complementary_curve_layer(pts, n)
@@ -260,13 +260,13 @@ def generate_cross_fractal_mom(
     add_vias: bool = True,
     name: str | None = None,
 ) -> CapacitorLayout:
-    """Generate a 1-to-3-layer recursive Cross-Fractal (Samavati-style) MOM capacitor (depth 1..3).
+    """Generate a 1-to-3-layer recursive Cross-Fractal (Samavati-style) MOM capacitor (depth 1..5).
 
     Constructs a recursive H/cross tree for '+' rooted at the bottom busbar, and fills
     all non-adjacent complement cells from the top '-' busbar.
     """
-    if not (1 <= depth <= 3):
-        raise ValueError(f"Cross-fractal depth must be in [1, 3], got {depth}")
+    if not (1 <= depth <= 5):
+        raise ValueError(f"Cross-fractal depth must be in [1, 5], got {depth}")
 
     # Grid size scales as 4 * 2^depth + 1 so each recursion level halves cleanly with >= 1-cell gap
     m = 4 * (2**depth) + 1

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import argparse
+import json
 import math
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import matplotlib
@@ -202,12 +204,40 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
     ax.set_ylabel("Capacitance Density (fF/um2)", fontsize=LABEL_SIZE)
     ax.set_title("FreePDK45 M1-M3: Capacitance Density vs. Capacitor Size", fontsize=TITLE_SIZE)
     ax.set_xticks(TARGET_SIZES_UM)
-    ax.legend(fontsize=8, ncol=2, loc="center right")
+    ax.legend(fontsize=12, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=True)
     fig.tight_layout()
     p1 = out_dir / "scaling_density_vs_size.svg"
-    fig.savefig(p1, format="svg")
+    fig.savefig(p1, format="svg", bbox_inches="tight")
     plt.close(fig)
     figures.append(("Capacitance Density vs. Footprint Size", p1))
+
+    # 1b. Per-Layer Normalized Capacitance Density vs. Size
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    for (nl, topo), label, color, ls, marker in series_spec:
+        sub = sorted([r for r in rows if r.num_layers == nl and r.topology == topo], key=lambda x: x.target_um)
+        if not sub:
+            continue
+        ax.plot(
+            [r.target_um for r in sub],
+            [r.surr.density_ff_per_um2 / r.num_layers for r in sub],
+            label=label,
+            color=color,
+            linestyle=ls,
+            marker=marker,
+            linewidth=LINEWIDTH_SECONDARY,
+            markersize=7,
+        )
+    apply_style(ax)
+    ax.set_xlabel("Target Square Dimension L (um)", fontsize=LABEL_SIZE)
+    ax.set_ylabel("Capacitance Density / Layer (fF/um2/L)", fontsize=LABEL_SIZE)
+    ax.set_title("FreePDK45 M1-M3: Per-Layer Capacitance Density vs. Size", fontsize=TITLE_SIZE)
+    ax.set_xticks(TARGET_SIZES_UM)
+    ax.legend(fontsize=12, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=True)
+    fig.tight_layout()
+    p1b = out_dir / "scaling_density_per_layer_vs_size.svg"
+    fig.savefig(p1b, format="svg", bbox_inches="tight")
+    plt.close(fig)
+    figures.append(("Per-Layer Capacitance Density vs. Footprint Size", p1b))
 
     # 2. Total Capacitance vs. Size (log-log)
     fig, ax = plt.subplots(figsize=FIGSIZE)
@@ -230,10 +260,10 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
     ax.set_xlabel("Target Square Dimension L (um)", fontsize=LABEL_SIZE)
     ax.set_ylabel("Total Capacitance (fF)", fontsize=LABEL_SIZE)
     ax.set_title("Total Capacitance Scaling (10x10 to 100x100 um2)", fontsize=TITLE_SIZE)
-    ax.legend(fontsize=8, ncol=2, loc="upper left")
+    ax.legend(fontsize=12, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=True)
     fig.tight_layout()
     p2 = out_dir / "scaling_ctotal_vs_size.svg"
-    fig.savefig(p2, format="svg")
+    fig.savefig(p2, format="svg", bbox_inches="tight")
     plt.close(fig)
     figures.append(("Total Capacitance vs. Footprint Size (Log-Log)", p2))
 
@@ -270,10 +300,10 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ax.set_xticklabels([lbl for _, lbl in topos_3l], fontsize=10)
         ax.set_ylabel("Density Breakdown (fF/um2)", fontsize=LABEL_SIZE)
         ax.set_title(f"3L Component Breakdown at {int(sz)}x{int(sz)} um", fontsize=TITLE_SIZE)
-        ax.legend(fontsize=9, loc="upper right")
+        ax.legend(fontsize=12, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.20), frameon=True)
         fig.tight_layout()
         p_brk = out_dir / f"scaling_breakdown_{int(sz)}um.svg"
-        fig.savefig(p_brk, format="svg")
+        fig.savefig(p_brk, format="svg", bbox_inches="tight")
         plt.close(fig)
         figures.append((f"3L Component Breakdown at {int(sz)}×{int(sz)} µm", p_brk))
 
@@ -304,7 +334,7 @@ def write_report(
         "  - [Target Footprint: 35×35 µm](#target-footprint-3535-µm)",
         "  - [Target Footprint: 50×50 µm](#target-footprint-5050-µm)",
         "  - [Target Footprint: 100×100 µm](#target-footprint-100100-µm)",
-        "- [3. KLayout GDSII Layout Visualizations (100×100 µm)](#3-klayout-gdsii-layout-visualizations-100100-µm)",
+        "- [3. KLayout GDSII Layout Visualizations (20×20 µm)](#3-klayout-gdsii-layout-visualizations-2020-µm)",
         *[f"  - [{title}](#{title.lower().replace(' ', '-').replace('`', '').replace('(', '').replace(')', '').replace('×', '')})" for title, _ in images],
         "",
         "---",
@@ -336,14 +366,15 @@ def write_report(
     for sz in TARGET_SIZES_UM:
         lines.append(f"### Target Footprint: {int(sz)}×{int(sz)} µm")
         lines.append("")
-        lines.append("| Layers | Topology | Actual Area (µm²) | $C_{\\text{total}}$ (fF) | Density (fF/µm²) | $C_{\\text{lat}}$ (%) | $C_{\\text{area}}$ (%) | $C_{\\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |")
-        lines.append("| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        lines.append("| Layers | Topology | Actual Area (µm²) | $C_{\\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\\text{lat}}$ (%) | $C_{\\text{area}}$ (%) | $C_{\\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |")
+        lines.append("| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
         sub = sorted([r for r in rows if r.target_um == sz], key=lambda x: (x.num_layers, -x.surr.density_ff_per_um2))
         for r in sub:
             s = r.surr
+            d_per_l = s.density_ff_per_um2 / r.num_layers
             lines.append(
                 f"| {r.num_layers}L | `{r.topology}` | {s.footprint_area_um2:.1f} | {s.c_total_ff:.2f} | "
-                f"**{s.density_ff_per_um2:.3f}** | {100*s.lat_frac:.1f}% | {100*s.area_frac:.1f}% | "
+                f"**{s.density_ff_per_um2:.3f}** | {d_per_l:.3f} | {100*s.lat_frac:.1f}% | {100*s.area_frac:.1f}% | "
                 f"{100*s.fringe_frac:.1f}% | {s.r_series_ohm:.2f} | {s.q_factor(5e9):.1f} |"
             )
         lines.append("")
@@ -352,9 +383,9 @@ def write_report(
         [
             "---",
             "",
-            "## 3. KLayout GDSII Layout Visualizations (100×100 µm)",
+            "## 3. KLayout GDSII Layout Visualizations (20×20 µm)",
             "",
-            "Rendered directly from exported 100×100 µm GDSII files using headless KLayout (`M1` blue, `M2` green, `M3` red, `Vias` orange):",
+            "Rendered directly from exported 20×20 µm GDSII files using headless KLayout (`M1` blue, `M2` green, `M3` red, `Vias` orange):",
             "",
         ]
     )
@@ -368,9 +399,14 @@ def write_report(
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Size-scaling study for 1-3L MOM capacitors.")
+    parser.add_argument("--replot", action="store_true", help="Regenerate plots and REPORT.md from cached JSON")
+    args = parser.parse_args()
+
     out_dir = Path("outputs/scaling")
     img_dir = out_dir / "images"
     gds_dir = out_dir / "gds"
+    cache_json = out_dir / "scaling_results.json"
     out_dir.mkdir(parents=True, exist_ok=True)
     img_dir.mkdir(parents=True, exist_ok=True)
     gds_dir.mkdir(parents=True, exist_ok=True)
@@ -390,6 +426,29 @@ def main() -> None:
         (stk3, "hilbert_alternating"),
         (stk3, "voxel_woven"),
     ]
+
+    if args.replot and cache_json.exists():
+        raw = json.loads(cache_json.read_text(encoding="utf-8"))
+        rows = [
+            ScalingRow(
+                target_um=item["target_um"],
+                actual_w_um=item["actual_w_um"],
+                actual_h_um=item["actual_h_um"],
+                num_layers=item["num_layers"],
+                topology=item["topology"],
+                surr=SurrogateResult(**item["surr"]),
+                drc_ok=item["drc_ok"],
+            )
+            for item in raw
+        ]
+        rendered_images = [
+            (f"{stk.num_layers}L `{topo}` (20×20 µm)", img_dir / f"{stk.num_layers}L_{topo}_20um.png")
+            for stk, topo in configs
+        ]
+        figures = plot_scaling_figures(rows, out_dir)
+        write_report(rows, figures, rendered_images, Path("REPORT.md"))
+        print(f"Replotted {len(figures)} SVGs and regenerated REPORT.md from {cache_json}.")
+        return
 
     rows: list[ScalingRow] = []
     rendered_images: list[tuple[str, Path]] = []
@@ -446,12 +505,12 @@ def main() -> None:
                 f"Lat={100*surr.lat_frac:4.1f}% Area={100*surr.area_frac:4.1f}% Frg={100*surr.fringe_frac:4.1f}%"
             )
 
-            # Export GDS & render PNG at 100x100 um for visual inspection
-            if sz == 100.0 and is_klayout_available():
-                png_p = img_dir / f"{stk.num_layers}L_{topo}_100um.png"
+            # Export GDS & render PNG at 20x20 um for visual inspection
+            if sz == 20.0 and is_klayout_available():
+                png_p = img_dir / f"{stk.num_layers}L_{topo}_20um.png"
                 if not png_p.exists():
-                    layout_100 = layout if layout is not None else build_layout_for_size(stk, topo, sz)
-                    gds_p = export_gds(layout_100, stk, gds_dir / f"{stk.num_layers}L_{topo}_100um.gds")
+                    layout_20 = layout if layout is not None else build_layout_for_size(stk, topo, sz)
+                    gds_p = export_gds(layout_20, stk, gds_dir / f"{stk.num_layers}L_{topo}_20um.gds")
                     render_gds_to_image(
                         gds_p,
                         png_p,
@@ -459,8 +518,9 @@ def main() -> None:
                         width=1400,
                         height=1400,
                     )
-                rendered_images.append((f"{stk.num_layers}L `{topo}` (100×100 µm)", png_p.relative_to(Path.cwd())))
+                rendered_images.append((f"{stk.num_layers}L `{topo}` (20×20 µm)", png_p))
 
+    cache_json.write_text(json.dumps([asdict(r) for r in rows], indent=2), encoding="utf-8")
     figures = plot_scaling_figures(rows, out_dir)
     write_report(rows, figures, rendered_images, Path("REPORT.md"))
     print(f"\nGenerated REPORT.md with {len(rows)} evaluations and {len(rendered_images)} KLayout images.")

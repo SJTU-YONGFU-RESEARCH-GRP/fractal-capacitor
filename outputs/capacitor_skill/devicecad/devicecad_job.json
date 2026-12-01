@@ -1,19 +1,19 @@
 {
-  "design_name": "hilbert_3L_alternating_ord3",
-  "gds_file": "hilbert_3L_alternating_ord3.gds",
+  "design_name": "hilbert_3L_alternating_ord4",
+  "gds_file": "hilbert_3L_alternating_ord4.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": 1.05,
+        "x": 1.85,
         "y": 0.05
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 2.25,
+        "x": 3.8500000000000005,
         "y": 0.05
       }
     ]
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "hilbert_3L_alternating_ord3_only_M1",
+      "name": "hilbert_3L_alternating_ord4_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "hilbert_3L_alternating_ord3_only_M2",
+      "name": "hilbert_3L_alternating_ord4_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "hilbert_3L_alternating_ord3_only_M3",
+      "name": "hilbert_3L_alternating_ord4_only_M3",
       "active_layers": [
         "M3"
       ],
