@@ -391,15 +391,16 @@ def generate_hilbert_woven_mom(
     stackup: StackupConfig,
     size_cells: int = 33,
     tab_pitch_um: float = 0.5,
+    weave_mode: Literal["hhv", "hvh"] = "hhv",
     add_vias: bool = True,
     name: str | None = None,
 ) -> CapacitorLayout:
     """Generate a 1-to-3-layer 3D interwoven fractal-weave MOM capacitor at w_min/s_min pitch.
 
     Interweaves 3 layers at minimum BEOL pitch (w_min + s_min):
-    - Layer 0 (M1): horizontal alternating '+' / '-' tracks
-    - Layer 1 (M2): 90-degree rotated (vertical) alternating '+' / '-' tracks
-    - Layer 2 (M3): polarity-inverted horizontal tracks relative to M1
+    - `hhv` (default): M1 horizontal, M2 inverted horizontal (full M1-M2 C_area),
+      M3 90-degree rotated vertical (3D orthogonal weave C_fringe + C_area).
+    - `hvh`: M1 horizontal, M2 90-degree rotated vertical, M3 inverted horizontal.
     Connected via continuous outer '+' / '-' rails with distributed multi-tab vias.
     """
     if size_cells < 9:
@@ -414,23 +415,21 @@ def generate_hilbert_woven_mom(
     grid_3d = np.zeros((n_layers, m, m + 4), dtype=np.int8)
     for z in range(n_layers):
         l2d = np.zeros((m, m), dtype=np.int8)
-        if z % 2 == 0:
-            # Horizontal alternating tracks; layer 2 (M3) is polarity-inverted vs layer 0 (M1)
-            invert = (z == 2)
+        is_vertical = (z == 2) if weave_mode == "hhv" else (z == 1)
+        if not is_vertical:
+            invert = (z == 1) if weave_mode == "hhv" else (z == 2)
             for idx, y in enumerate(range(0, m, 2)):
                 pol = 1 if ((idx + (1 if invert else 0)) % 2 == 0) else -1
                 if pol == 1:
                     l2d[y, 0 : m - 2] = 1
                 else:
                     l2d[y, 2:m] = -1
-            # Connect '+' rows to left rail (col 1) and '-' rows to right rail (col m+2)
             for y in range(0, m, 2):
                 if int(l2d[y, 0]) == 1:
                     grid_3d[z, y, 1] = 1
                 if int(l2d[y, m - 1]) == -1:
                     grid_3d[z, y, m + 2] = -1
         else:
-            # Layer 1 (M2): 90-degree rotated (vertical) alternating tracks
             l2d[0, 0 : m - 2] = 1
             l2d[m - 1, 2:m] = -1
             grid_3d[z, 0, 1] = 1
