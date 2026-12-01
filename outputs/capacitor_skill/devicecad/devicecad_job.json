@@ -1,19 +1,19 @@
 {
-  "design_name": "compact_comb_3L_N12",
-  "gds_file": "compact_comb_3L_N12.gds",
+  "design_name": "via_tab_comb_3L_N12",
+  "gds_file": "via_tab_comb_3L_N12.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": -0.12000000000000001,
+        "x": -0.10500000000000001,
         "y": 2.1050000000000004
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 1.7300000000000002,
+        "x": 1.715,
         "y": 2.1050000000000004
       }
     ]
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "compact_comb_3L_N12_only_M1",
+      "name": "via_tab_comb_3L_N12_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "compact_comb_3L_N12_only_M2",
+      "name": "via_tab_comb_3L_N12_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "compact_comb_3L_N12_only_M3",
+      "name": "via_tab_comb_3L_N12_only_M3",
       "active_layers": [
         "M3"
       ],

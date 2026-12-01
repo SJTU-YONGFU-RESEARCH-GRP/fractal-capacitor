@@ -19,6 +19,7 @@ from momcap.export_gds import export_gds
 from momcap.geometry.base import CapacitorLayout, Port
 from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
+from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_mom,
@@ -145,6 +146,22 @@ def build_layout_for_size(
     target_um: float,
 ) -> CapacitorLayout:
     n_l = stackup.num_layers
+    if topology == "via_tab_comb":
+        w = max(l.min_width_um for l in stackup.layers)
+        s = max(l.min_spacing_um for l in stackup.layers)
+        pitch = w + s
+        side_overhead = 2.0 * (w + s) if n_l > 1 else 0.0
+        usable_w = max(2.0 * pitch, target_um - side_overhead)
+        num_fingers = max(4, int(round((usable_w - w) / pitch)) + 1)
+        finger_len = max(2.0 * w, target_um - 2.0 * w - s)
+        return generate_via_tab_comb_mom(
+            stackup,
+            num_fingers=num_fingers,
+            finger_length_um=finger_len,
+            finger_width_um=w,
+            finger_spacing_um=s,
+            name=f"via_tab_comb_{n_l}L_{int(target_um)}um",
+        )
     if topology == "compact_comb":
         w = max(l.min_width_um for l in stackup.layers)
         s = max(l.min_spacing_um for l in stackup.layers)
@@ -188,6 +205,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
 
     # Explicit display order & dev-plot color scheme
     series_spec = [
+        ((3, "via_tab_comb"), "3L Via-Tab Comb", "#000000", "-", "d"),
         ((3, "compact_comb"), "3L Compact Comb", "#008080", "-", "P"),
         ((3, "fingers_alternating"), "3L Fingers (Alternating)", SECONDARY_RED, "-", "v"),
         ((3, "fingers_aligned"), "3L Fingers (Aligned)", PRIMARY_BLUE, "-", "^"),
@@ -288,6 +306,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
 
     # 3 & 4. Individual 3L Component Breakdown bar charts at 10x10 um and 100x100 um
     topos_3l = [
+        ("via_tab_comb", "Via-Tab\nComb"),
         ("compact_comb", "Compact\nComb"),
         ("fingers_alternating", "Fingers\n(Alt)"),
         ("fingers_aligned", "Fingers\n(Aligned)"),
@@ -441,6 +460,7 @@ def main() -> None:
     configs: list[tuple[StackupConfig, str]] = [
         (stk1, "fingers_aligned"),
         (stk2, "fingers_aligned"),
+        (stk3, "via_tab_comb"),
         (stk3, "compact_comb"),
         (stk3, "fingers_aligned"),
         (stk3, "fingers_alternating"),
@@ -480,12 +500,12 @@ def main() -> None:
 
     for sz in TARGET_SIZES_UM:
         for stk, topo in configs:
-            if topo.startswith("fingers_") or topo == "compact_comb" or sz <= 20.0:
+            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb") or sz <= 20.0:
                 layout = build_layout_for_size(stk, topo, sz)
                 surr = evaluate_surrogate(layout, stk)
                 x0, y0, x1, y1 = layout.bbox
                 actual_w, actual_h = x1 - x0, y1 - y0
-                if sz == 20.0 and not (topo.startswith("fingers_") or topo == "compact_comb"):
+                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb")):
                     cache_20um[(stk.num_layers, topo)] = (surr, actual_w, actual_h)
             else:
                 # Scale 35-100 um tiled fractal/voxel arrays from the 20x20 um tiled super-array
