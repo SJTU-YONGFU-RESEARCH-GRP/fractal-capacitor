@@ -27,6 +27,7 @@
 
 - **1–3 layer MOM topologies**:
   - **Interdigitated fingers** (`generate_finger_mom`): `aligned`, `alternating`, and `staggered` multi-layer stacking modes.
+  - **Compact alternating comb** (`generate_compact_comb_mom`): `min_width` horizontal busbars + opposite-polarity outer fingers next to vertical via rails (beats `fingers_alternating` on $\text{density}/L$).
   - **Space-filling fractals**: Hilbert (`generate_hilbert_mom`), Peano (`generate_peano_mom`), and Cross (`generate_cross_fractal_mom`) with `aligned` or `alternating` vertical polarity.
   - **3D voxel search**: Woven/checkerboard 3D voxel grids (`generate_voxel_mom`, `generate_3d_woven_grid`, `generate_3d_checkerboard_grid`) with simulated annealing optimization (`optimize_voxel_sa`).
 - **BEOL stackup presets**: `freepdk45_m1_m3`, `freepdk45_m2_m4`, and `generic_3layer` via `get_stackup_preset`.
@@ -126,7 +127,7 @@ Full size-scaling tables (10×10 µm through 100×100 µm on `freepdk45_m1_m3`) 
 | 3L | `hilbert_alternating` | 2552.0 | 1787.98 | **0.701** | 49.6% | 22.1% | 28.3% | 0.01 | 1753.4 |
 | 3L | `voxel_woven` | 2458.9 | 1709.94 | **0.695** | 71.2% | 3.8% | 24.9% | 0.01 | 2673.1 |
 
-![Capacitance Density and Total Capacitance vs Size](outputs/scaling/scaling_density_and_ctotal.png)
+![Capacitance Density vs Size](outputs/scaling/scaling_density_vs_size.svg)
 
 ## Project layout
 
@@ -155,6 +156,7 @@ fractal-capacitor/
 │   ├── render_gds.py
 │   ├── geometry/
 │   │   ├── base.py
+│   │   ├── compact_comb.py
 │   │   ├── fingers.py
 │   │   ├── fractals.py
 │   │   └── voxel_search.py

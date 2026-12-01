@@ -1,6 +1,7 @@
 """1-to-3-layer MOM capacitor geometry representations and generators."""
 
 from momcap.geometry.base import CapacitorLayout, Port, Rect, Via
+from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
@@ -21,6 +22,7 @@ __all__ = [
     "Port",
     "Rect",
     "Via",
+    "generate_compact_comb_mom",
     "generate_finger_mom",
     "generate_hilbert_mom",
     "generate_peano_mom",

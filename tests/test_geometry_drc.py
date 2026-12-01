@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from momcap.drc import check_drc
+from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
@@ -24,6 +25,17 @@ def test_fingers_drc_clean(preset: str, n_layers: int, z_mode: str) -> None:
         return
     stk = get_stackup_preset(preset, num_layers=n_layers)
     layout = generate_finger_mom(stk, num_fingers=8, finger_length_um=3.0, z_mode=z_mode)  # type: ignore[arg-type]
+    report = check_drc(layout, stk)
+    assert report.passed, report.summary()
+    assert report.plus_components == 1
+    assert report.minus_components == 1
+
+
+@pytest.mark.parametrize("preset", ["freepdk45_m1_m3", "generic_3layer"])
+@pytest.mark.parametrize("n_layers", [1, 2, 3])
+def test_compact_comb_drc_clean(preset: str, n_layers: int) -> None:
+    stk = get_stackup_preset(preset, num_layers=n_layers)
+    layout = generate_compact_comb_mom(stk, num_fingers=10, finger_length_um=3.0)
     report = check_drc(layout, stk)
     assert report.passed, report.summary()
     assert report.plus_components == 1
