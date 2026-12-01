@@ -19,6 +19,7 @@ from momcap.export_gds import export_gds
 from momcap.geometry.base import CapacitorLayout, Port
 from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
+from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
@@ -154,6 +155,12 @@ def build_layout_for_size(
     target_um: float,
 ) -> CapacitorLayout:
     n_l = stackup.num_layers
+    if topology == "dual_spiral":
+        return generate_dual_spiral_mom(
+            stackup,
+            size_um=target_um,
+            name=f"dual_spiral_{n_l}L_{int(target_um)}um",
+        )
     if topology == "native_pitch_comb":
         w_top = max(l.min_width_um for l in stackup.layers)
         s_top = max(l.min_spacing_um for l in stackup.layers)
@@ -285,6 +292,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ((3, "multi_tab_comb"), "3L Multi-Tab Comb", "#006400", "-", "H"),
         ((3, "via_tab_comb"), "3L Via-Tab Comb", "#000000", "-", "d"),
         ((3, "compact_comb"), "3L Compact Comb", "#008080", "-", "P"),
+        ((3, "dual_spiral"), "3L Dual Spiral", "#ff6600", "-", "s"),
         ((3, "fingers_alternating"), "3L Fingers (Alternating)", SECONDARY_RED, "-", "v"),
         ((3, "fingers_aligned"), "3L Fingers (Aligned)", PRIMARY_BLUE, "-", "^"),
         ((3, "fingers_staggered"), "3L Fingers (Staggered)", ACCENT_PURPLE, "-.", "D"),
@@ -392,6 +400,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ("multi_tab_comb", "Multi-Tab\nComb"),
         ("via_tab_comb", "Via-Tab\nComb"),
         ("compact_comb", "Compact\nComb"),
+        ("dual_spiral", "Dual\nSpiral"),
         ("fingers_alternating", "Fingers\n(Alt)"),
         ("fingers_aligned", "Fingers\n(Aligned)"),
         ("fingers_staggered", "Fingers\n(Stag)"),
@@ -557,6 +566,7 @@ def main() -> None:
         (stk3, "multi_tab_comb"),
         (stk3, "via_tab_comb"),
         (stk3, "compact_comb"),
+        (stk3, "dual_spiral"),
         (stk3, "fingers_aligned"),
         (stk3, "fingers_alternating"),
         (stk3, "fingers_staggered"),
@@ -600,12 +610,12 @@ def main() -> None:
 
     for sz in TARGET_SIZES_UM:
         for stk, topo in configs:
-            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "native_pitch_comb", "hilbert_woven") or sz <= 20.0:
+            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "native_pitch_comb", "dual_spiral", "hilbert_woven") or sz <= 20.0:
                 layout = build_layout_for_size(stk, topo, sz)
                 surr = evaluate_surrogate(layout, stk)
                 x0, y0, x1, y1 = layout.bbox
                 actual_w, actual_h = x1 - x0, y1 - y0
-                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "native_pitch_comb", "hilbert_woven")):
+                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "native_pitch_comb", "dual_spiral", "hilbert_woven")):
                     cache_20um[(stk.num_layers, topo)] = (surr, actual_w, actual_h)
             else:
                 # Scale 35-100 um tiled fractal/voxel arrays from the 20x20 um tiled super-array

@@ -1,20 +1,20 @@
 {
-  "design_name": "native_pitch_comb_3L_W2",
-  "gds_file": "native_pitch_comb_3L_W2.gds",
+  "design_name": "dual_spiral_3L_S4",
+  "gds_file": "dual_spiral_3L_S4.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
         "x": -0.12000000000000001,
-        "y": 2.105
+        "y": 1.8599999999999999
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 2.2899999999999996,
-        "y": 2.105
+        "x": 3.8399999999999994,
+        "y": 1.8599999999999999
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "native_pitch_comb_3L_W2_only_M1",
+      "name": "dual_spiral_3L_S4_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "native_pitch_comb_3L_W2_only_M2",
+      "name": "dual_spiral_3L_S4_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "native_pitch_comb_3L_W2_only_M3",
+      "name": "dual_spiral_3L_S4_only_M3",
       "active_layers": [
         "M3"
       ],

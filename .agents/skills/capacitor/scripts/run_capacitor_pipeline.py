@@ -13,6 +13,7 @@ from momcap.drc import check_drc
 from momcap.export_gds import export_gds
 from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
+from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
@@ -49,6 +50,7 @@ def main() -> None:
             "dense_tab_comb",
             "native_pitch_comb",
             "via_wall_comb",
+            "dual_spiral",
             "hilbert_aligned",
             "hilbert_alternating",
             "hilbert_dense",
@@ -95,6 +97,8 @@ def main() -> None:
         layout = generate_native_pitch_comb_mom(stk, core_width_um=2.0, finger_length_um=4.0)
     elif topo == "via_wall_comb":
         layout = generate_via_wall_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
+    elif topo == "dual_spiral":
+        layout = generate_dual_spiral_mom(stk, size_um=4.0)
     elif topo == "hilbert_woven":
         layout = generate_hilbert_woven_mom(stk, size_cells=33)
     elif topo == "hilbert_dense":
