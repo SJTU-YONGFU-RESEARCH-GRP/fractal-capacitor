@@ -7,7 +7,7 @@ from typing import Literal
 
 import numpy as np
 
-from momcap.geometry.base import CapacitorLayout, Port
+from momcap.geometry.base import CapacitorLayout, Port, Terminal
 from momcap.stackup import StackupConfig
 
 FractalZMode = Literal["aligned", "alternating", "rotated"]
@@ -412,43 +412,10 @@ def generate_hilbert_woven_mom(
         max(l.min_spacing_um for l in stackup.layers),
     )
 
-    grid_3d = np.zeros((n_layers, m, m + 4), dtype=np.int8)
-    for z in range(n_layers):
-        l2d = np.zeros((m, m), dtype=np.int8)
-        is_vertical = (z == 2) if weave_mode == "hhv" else (z == 1)
-        if not is_vertical:
-            invert = (z == 1) if weave_mode == "hhv" else (z == 2)
-            for idx, y in enumerate(range(0, m, 2)):
-                pol = 1 if ((idx + (1 if invert else 0)) % 2 == 0) else -1
-                if pol == 1:
-                    l2d[y, 0 : m - 2] = 1
-                else:
-                    l2d[y, 2:m] = -1
-            for y in range(0, m, 2):
-                if int(l2d[y, 0]) == 1:
-                    grid_3d[z, y, 1] = 1
-                if int(l2d[y, m - 1]) == -1:
-                    grid_3d[z, y, m + 2] = -1
-        else:
-            l2d[0, 0 : m - 2] = 1
-            l2d[m - 1, 2:m] = -1
-            grid_3d[z, 0, 1] = 1
-            grid_3d[z, m - 1, m + 2] = -1
-            for idx, x in enumerate(range(2, m - 2, 2)):
-                if idx % 2 == 0:
-                    l2d[0 : m - 2, x] = 1
-                else:
-                    l2d[2:m, x] = -1
-        grid_3d[z, :, 2 : 2 + m] = l2d
-
-    layout = CapacitorLayout.from_voxels(
+    layout = CapacitorLayout(
         name=name or f"hilbert_woven_{n_layers}L_m{m}",
-        grid=grid_3d,
-        pitch_um=cell_um,
-        fill_um=cell_um,
-        add_vias=False,
-        merge_runs=True,
-        metadata={"topology": "hilbert_woven", "size_cells": m},
+        num_layers=n_layers,
+        metadata={"topology": "hilbert_woven", "size_cells": m, "weave_mode": weave_mode},
     )
 
     total_w = (m + 4) * cell_um
@@ -459,8 +426,32 @@ def generate_hilbert_woven_mom(
             pad_w = max(pad_w, v.size_um + 2.0 * v.min_enclosure_um)
 
     for z in range(n_layers):
+        # Continuous outer '+' and '-' vertical rails
         layout.add_rect(z, -(pad_w - cell_um), 0.0, cell_um, total_h, "+")
         layout.add_rect(z, (m + 3) * cell_um, 0.0, total_w + (pad_w - cell_um), total_h, "-")
+
+        is_vertical = (z == 2) if weave_mode == "hhv" else (z == 1)
+        if not is_vertical:
+            invert = (z == 1) if weave_mode == "hhv" else (z == 2)
+            for idx, y in enumerate(range(0, m, 2)):
+                pol: Terminal = "+" if ((idx + (1 if invert else 0)) % 2 == 0) else "-"
+                y0 = y * cell_um
+                y1 = (y + 1) * cell_um
+                if pol == "+":
+                    layout.add_rect(z, cell_um, y0, m * cell_um, y1, "+")
+                else:
+                    layout.add_rect(z, 4 * cell_um, y0, (m + 3) * cell_um, y1, "-")
+        else:
+            # Vertical bars + bottom '+' and top '-' horizontal busbars
+            layout.add_rect(z, cell_um, 0.0, m * cell_um, cell_um, "+")
+            layout.add_rect(z, 4 * cell_um, (m - 1) * cell_um, (m + 3) * cell_um, total_h, "-")
+            for idx, x in enumerate(range(2, m - 2, 2)):
+                gx0 = (2 + x) * cell_um
+                gx1 = (3 + x) * cell_um
+                if idx % 2 == 0:
+                    layout.add_rect(z, gx0, cell_um, gx1, (m - 2) * cell_um, "+")
+                else:
+                    layout.add_rect(z, gx0, 2 * cell_um, gx1, (m - 1) * cell_um, "-")
 
     if add_vias and n_layers > 1:
         min_via_pitch = 2.0 * cell_um
