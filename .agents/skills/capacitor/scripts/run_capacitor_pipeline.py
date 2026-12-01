@@ -15,6 +15,7 @@ from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
+from momcap.geometry.kaust_fractal_tree import generate_kaust_fractal_tree_mom
 from momcap.geometry.kaust_woven import generate_kaust_woven_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
@@ -53,6 +54,7 @@ def main() -> None:
             "via_wall_comb",
             "dual_spiral",
             "kaust_woven",
+            "kaust_fractal_tree",
             "hilbert_aligned",
             "hilbert_alternating",
             "hilbert_dense",
@@ -103,6 +105,8 @@ def main() -> None:
         layout = generate_dual_spiral_mom(stk, size_um=4.0)
     elif topo == "kaust_woven":
         layout = generate_kaust_woven_mom(stk, size_um=4.0)
+    elif topo == "kaust_fractal_tree":
+        layout = generate_kaust_fractal_tree_mom(stk, size_um=4.0)
     elif topo == "hilbert_woven":
         layout = generate_hilbert_woven_mom(stk, size_cells=33)
     elif topo == "hilbert_dense":

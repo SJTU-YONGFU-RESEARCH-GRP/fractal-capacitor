@@ -35,6 +35,7 @@
   - **3D cross-layer via-wall comb** (`generate_via_wall_comb_mom`): `M1–VIA1–M2–VIA2–M3` vertical electrode walls throughout the active core harvesting via-to-via lateral capacitance through the ILD.
   - **Dual interleaved spiral** (`generate_dual_spiral_mom`): 180°-symmetric non-comb dual rectangular spiral using each layer's native minimum pitch (`M1` at `0.065/0.065 µm`, `M2–M3` at `0.070/0.070 µm`) with alternating cross-layer polarity and dense-tab vertical rail strapping.
   - **KAUST 3D over-under woven lattice** (`generate_kaust_woven_mom`): differential 3D interwoven weft/warp mesh (`M1`/`M3` horizontal, `M2` vertical) tied at staggered same-polarity checkerboard via nodes for ultra-low $R_s$ (`0.01 Ω`) and high $Q$.
+  - **KAUST complementary Hilbert-tree** (`generate_kaust_fractal_tree_mom`): central Signal spine interlocking with an outer Ground frame via `w_min`/`s_min` tree branches (`0` core vias) and alternating `M1–M3` polarity via `dense_tab` side rails.
   - **Space-filling & interwoven fractals**: Hilbert (`generate_hilbert_mom`, `generate_hilbert_dense_mom` with `w_min`/`s_min` stride-4 interleaving, and 3-layer orthogonal `generate_hilbert_woven_mom`), Peano (`generate_peano_mom`), and Cross (`generate_cross_fractal_mom`).
   - **3D voxel search**: Woven/checkerboard 3D voxel grids (`generate_voxel_mom`, `generate_3d_woven_grid`, `generate_3d_checkerboard_grid`) with simulated annealing optimization (`optimize_voxel_sa`).
 - **BEOL stackup presets**: `freepdk45_m1_m3`, `freepdk45_m2_m4`, and `generic_3layer` via `get_stackup_preset`.
@@ -168,6 +169,7 @@ fractal-capacitor/
 │   │   ├── dual_spiral.py
 │   │   ├── fingers.py
 │   │   ├── fractals.py
+│   │   ├── kaust_fractal_tree.py
 │   │   ├── kaust_woven.py
 │   │   ├── multi_tab_comb.py
 │   │   ├── native_pitch_comb.py
