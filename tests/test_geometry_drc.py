@@ -14,6 +14,7 @@ from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
     generate_hilbert_mom,
+    generate_hilbert_woven_mom,
     generate_peano_mom,
 )
 from momcap.geometry.voxel_search import generate_voxel_mom, mutate_voxel_grid
@@ -61,6 +62,17 @@ def test_via_tab_comb_drc_clean(preset: str, n_layers: int) -> None:
 def test_multi_tab_comb_drc_clean(preset: str, n_layers: int) -> None:
     stk = get_stackup_preset(preset, num_layers=n_layers)
     layout = generate_multi_tab_comb_mom(stk, num_fingers=10, finger_length_um=3.0)
+    report = check_drc(layout, stk)
+    assert report.passed, report.summary()
+    assert report.plus_components == 1
+    assert report.minus_components == 1
+
+
+@pytest.mark.parametrize("preset", ["freepdk45_m1_m3", "generic_3layer"])
+@pytest.mark.parametrize("n_layers", [1, 2, 3])
+def test_hilbert_woven_drc_clean(preset: str, n_layers: int) -> None:
+    stk = get_stackup_preset(preset, num_layers=n_layers)
+    layout = generate_hilbert_woven_mom(stk, size_cells=33)
     report = check_drc(layout, stk)
     assert report.passed, report.summary()
     assert report.plus_components == 1

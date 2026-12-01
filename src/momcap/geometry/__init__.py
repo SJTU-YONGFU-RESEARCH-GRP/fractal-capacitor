@@ -9,6 +9,7 @@ from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
     generate_hilbert_mom,
+    generate_hilbert_woven_mom,
     generate_peano_mom,
 )
 from momcap.geometry.voxel_search import (
@@ -31,6 +32,7 @@ __all__ = [
     "generate_via_tab_comb_mom",
     "generate_hilbert_dense_mom",
     "generate_hilbert_mom",
+    "generate_hilbert_woven_mom",
     "generate_peano_mom",
     "generate_cross_fractal_mom",
     "generate_voxel_mom",

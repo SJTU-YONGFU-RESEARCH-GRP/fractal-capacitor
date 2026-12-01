@@ -25,6 +25,7 @@ from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
     generate_hilbert_mom,
+    generate_hilbert_woven_mom,
     generate_peano_mom,
 )
 from momcap.geometry.voxel_search import generate_voxel_mom
@@ -203,6 +204,12 @@ def build_layout_for_size(
         z_mode = topology.split("_", 1)[1]
         return make_finger_for_size(stackup, target_um, z_mode)
 
+    if topology == "hilbert_woven":
+        cell_um = max(max(l.min_width_um for l in stackup.layers), max(l.min_spacing_um for l in stackup.layers))
+        m_cells = max(15, int(round(target_um / cell_um)) - 4)
+        if m_cells % 2 == 0:
+            m_cells += 1
+        return generate_hilbert_woven_mom(stackup, size_cells=m_cells, name=f"hilbert_woven_{n_l}L_{int(target_um)}um")
     if topology == "hilbert_dense":
         unit = generate_hilbert_dense_mom(stackup, order=4, z_mode="alternating" if n_l > 1 else "aligned")
     elif topology == "hilbert_alternating":
@@ -237,6 +244,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ((1, "fingers_aligned"), "1L Fingers (Aligned)", ORANGE, "--", "o"),
         ((3, "cross_alternating"), "3L Cross-Fractal (Alt)", PURPLE_CYCLE[1], "-", "P"),
         ((3, "peano_alternating"), "3L Peano (Alt)", PURPLE_CYCLE[2], "-.", "X"),
+        ((3, "hilbert_woven"), "3L Hilbert Woven", "#e67300", "-", "s"),
         ((3, "hilbert_dense"), "3L Hilbert Dense (Alt)", "#cc0000", ":", "o"),
         ((3, "hilbert_alternating"), "3L Hilbert (Alt)", PURPLE_CYCLE[3], ":", "*"),
         ((3, "voxel_woven"), "3L 3D Woven Voxel", BAR_EDGE, ":", "h"),
@@ -337,6 +345,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ("fingers_aligned", "Fingers\n(Aligned)"),
         ("fingers_staggered", "Fingers\n(Stag)"),
         ("cross_alternating", "Cross\n(Alt)"),
+        ("hilbert_woven", "Hilbert\nWoven"),
         ("hilbert_dense", "Hilbert\nDense"),
         ("peano_alternating", "Peano\n(Alt)"),
         ("hilbert_alternating", "Hilbert\n(Alt)"),
@@ -498,6 +507,7 @@ def main() -> None:
         (stk3, "fingers_alternating"),
         (stk3, "fingers_staggered"),
         (stk3, "cross_alternating"),
+        (stk3, "hilbert_woven"),
         (stk3, "hilbert_dense"),
         (stk3, "peano_alternating"),
         (stk3, "hilbert_alternating"),
@@ -535,12 +545,12 @@ def main() -> None:
 
     for sz in TARGET_SIZES_UM:
         for stk, topo in configs:
-            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb") or sz <= 20.0:
+            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "hilbert_woven") or sz <= 20.0:
                 layout = build_layout_for_size(stk, topo, sz)
                 surr = evaluate_surrogate(layout, stk)
                 x0, y0, x1, y1 = layout.bbox
                 actual_w, actual_h = x1 - x0, y1 - y0
-                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb")):
+                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "hilbert_woven")):
                     cache_20um[(stk.num_layers, topo)] = (surr, actual_w, actual_h)
             else:
                 # Scale 35-100 um tiled fractal/voxel arrays from the 20x20 um tiled super-array

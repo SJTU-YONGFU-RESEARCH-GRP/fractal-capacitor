@@ -387,6 +387,109 @@ def generate_hilbert_dense_mom(
     return layout
 
 
+def generate_hilbert_woven_mom(
+    stackup: StackupConfig,
+    size_cells: int = 33,
+    tab_pitch_um: float = 0.5,
+    add_vias: bool = True,
+    name: str | None = None,
+) -> CapacitorLayout:
+    """Generate a 1-to-3-layer 3D interwoven fractal-weave MOM capacitor at w_min/s_min pitch.
+
+    Interweaves 3 layers at minimum BEOL pitch (w_min + s_min):
+    - Layer 0 (M1): horizontal alternating '+' / '-' tracks
+    - Layer 1 (M2): 90-degree rotated (vertical) alternating '+' / '-' tracks
+    - Layer 2 (M3): polarity-inverted horizontal tracks relative to M1
+    Connected via continuous outer '+' / '-' rails with distributed multi-tab vias.
+    """
+    if size_cells < 9:
+        raise ValueError("size_cells must be >= 9")
+    m = size_cells if size_cells % 2 == 1 else size_cells + 1
+    n_layers = stackup.num_layers
+    cell_um = max(
+        max(l.min_width_um for l in stackup.layers),
+        max(l.min_spacing_um for l in stackup.layers),
+    )
+
+    grid_3d = np.zeros((n_layers, m, m + 4), dtype=np.int8)
+    for z in range(n_layers):
+        l2d = np.zeros((m, m), dtype=np.int8)
+        if z % 2 == 0:
+            # Horizontal alternating tracks; layer 2 (M3) is polarity-inverted vs layer 0 (M1)
+            invert = (z == 2)
+            for idx, y in enumerate(range(0, m, 2)):
+                pol = 1 if ((idx + (1 if invert else 0)) % 2 == 0) else -1
+                if pol == 1:
+                    l2d[y, 0 : m - 2] = 1
+                else:
+                    l2d[y, 2:m] = -1
+            # Connect '+' rows to left rail (col 1) and '-' rows to right rail (col m+2)
+            for y in range(0, m, 2):
+                if int(l2d[y, 0]) == 1:
+                    grid_3d[z, y, 1] = 1
+                if int(l2d[y, m - 1]) == -1:
+                    grid_3d[z, y, m + 2] = -1
+        else:
+            # Layer 1 (M2): 90-degree rotated (vertical) alternating tracks
+            l2d[0, 0 : m - 2] = 1
+            l2d[m - 1, 2:m] = -1
+            grid_3d[z, 0, 1] = 1
+            grid_3d[z, m - 1, m + 2] = -1
+            for idx, x in enumerate(range(2, m - 2, 2)):
+                if idx % 2 == 0:
+                    l2d[0 : m - 2, x] = 1
+                else:
+                    l2d[2:m, x] = -1
+        grid_3d[z, :, 2 : 2 + m] = l2d
+
+    layout = CapacitorLayout.from_voxels(
+        name=name or f"hilbert_woven_{n_layers}L_m{m}",
+        grid=grid_3d,
+        pitch_um=cell_um,
+        fill_um=cell_um,
+        add_vias=False,
+        merge_runs=True,
+        metadata={"topology": "hilbert_woven", "size_cells": m},
+    )
+
+    total_w = (m + 4) * cell_um
+    total_h = m * cell_um
+    pad_w = cell_um
+    if add_vias and n_layers > 1 and stackup.vias:
+        for v in stackup.vias:
+            pad_w = max(pad_w, v.size_um + 2.0 * v.min_enclosure_um)
+
+    for z in range(n_layers):
+        layout.add_rect(z, -(pad_w - cell_um), 0.0, cell_um, total_h, "+")
+        layout.add_rect(z, (m + 3) * cell_um, 0.0, total_w + (pad_w - cell_um), total_h, "-")
+
+    if add_vias and n_layers > 1:
+        min_via_pitch = 2.0 * cell_um
+        v_size = 0.5 * cell_um
+        if stackup.vias:
+            for v in stackup.vias:
+                min_via_pitch = max(min_via_pitch, v.size_um + v.min_spacing_um)
+            v_size = max(v.size_um for v in stackup.vias)
+
+        eff_pitch = max(tab_pitch_um, min_via_pitch + 1e-6)
+        y_start = 0.5 * pad_w
+        y_end = total_h - 0.5 * pad_w
+        n_tabs = max(2, int((y_end - y_start) // eff_pitch) + 1)
+        step = (y_end - y_start) / max(1, n_tabs - 1)
+        tab_ys = [y_start + i * step for i in range(n_tabs)]
+        half_p = 0.5 * pad_w
+        for lower_idx in range(n_layers - 1):
+            for cy in tab_ys:
+                layout.add_via(lower_idx, cell_um - half_p, cy, v_size, "+")
+                layout.add_via(lower_idx, total_w - cell_um + half_p, cy, v_size, "-")
+
+    layout.ports = [
+        Port(name="P_plus", terminal="+", layer_idx=0, x=0.5 * cell_um, y=0.5 * total_h),
+        Port(name="P_minus", terminal="-", layer_idx=0, x=total_w - 0.5 * cell_um, y=0.5 * total_h),
+    ]
+    return layout
+
+
 def generate_peano_mom(
     stackup: StackupConfig,
     order: int = 1,

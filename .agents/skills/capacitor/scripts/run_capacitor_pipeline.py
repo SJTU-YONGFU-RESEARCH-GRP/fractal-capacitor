@@ -19,6 +19,7 @@ from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
     generate_hilbert_mom,
+    generate_hilbert_woven_mom,
     generate_peano_mom,
 )
 from momcap.geometry.voxel_search import generate_voxel_mom
@@ -45,6 +46,7 @@ def main() -> None:
             "hilbert_aligned",
             "hilbert_alternating",
             "hilbert_dense",
+            "hilbert_woven",
             "peano_aligned",
             "peano_alternating",
             "cross_aligned",
@@ -81,6 +83,8 @@ def main() -> None:
         layout = generate_via_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "multi_tab_comb":
         layout = generate_multi_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
+    elif topo == "hilbert_woven":
+        layout = generate_hilbert_woven_mom(stk, size_cells=33)
     elif topo == "hilbert_dense":
         layout = generate_hilbert_dense_mom(stk, order=3, z_mode="alternating" if args.layers > 1 else "aligned")
     elif topo.startswith("hilbert_"):

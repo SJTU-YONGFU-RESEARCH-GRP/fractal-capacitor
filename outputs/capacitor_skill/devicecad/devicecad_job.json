@@ -1,20 +1,20 @@
 {
-  "design_name": "hilbert_dense_3L_alternating_ord3",
-  "gds_file": "hilbert_dense_3L_alternating_ord3.gds",
+  "design_name": "hilbert_woven_3L_m33",
+  "gds_file": "hilbert_woven_3L_m33.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": 1.26,
-        "y": 0.035
+        "x": 0.035,
+        "y": 1.155
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 0.17500000000000002,
-        "y": 0.17500000000000002
+        "x": 2.555,
+        "y": 1.155
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "hilbert_dense_3L_alternating_ord3_only_M1",
+      "name": "hilbert_woven_3L_m33_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "hilbert_dense_3L_alternating_ord3_only_M2",
+      "name": "hilbert_woven_3L_m33_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "hilbert_dense_3L_alternating_ord3_only_M3",
+      "name": "hilbert_woven_3L_m33_only_M3",
       "active_layers": [
         "M3"
       ],

@@ -1,4 +1,4 @@
-"""Auto-generated openEMS FDTD simulation for hilbert_dense_3L_alternating_ord3."""
+"""Auto-generated openEMS FDTD simulation for hilbert_woven_3L_m33."""
 import json
 from pathlib import Path
 import numpy as np
