@@ -1,20 +1,20 @@
 {
-  "design_name": "dual_spiral_3L_S4",
-  "gds_file": "dual_spiral_3L_S4.gds",
+  "design_name": "kaust_woven_3L_S4",
+  "gds_file": "kaust_woven_3L_S4.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": -0.12000000000000001,
-        "y": 1.8599999999999999
+        "x": 0.05,
+        "y": 0.05
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 3.8399999999999994,
-        "y": 1.8599999999999999
+        "x": 0.20600000000000002,
+        "y": 0.20600000000000002
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "dual_spiral_3L_S4_only_M1",
+      "name": "kaust_woven_3L_S4_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "dual_spiral_3L_S4_only_M2",
+      "name": "kaust_woven_3L_S4_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "dual_spiral_3L_S4_only_M3",
+      "name": "kaust_woven_3L_S4_only_M3",
       "active_layers": [
         "M3"
       ],

@@ -21,6 +21,7 @@ from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
+from momcap.geometry.kaust_woven import generate_kaust_woven_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
@@ -161,6 +162,12 @@ def build_layout_for_size(
             size_um=target_um,
             name=f"dual_spiral_{n_l}L_{int(target_um)}um",
         )
+    if topology == "kaust_woven":
+        return generate_kaust_woven_mom(
+            stackup,
+            size_um=target_um,
+            name=f"kaust_woven_{n_l}L_{int(target_um)}um",
+        )
     if topology == "native_pitch_comb":
         w_top = max(l.min_width_um for l in stackup.layers)
         s_top = max(l.min_spacing_um for l in stackup.layers)
@@ -293,6 +300,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ((3, "via_tab_comb"), "3L Via-Tab Comb", "#000000", "-", "d"),
         ((3, "compact_comb"), "3L Compact Comb", "#008080", "-", "P"),
         ((3, "dual_spiral"), "3L Dual Spiral", "#ff6600", "-", "s"),
+        ((3, "kaust_woven"), "3L KAUST Woven", "#8b4513", "--", "X"),
         ((3, "fingers_alternating"), "3L Fingers (Alternating)", SECONDARY_RED, "-", "v"),
         ((3, "fingers_aligned"), "3L Fingers (Aligned)", PRIMARY_BLUE, "-", "^"),
         ((3, "fingers_staggered"), "3L Fingers (Staggered)", ACCENT_PURPLE, "-.", "D"),
@@ -401,6 +409,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ("via_tab_comb", "Via-Tab\nComb"),
         ("compact_comb", "Compact\nComb"),
         ("dual_spiral", "Dual\nSpiral"),
+        ("kaust_woven", "KAUST\nWoven"),
         ("fingers_alternating", "Fingers\n(Alt)"),
         ("fingers_aligned", "Fingers\n(Aligned)"),
         ("fingers_staggered", "Fingers\n(Stag)"),
@@ -567,6 +576,7 @@ def main() -> None:
         (stk3, "via_tab_comb"),
         (stk3, "compact_comb"),
         (stk3, "dual_spiral"),
+        (stk3, "kaust_woven"),
         (stk3, "fingers_aligned"),
         (stk3, "fingers_alternating"),
         (stk3, "fingers_staggered"),
