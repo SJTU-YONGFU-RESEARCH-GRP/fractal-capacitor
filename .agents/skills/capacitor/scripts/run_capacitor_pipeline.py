@@ -16,6 +16,7 @@ from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
+from momcap.geometry.via_wall_comb import generate_via_wall_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
@@ -45,6 +46,7 @@ def main() -> None:
             "via_tab_comb",
             "multi_tab_comb",
             "dense_tab_comb",
+            "via_wall_comb",
             "hilbert_aligned",
             "hilbert_alternating",
             "hilbert_dense",
@@ -87,6 +89,8 @@ def main() -> None:
         layout = generate_multi_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "dense_tab_comb":
         layout = generate_dense_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
+    elif topo == "via_wall_comb":
+        layout = generate_via_wall_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "hilbert_woven":
         layout = generate_hilbert_woven_mom(stk, size_cells=33)
     elif topo == "hilbert_dense":

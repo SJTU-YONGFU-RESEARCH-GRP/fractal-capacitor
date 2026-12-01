@@ -6,6 +6,7 @@ from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
+from momcap.geometry.via_wall_comb import generate_via_wall_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
@@ -32,6 +33,7 @@ __all__ = [
     "generate_finger_mom",
     "generate_multi_tab_comb_mom",
     "generate_via_tab_comb_mom",
+    "generate_via_wall_comb_mom",
     "generate_hilbert_dense_mom",
     "generate_hilbert_mom",
     "generate_hilbert_woven_mom",

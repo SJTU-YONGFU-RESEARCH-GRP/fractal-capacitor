@@ -148,6 +148,35 @@ def evaluate_surrogate(layout: CapacitorLayout, stackup: StackupConfig) -> Surro
                             * math.log1p(2.0 * h_ild / d_eff)
                         )
 
+    # 2b. Inter-layer via-to-via lateral & fringing capacitance through the ILD
+    for k in range(layout.num_layers - 1):
+        via_rule = stackup.via_between(k)
+        if via_rule is None:
+            continue
+        h_ild = stackup.ild_thickness_um(k)
+        eps_ild = stackup.eps_r_ild
+        plus_vias = sorted((v.as_rect for v in layout.vias if v.lower_idx == k and v.terminal == "+"), key=lambda r: r.x0)
+        minus_vias = sorted((v.as_rect for v in layout.vias if v.lower_idx == k and v.terminal == "-"), key=lambda r: r.x0)
+        if not plus_vias or not minus_vias:
+            continue
+        cutoff_v = 8.0 * max(via_rule.min_spacing_um, h_ild)
+        j_start = 0
+        for vp in plus_vias:
+            while j_start < len(minus_vias) and minus_vias[j_start].x1 < vp.x0 - cutoff_v:
+                j_start += 1
+            for j in range(j_start, len(minus_vias)):
+                vm = minus_vias[j]
+                if vm.x0 > vp.x1 + cutoff_v:
+                    break
+                length, gap, diag = _facing_overlap_and_gap(vp, vm)
+                if length > 0.0 and gap <= cutoff_v:
+                    c_lat += EPS0_FF_PER_UM * eps_ild * (length * h_ild / gap)
+                    w_eff = min(vp.min_dim, vm.min_dim)
+                    fringe_factor = (2.0 / math.pi) * math.log1p(2.0 * w_eff / (gap + 0.5 * h_ild))
+                    c_fringe += 0.5 * EPS0_FF_PER_UM * eps_ild * length * fringe_factor
+                elif diag > 0.0 and diag <= 3.0 * via_rule.min_spacing_um:
+                    c_fringe += 0.25 * EPS0_FF_PER_UM * eps_ild * (h_ild / (1.0 + diag / via_rule.min_spacing_um))
+
     # 3. Substrate parasitic capacitance C_sub (primarily bottom layer + unshielded upper area)
     c_sub = 0.0
     for k in range(layout.num_layers):

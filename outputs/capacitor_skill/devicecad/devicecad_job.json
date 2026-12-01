@@ -1,20 +1,20 @@
 {
-  "design_name": "dense_tab_comb_3L_N12",
-  "gds_file": "dense_tab_comb_3L_N12.gds",
+  "design_name": "via_wall_comb_3L_N12",
+  "gds_file": "via_wall_comb_3L_N12.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": -0.10500000000000001,
-        "y": 2.1050000000000004
+        "x": 0.9850000000000001,
+        "y": 0.07
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 1.715,
-        "y": 2.1050000000000004
+        "x": 0.9850000000000001,
+        "y": 4.279999999999999
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "dense_tab_comb_3L_N12_only_M1",
+      "name": "via_wall_comb_3L_N12_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "dense_tab_comb_3L_N12_only_M2",
+      "name": "via_wall_comb_3L_N12_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "dense_tab_comb_3L_N12_only_M3",
+      "name": "via_wall_comb_3L_N12_only_M3",
       "active_layers": [
         "M3"
       ],

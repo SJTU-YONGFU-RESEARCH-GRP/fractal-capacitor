@@ -22,6 +22,7 @@ from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
+from momcap.geometry.via_wall_comb import generate_via_wall_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
     generate_hilbert_dense_mom,
@@ -152,6 +153,21 @@ def build_layout_for_size(
     target_um: float,
 ) -> CapacitorLayout:
     n_l = stackup.num_layers
+    if topology == "via_wall_comb":
+        w_min = max(l.min_width_um for l in stackup.layers)
+        s = max(l.min_spacing_um for l in stackup.layers)
+        pad_w = max(w_min, *(v.size_um + 2.0 * v.min_enclosure_um for v in stackup.vias)) if (n_l > 1 and stackup.vias) else w_min
+        bus_w = max(pad_w, 2.0 * w_min)
+        pitch = pad_w + s
+        num_fingers = max(4, int(round((target_um - pad_w) / pitch)) + 1)
+        finger_len = max(2.0 * pad_w, target_um - 2.0 * bus_w - s)
+        return generate_via_wall_comb_mom(
+            stackup,
+            num_fingers=num_fingers,
+            finger_length_um=finger_len,
+            finger_spacing_um=s,
+            name=f"via_wall_comb_{n_l}L_{int(target_um)}um",
+        )
     if topology == "dense_tab_comb":
         w = max(l.min_width_um for l in stackup.layers)
         s = max(l.min_spacing_um for l in stackup.layers)
@@ -263,6 +279,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ((3, "cross_alternating"), "3L Cross-Fractal (Alt)", PURPLE_CYCLE[1], "-", "P"),
         ((3, "peano_alternating"), "3L Peano (Alt)", PURPLE_CYCLE[2], "-.", "X"),
         ((3, "hilbert_woven"), "3L Hilbert Woven", "#e67300", "-", "s"),
+        ((3, "via_wall_comb"), "3L Via-Wall Comb", "#4a148c", "--", "x"),
         ((3, "hilbert_dense"), "3L Hilbert Dense (Alt)", "#cc0000", ":", "o"),
         ((3, "hilbert_alternating"), "3L Hilbert (Alt)", PURPLE_CYCLE[3], ":", "*"),
         ((3, "voxel_woven"), "3L 3D Woven Voxel", BAR_EDGE, ":", "h"),
@@ -365,6 +382,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ("fingers_staggered", "Fingers\n(Stag)"),
         ("cross_alternating", "Cross\n(Alt)"),
         ("hilbert_woven", "Hilbert\nWoven"),
+        ("via_wall_comb", "Via-Wall\nComb"),
         ("hilbert_dense", "Hilbert\nDense"),
         ("peano_alternating", "Peano\n(Alt)"),
         ("hilbert_alternating", "Hilbert\n(Alt)"),
@@ -528,6 +546,7 @@ def main() -> None:
         (stk3, "fingers_staggered"),
         (stk3, "cross_alternating"),
         (stk3, "hilbert_woven"),
+        (stk3, "via_wall_comb"),
         (stk3, "hilbert_dense"),
         (stk3, "peano_alternating"),
         (stk3, "hilbert_alternating"),
