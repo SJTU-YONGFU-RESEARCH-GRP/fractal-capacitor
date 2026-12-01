@@ -12,6 +12,7 @@ from gds_chunks import split_large_gds
 from momcap.drc import check_drc
 from momcap.export_gds import export_gds
 from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
@@ -43,6 +44,7 @@ def main() -> None:
             "compact_comb",
             "via_tab_comb",
             "multi_tab_comb",
+            "dense_tab_comb",
             "hilbert_aligned",
             "hilbert_alternating",
             "hilbert_dense",
@@ -83,6 +85,8 @@ def main() -> None:
         layout = generate_via_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "multi_tab_comb":
         layout = generate_multi_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
+    elif topo == "dense_tab_comb":
+        layout = generate_dense_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "hilbert_woven":
         layout = generate_hilbert_woven_mom(stk, size_cells=33)
     elif topo == "hilbert_dense":

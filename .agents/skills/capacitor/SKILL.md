@@ -21,10 +21,7 @@ Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor
 ## Workflow
 
 ### 1. Generate or Implement the Capacitor Structure
-- Choose a target stackup from `momcap.stackup.get_stackup_preset`:
-  - `freepdk45_m1_m3` (default 45nm low-$k$ BEOL, $\varepsilon_r = 2.5$)
-  - `freepdk45_m2_m4` (elevated M2–M4 stackup)
-  - `generic_3layer` (symmetric 100nm-class $\text{SiO}_2$ BEOL)
+- **Target stackup**: **Always stick to `freepdk45_m1_m3` (M1–M3)** from `momcap.stackup.get_stackup_preset("freepdk45_m1_m3", num_layers=...)` for `/capacitor` design, benchmarking, and `REPORT.md` updates. (`freepdk45_m2_m4` and `generic_3layer` remain available for unit tests only.)
 - Either invoke an existing generator or add a new generator in `src/momcap/geometry/` returning a `CapacitorLayout` with `Rect`, `Via`, and `Port` (`+`, `-`) primitives:
   - Fingers: `generate_finger_mom(..., z_mode="aligned"|"alternating"|"staggered")`
   - Fractals: `generate_hilbert_mom` (order 1–6), `generate_peano_mom` (order 1–4), `generate_cross_fractal_mom` (depth 1–5)

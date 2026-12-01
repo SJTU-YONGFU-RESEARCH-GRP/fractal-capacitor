@@ -18,6 +18,7 @@
 - [3. KLayout GDSII Layout Visualizations (20×20 µm)](#3-klayout-gdsii-layout-visualizations-2020-µm)
   - [1L `fingers_aligned` (20×20 µm)](#1l-fingers_aligned-2020-µm)
   - [2L `fingers_aligned` (20×20 µm)](#2l-fingers_aligned-2020-µm)
+  - [3L `dense_tab_comb` (20×20 µm)](#3l-dense_tab_comb-2020-µm)
   - [3L `multi_tab_comb` (20×20 µm)](#3l-multi_tab_comb-2020-µm)
   - [3L `via_tab_comb` (20×20 µm)](#3l-via_tab_comb-2020-µm)
   - [3L `compact_comb` (20×20 µm)](#3l-compact_comb-2020-µm)
@@ -65,6 +66,7 @@
 
 | Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
 | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3L | `dense_tab_comb` | 100.7 | 168.75 | **1.676** | 0.559 | 73.6% | 10.8% | 15.6% | 0.22 | 844.5 |
 | 3L | `multi_tab_comb` | 100.7 | 167.35 | **1.662** | 0.554 | 73.6% | 10.9% | 15.5% | 0.50 | 384.2 |
 | 3L | `via_tab_comb` | 100.7 | 166.68 | **1.655** | 0.552 | 73.6% | 10.9% | 15.5% | 2.78 | 68.7 |
 | 3L | `compact_comb` | 99.3 | 163.89 | **1.650** | 0.550 | 73.5% | 10.9% | 15.5% | 0.53 | 368.4 |
@@ -84,6 +86,7 @@
 
 | Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
 | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3L | `dense_tab_comb` | 403.0 | 688.76 | **1.709** | 0.570 | 73.7% | 10.7% | 15.6% | 0.18 | 253.5 |
 | 3L | `multi_tab_comb` | 403.0 | 685.92 | **1.702** | 0.567 | 73.7% | 10.7% | 15.6% | 0.38 | 122.2 |
 | 3L | `via_tab_comb` | 403.0 | 684.52 | **1.699** | 0.566 | 73.7% | 10.8% | 15.6% | 2.80 | 16.6 |
 | 3L | `compact_comb` | 400.2 | 678.92 | **1.696** | 0.565 | 73.6% | 10.8% | 15.6% | 0.50 | 94.0 |
@@ -103,6 +106,7 @@
 
 | Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
 | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3L | `dense_tab_comb` | 1224.7 | 2110.56 | **1.723** | 0.574 | 73.7% | 10.6% | 15.6% | 0.16 | 91.7 |
 | 3L | `multi_tab_comb` | 1224.7 | 2105.59 | **1.719** | 0.573 | 73.7% | 10.7% | 15.6% | 0.33 | 45.9 |
 | 3L | `via_tab_comb` | 1224.7 | 2103.08 | **1.717** | 0.572 | 73.7% | 10.7% | 15.6% | 2.81 | 5.4 |
 | 3L | `compact_comb` | 1224.7 | 2103.05 | **1.717** | 0.572 | 73.7% | 10.7% | 15.6% | 0.49 | 31.0 |
@@ -122,6 +126,7 @@
 
 | Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
 | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3L | `dense_tab_comb` | 2505.5 | 4332.53 | **1.729** | 0.576 | 73.7% | 10.6% | 15.6% | 0.16 | 46.4 |
 | 3L | `multi_tab_comb` | 2505.5 | 4325.46 | **1.726** | 0.575 | 73.7% | 10.6% | 15.6% | 0.31 | 23.7 |
 | 3L | `via_tab_comb` | 2505.5 | 4321.85 | **1.725** | 0.575 | 73.7% | 10.7% | 15.6% | 2.81 | 2.6 |
 | 3L | `compact_comb` | 2498.5 | 4307.80 | **1.724** | 0.575 | 73.7% | 10.7% | 15.6% | 0.48 | 15.3 |
@@ -141,6 +146,7 @@
 
 | Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
 | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3L | `dense_tab_comb` | 10023.0 | 17399.98 | **1.736** | 0.579 | 73.7% | 10.6% | 15.7% | 0.15 | 12.2 |
 | 3L | `multi_tab_comb` | 10023.0 | 17385.81 | **1.735** | 0.578 | 73.7% | 10.6% | 15.6% | 0.29 | 6.4 |
 | 3L | `via_tab_comb` | 10023.0 | 17378.52 | **1.734** | 0.578 | 73.7% | 10.6% | 15.6% | 2.82 | 0.6 |
 | 3L | `compact_comb` | 9995.0 | 17329.78 | **1.734** | 0.578 | 73.7% | 10.6% | 15.6% | 0.48 | 3.8 |
@@ -167,6 +173,9 @@ Rendered directly from exported 20×20 µm GDSII files using headless KLayout (`
 
 ### 2L `fingers_aligned` (20×20 µm)
 ![2L `fingers_aligned` (20×20 µm)](outputs/scaling/images/2L_fingers_aligned_20um.png)
+
+### 3L `dense_tab_comb` (20×20 µm)
+![3L `dense_tab_comb` (20×20 µm)](outputs/scaling/images/3L_dense_tab_comb_20um.png)
 
 ### 3L `multi_tab_comb` (20×20 µm)
 ![3L `multi_tab_comb` (20×20 µm)](outputs/scaling/images/3L_multi_tab_comb_20um.png)

@@ -7,6 +7,7 @@ import pytest
 
 from momcap.drc import check_drc
 from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
@@ -62,6 +63,17 @@ def test_via_tab_comb_drc_clean(preset: str, n_layers: int) -> None:
 def test_multi_tab_comb_drc_clean(preset: str, n_layers: int) -> None:
     stk = get_stackup_preset(preset, num_layers=n_layers)
     layout = generate_multi_tab_comb_mom(stk, num_fingers=10, finger_length_um=3.0)
+    report = check_drc(layout, stk)
+    assert report.passed, report.summary()
+    assert report.plus_components == 1
+    assert report.minus_components == 1
+
+
+@pytest.mark.parametrize("preset", ["freepdk45_m1_m3", "generic_3layer"])
+@pytest.mark.parametrize("n_layers", [1, 2, 3])
+def test_dense_tab_comb_drc_clean(preset: str, n_layers: int) -> None:
+    stk = get_stackup_preset(preset, num_layers=n_layers)
+    layout = generate_dense_tab_comb_mom(stk, num_fingers=10, finger_length_um=3.0)
     report = check_drc(layout, stk)
     assert report.passed, report.summary()
     assert report.plus_components == 1

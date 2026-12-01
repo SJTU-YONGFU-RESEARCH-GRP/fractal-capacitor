@@ -2,6 +2,7 @@
 
 from momcap.geometry.base import CapacitorLayout, Port, Rect, Via
 from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
@@ -27,6 +28,7 @@ __all__ = [
     "Rect",
     "Via",
     "generate_compact_comb_mom",
+    "generate_dense_tab_comb_mom",
     "generate_finger_mom",
     "generate_multi_tab_comb_mom",
     "generate_via_tab_comb_mom",

@@ -1,20 +1,20 @@
 {
-  "design_name": "hilbert_woven_3L_m33",
-  "gds_file": "hilbert_woven_3L_m33.gds",
+  "design_name": "dense_tab_comb_3L_N12",
+  "gds_file": "dense_tab_comb_3L_N12.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": 0.035,
-        "y": 1.155
+        "x": -0.10500000000000001,
+        "y": 2.1050000000000004
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 2.555,
-        "y": 1.155
+        "x": 1.715,
+        "y": 2.1050000000000004
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "hilbert_woven_3L_m33_only_M1",
+      "name": "dense_tab_comb_3L_N12_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "hilbert_woven_3L_m33_only_M2",
+      "name": "dense_tab_comb_3L_N12_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "hilbert_woven_3L_m33_only_M3",
+      "name": "dense_tab_comb_3L_N12_only_M3",
       "active_layers": [
         "M3"
       ],
