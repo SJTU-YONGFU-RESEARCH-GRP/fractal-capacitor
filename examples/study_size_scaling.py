@@ -43,6 +43,8 @@ from momcap.plot_style import (
     apply_style,
 )
 from momcap.render_gds import is_klayout_available, render_gds_to_image
+from momcap.solvers.devicecad_backend import DeviceCADConfig, is_devicecad_available, run_devicecad
+from momcap.solvers.openems_backend import OpenEMSConfig, is_openems_available, run_openems
 from momcap.stackup import StackupConfig, get_stackup_preset
 from momcap.surrogate import SurrogateResult, evaluate_surrogate
 
@@ -462,6 +464,11 @@ def write_report(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Size-scaling study for 1-3L MOM capacitors.")
     parser.add_argument("--replot", action="store_true", help="Regenerate plots and REPORT.md from cached JSON")
+    parser.add_argument(
+        "--prepare-solvers",
+        action="store_true",
+        help="Generate (and run if installed) openEMS/DeviceCAD jobs for all designs at 10x10 um",
+    )
     args = parser.parse_args()
 
     out_dir = Path("outputs/scaling")
@@ -512,6 +519,8 @@ def main() -> None:
         figures = plot_scaling_figures(rows, out_dir)
         write_report(rows, figures, rendered_images, Path("REPORT.md"))
         print(f"Replotted {len(figures)} SVGs and regenerated REPORT.md from {cache_json}.")
+        if args.prepare_solvers:
+            _prepare_all_solvers(configs, out_dir)
         return
 
     rows: list[ScalingRow] = []
@@ -587,7 +596,36 @@ def main() -> None:
     cache_json.write_text(json.dumps([asdict(r) for r in rows], indent=2), encoding="utf-8")
     figures = plot_scaling_figures(rows, out_dir)
     write_report(rows, figures, rendered_images, Path("REPORT.md"))
+    _prepare_all_solvers(configs, out_dir)
     print(f"\nGenerated REPORT.md with {len(rows)} evaluations and {len(rendered_images)} KLayout images.")
+
+
+def _prepare_all_solvers(configs: list[tuple[StackupConfig, str]], out_dir: Path) -> None:
+    """Generate (and run if installed) openEMS + DeviceCAD jobs for all benchmarked designs at 10x10 um."""
+    solvers_dir = out_dir / "solvers"
+    oems_avail = is_openems_available()
+    dcad_avail = is_devicecad_available()
+    for stk, topo in configs:
+        layout = build_layout_for_size(stk, topo, 10.0)
+        tag = f"{stk.num_layers}L_{topo}"
+        run_openems(
+            layout,
+            stk,
+            solvers_dir / tag / "openems",
+            cfg=OpenEMSConfig(),
+            dry_run=not oems_avail,
+        )
+        run_devicecad(
+            layout,
+            stk,
+            solvers_dir / tag / "devicecad",
+            cfg=DeviceCADConfig(ablate_layers=(stk.num_layers > 1)),
+            dry_run=not dcad_avail,
+        )
+    print(
+        f"Prepared openEMS & DeviceCAD jobs for {len(configs)} designs in {solvers_dir} "
+        f"(openEMS_exec={oems_avail}, DeviceCAD_exec={dcad_avail})."
+    )
 
 
 if __name__ == "__main__":

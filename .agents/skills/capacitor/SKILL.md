@@ -40,9 +40,13 @@ Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor
   - Computes $C_{\text{lat}}$, $C_{\text{area}}$, $C_{\text{fringe}}$, $C_{\text{total}}$, $C_{\text{sub}}$, $R_s$, density ($\text{fF}/\mu\text{m}^2$), **density per layer** (`density_per_layer_ff_per_um2`, $\text{density}/L$ in $\text{fF}/(\mu\text{m}^2 \cdot \text{layer})$), and $Q(f)$.
   - Always compare the new design's $\text{density}/L$ against the `fingers_alternating` and `fingers_aligned` baselines at the same stackup and footprint.
 - **openEMS FDTD** (`momcap.solvers.openems_backend.run_openems`):
-  - Generates `run_openems.py` + `geometry.json` and executes FDTD if `CSXCAD`/`openEMS` are installed (pass `dry_run=True` otherwise).
+  - Generates `run_openems.py` + `geometry.json` and executes FDTD for **all** benchmarked designs if `CSXCAD`/`openEMS` are installed (or exports `dry_run=True` solver decks when unavailable).
 - **DeviceCAD** (`momcap.solvers.devicecad_backend.run_devicecad`):
-  - Exports GDSII + `devicecad_job.json` (with optional `ablate_layers=True` for isolating $C_{\text{lat}}/C_{\text{area}}/C_{\text{fringe}}$) and runs `devicecad` if available.
+  - Exports GDSII + `devicecad_job.json` (with `ablate_layers=True` on multi-layer designs for isolating $C_{\text{lat}}/C_{\text{area}}/C_{\text{fringe}}$) and runs `devicecad` for **all** designs when available.
+  - To prepare (and run when installed) `openEMS` + `DeviceCAD` jobs for every design in `REPORT.md`, run:
+    ```bash
+    PYTHONPATH=src python3 examples/study_size_scaling.py --replot --prepare-solvers
+    ```
 
 ### 4. Export GDSII & Render Visual Layout Image
 - Export GDSII using `momcap.export_gds.export_gds(layout, stackup, out_gds)`.
@@ -68,7 +72,7 @@ Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor
   PYTHONPATH=src python3 .agents/skills/capacitor/scripts/run_capacitor_pipeline.py \
     --topology hilbert_alternating --layers 3 --order 4 --stackup freepdk45_m1_m3 --dry-run
   ```
-- For full $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$ density scaling and `REPORT.md` regeneration (tables sorted by descending $\text{density}/L$):
+- For full $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$ density scaling, `REPORT.md` regeneration (tables sorted by descending $\text{density}/L$), and `openEMS`/`DeviceCAD` job generation across **all** designs:
   ```bash
   PYTHONPATH=src python3 examples/study_size_scaling.py
   ```
