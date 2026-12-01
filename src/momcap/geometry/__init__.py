@@ -5,6 +5,7 @@ from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
+from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.via_wall_comb import generate_via_wall_comb_mom
 from momcap.geometry.fractals import (
@@ -32,6 +33,7 @@ __all__ = [
     "generate_dense_tab_comb_mom",
     "generate_finger_mom",
     "generate_multi_tab_comb_mom",
+    "generate_native_pitch_comb_mom",
     "generate_via_tab_comb_mom",
     "generate_via_wall_comb_mom",
     "generate_hilbert_dense_mom",

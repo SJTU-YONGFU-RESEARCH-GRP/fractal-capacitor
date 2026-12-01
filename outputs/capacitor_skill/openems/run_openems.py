@@ -1,4 +1,4 @@
-"""Auto-generated openEMS FDTD simulation for via_wall_comb_3L_N12."""
+"""Auto-generated openEMS FDTD simulation for native_pitch_comb_3L_W2."""
 import json
 from pathlib import Path
 import numpy as np

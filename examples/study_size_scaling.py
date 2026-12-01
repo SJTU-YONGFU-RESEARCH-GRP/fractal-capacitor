@@ -21,6 +21,7 @@ from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
+from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.via_wall_comb import generate_via_wall_comb_mom
 from momcap.geometry.fractals import (
@@ -153,6 +154,18 @@ def build_layout_for_size(
     target_um: float,
 ) -> CapacitorLayout:
     n_l = stackup.num_layers
+    if topology == "native_pitch_comb":
+        w_top = max(l.min_width_um for l in stackup.layers)
+        s_top = max(l.min_spacing_um for l in stackup.layers)
+        side_overhead = 2.0 * (w_top + s_top) if n_l > 1 else 0.0
+        usable_w = max(0.5, target_um - side_overhead)
+        finger_len = max(2.0 * w_top, target_um - 2.0 * w_top - s_top)
+        return generate_native_pitch_comb_mom(
+            stackup,
+            core_width_um=usable_w,
+            finger_length_um=finger_len,
+            name=f"native_pitch_comb_{n_l}L_{int(target_um)}um",
+        )
     if topology == "via_wall_comb":
         w_min = max(l.min_width_um for l in stackup.layers)
         s = max(l.min_spacing_um for l in stackup.layers)
@@ -267,6 +280,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
 
     # Explicit display order & dev-plot color scheme
     series_spec = [
+        ((3, "native_pitch_comb"), "3L Native-Pitch Comb", "#cc0000", "-", "*"),
         ((3, "dense_tab_comb"), "3L Dense-Tab Comb", "#0033cc", "-", "^"),
         ((3, "multi_tab_comb"), "3L Multi-Tab Comb", "#006400", "-", "H"),
         ((3, "via_tab_comb"), "3L Via-Tab Comb", "#000000", "-", "d"),
@@ -373,6 +387,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
 
     # 3 & 4. Individual 3L Component Breakdown bar charts at 10x10 um and 100x100 um
     topos_3l = [
+        ("native_pitch_comb", "Native-Pitch\nComb"),
         ("dense_tab_comb", "Dense-Tab\nComb"),
         ("multi_tab_comb", "Multi-Tab\nComb"),
         ("via_tab_comb", "Via-Tab\nComb"),
@@ -537,6 +552,7 @@ def main() -> None:
     configs: list[tuple[StackupConfig, str]] = [
         (stk1, "fingers_aligned"),
         (stk2, "fingers_aligned"),
+        (stk3, "native_pitch_comb"),
         (stk3, "dense_tab_comb"),
         (stk3, "multi_tab_comb"),
         (stk3, "via_tab_comb"),
@@ -584,12 +600,12 @@ def main() -> None:
 
     for sz in TARGET_SIZES_UM:
         for stk, topo in configs:
-            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "hilbert_woven") or sz <= 20.0:
+            if topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "native_pitch_comb", "hilbert_woven") or sz <= 20.0:
                 layout = build_layout_for_size(stk, topo, sz)
                 surr = evaluate_surrogate(layout, stk)
                 x0, y0, x1, y1 = layout.bbox
                 actual_w, actual_h = x1 - x0, y1 - y0
-                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "hilbert_woven")):
+                if sz == 20.0 and not (topo.startswith("fingers_") or topo in ("compact_comb", "via_tab_comb", "multi_tab_comb", "dense_tab_comb", "native_pitch_comb", "hilbert_woven")):
                     cache_20um[(stk.num_layers, topo)] = (surr, actual_w, actual_h)
             else:
                 # Scale 35-100 um tiled fractal/voxel arrays from the 20x20 um tiled super-array

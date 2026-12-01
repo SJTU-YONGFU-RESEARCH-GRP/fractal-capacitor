@@ -30,7 +30,8 @@
   - **Compact alternating comb** (`generate_compact_comb_mom`): `min_width` horizontal busbars + opposite-polarity outer fingers next to vertical via rails (beats `fingers_alternating` on $\text{density}/L$).
   - **Via-tab alternating comb** (`generate_via_tab_comb_mom`): `min_width` vertical rails with corner via-landing tabs and guaranteed even finger count.
   - **Multi-tab alternating comb** (`generate_multi_tab_comb_mom`): `min_width` vertical rails with distributed periodic via-landing tabs.
-  - **Dense-tab alternating comb** (`generate_dense_tab_comb_mom`): `min_width` vertical rails with tightest DRC-legal via-tab pitch (`pad_w + s_min`), achieving #1 $\text{density}/L$ across 10–100 µm with ~2× higher $Q$.
+  - **Dense-tab alternating comb** (`generate_dense_tab_comb_mom`): `min_width` vertical rails with tightest DRC-legal via-tab pitch (`pad_w + s_min`).
+  - **Native-pitch Vernier comb** (`generate_native_pitch_comb_mom`): packs each layer at its own native BEOL pitch (`M1` at `0.065/0.065 µm`, `M2–M3` at `0.070/0.070 µm`) for a 3D Vernier interweave, achieving #1 $\text{density}/L$ (`0.581 fF/µm²/L` at `100×100 µm`).
   - **3D cross-layer via-wall comb** (`generate_via_wall_comb_mom`): `M1–VIA1–M2–VIA2–M3` vertical electrode walls throughout the active core harvesting via-to-via lateral capacitance through the ILD.
   - **Space-filling & interwoven fractals**: Hilbert (`generate_hilbert_mom`, `generate_hilbert_dense_mom` with `w_min`/`s_min` stride-4 interleaving, and 3-layer orthogonal `generate_hilbert_woven_mom`), Peano (`generate_peano_mom`), and Cross (`generate_cross_fractal_mom`).
   - **3D voxel search**: Woven/checkerboard 3D voxel grids (`generate_voxel_mom`, `generate_3d_woven_grid`, `generate_3d_checkerboard_grid`) with simulated annealing optimization (`optimize_voxel_sa`).
@@ -165,6 +166,7 @@ fractal-capacitor/
 │   │   ├── fingers.py
 │   │   ├── fractals.py
 │   │   ├── multi_tab_comb.py
+│   │   ├── native_pitch_comb.py
 │   │   ├── via_tab_comb.py
 │   │   ├── via_wall_comb.py
 │   │   └── voxel_search.py

@@ -1,20 +1,20 @@
 {
-  "design_name": "via_wall_comb_3L_N12",
-  "gds_file": "via_wall_comb_3L_N12.gds",
+  "design_name": "native_pitch_comb_3L_W2",
+  "gds_file": "native_pitch_comb_3L_W2.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": 0.9850000000000001,
-        "y": 0.07
+        "x": -0.12000000000000001,
+        "y": 2.105
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 0.9850000000000001,
-        "y": 4.279999999999999
+        "x": 2.2899999999999996,
+        "y": 2.105
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "via_wall_comb_3L_N12_only_M1",
+      "name": "native_pitch_comb_3L_W2_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "via_wall_comb_3L_N12_only_M2",
+      "name": "native_pitch_comb_3L_W2_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "via_wall_comb_3L_N12_only_M3",
+      "name": "native_pitch_comb_3L_W2_only_M3",
       "active_layers": [
         "M3"
       ],
