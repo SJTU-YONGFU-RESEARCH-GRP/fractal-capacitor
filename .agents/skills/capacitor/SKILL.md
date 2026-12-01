@@ -10,10 +10,13 @@ description: >-
 
 Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor topology, running parasitic extraction / simulation, or executing the regression and size-scaling workflow in `momcap`.
 
-> **Primary Design Goal — Maximize $\text{density}/L$**: When developing new capacitor designs, the primary figure of merit is **capacitance density per layer** ($\text{density}/L = C_{\text{total}} / (\text{Area} \cdot N_{\text{layers}})$ in $\text{fF}/(\mu\text{m}^2 \cdot \text{layer})$, reported as `surr.density_per_layer_ff_per_um2`). A new multi-layer topology should aim to beat existing $\text{density}/L$ baselines (e.g., on `freepdk45_m1_m3` at $50\times 50\ \mu\text{m}$: `1L fingers_aligned` $= 0.537$, `3L fingers_alternating` $= 0.573\ \text{fF}/(\mu\text{m}^2 \cdot \text{layer})$) by:
-> - Maximizing minimum-spacing lateral coupling perimeter per unit area ($C_{\text{lat}}$).
-> - Exploiting opposite-polarity vertical layer alternation (`alternating` / `woven`) to harvest inter-layer $C_{\text{area}}$ and $C_{\text{fringe}}$ so multi-layer $\text{density}/L$ exceeds single-layer $\text{density}/L$.
-> - Minimizing dead busbar/routing area while keeping $R_s$ low and DRC/connectivity clean.
+> **Primary Design Goal — Maximize $\text{density}/L$**: When developing new capacitor designs, the primary figure of merit is **capacitance density per layer** ($\text{density}/L = C_{\text{total}} / (\text{Area} \cdot N_{\text{layers}})$ in $\text{fF}/(\mu\text{m}^2 \cdot \text{layer})$, reported as `surr.density_per_layer_ff_per_um2`). Before designing a new structure, **always read `REPORT.md` and `outputs/scaling/scaling_results.json`** to inspect the current champion $\text{density}/L$ and apply the learnings from prior benchmarks:
+>
+> ### Design Learnings from Prior Benchmarks (`freepdk45_m1_m3`)
+> 1. **Keep core pitch at `w_min + s_min` (`0.070 + 0.070 µm`)**: At 45nm BEOL (`t ≈ 0.14 µm`, `s_min = 0.070 µm`), lateral sidewall $C_{\text{lat}}$ accounts for ~73–87% of total capacitance. Coarsening the core pitch to fit via enclosures (`0.100 µm` in fractals/voxels) cuts $\text{density}/L$ by ~50%. Keep via enclosures strictly on busbars/rails, never in the active core.
+> 2. **Use opposite-polarity vertical alternation (`alternating`)**: `3L fingers_alternating` beats `3L fingers_aligned` (`0.573` vs. `0.523 fF/µm²/L` at $50\times 50\ \mu\text{m}$) by harvesting ~10.7% vertical $C_{\text{area}}$ between adjacent layers without losing $C_{\text{lat}}$.
+> 3. **Eliminate dead busbar/rail area and activate outer gaps**: `3L compact_comb` beats `3L fingers_alternating` (`0.578` vs. `0.577 fF/µm²/L` at $100\times 100\ \mu\text{m}$; `0.550` vs. `0.540` at $10\times 10\ \mu\text{m}$) by shrinking horizontal busbars to `w_min` (placing vias on vertical rails) and flipping outer-finger polarity so rail-to-finger gaps contribute $C_{\text{lat}}$.
+> 4. **Verify $R_s$ and $Q$ alongside $\text{density}/L$**: Ensure multi-layer via strapping keeps $R_s$ low and $Q@5\text{GHz}$ competitive.
 
 ## Workflow
 
@@ -65,10 +68,10 @@ Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor
   PYTHONPATH=src python3 .agents/skills/capacitor/scripts/run_capacitor_pipeline.py \
     --topology hilbert_alternating --layers 3 --order 4 --stackup freepdk45_m1_m3 --dry-run
   ```
-- For full $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$ density scaling and `REPORT.md` regeneration:
+- For full $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$ density scaling and `REPORT.md` regeneration (tables sorted by descending $\text{density}/L$):
   ```bash
   PYTHONPATH=src python3 examples/study_size_scaling.py
   ```
 
-### 6. Update `README.md`
-- Whenever using `/capacitor` to add topologies, stackups, solver backends, scripts, or updated scaling/benchmark results, update `README.md` to reflect the new capabilities, evaluation tables, project layout, and usage commands.
+### 6. Update `README.md` & Check In Results
+- Whenever using `/capacitor` to add topologies, stackups, solver backends, scripts, or updated scaling/benchmark results, update `README.md` and `REPORT.md`, run `gds_chunks.py split outputs --untrack` for any `.gds` $\ge 25\ \text{MB}$, verify `pytest -q`, and commit & push the results.

@@ -388,7 +388,10 @@ def write_report(
         lines.append("")
         lines.append("| Layers | Topology | Actual Area (µm²) | $C_{\\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\\text{lat}}$ (%) | $C_{\\text{area}}$ (%) | $C_{\\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |")
         lines.append("| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
-        sub = sorted([r for r in rows if r.target_um == sz], key=lambda x: (x.num_layers, -x.surr.density_ff_per_um2))
+        sub = sorted(
+            [r for r in rows if r.target_um == sz],
+            key=lambda x: (-(x.surr.density_ff_per_um2 / x.num_layers), -x.surr.density_ff_per_um2),
+        )
         for r in sub:
             s = r.surr
             d_per_l = s.density_ff_per_um2 / r.num_layers
