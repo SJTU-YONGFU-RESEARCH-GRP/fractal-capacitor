@@ -28,7 +28,8 @@
 - **1–3 layer MOM topologies**:
   - **Interdigitated fingers** (`generate_finger_mom`): `aligned`, `alternating`, and `staggered` multi-layer stacking modes.
   - **Compact alternating comb** (`generate_compact_comb_mom`): `min_width` horizontal busbars + opposite-polarity outer fingers next to vertical via rails (beats `fingers_alternating` on $\text{density}/L$).
-  - **Via-tab alternating comb** (`generate_via_tab_comb_mom`): `min_width` vertical rails with corner via-landing tabs and guaranteed even finger count (highest $\text{density}/L$ across 10–100 µm).
+  - **Via-tab alternating comb** (`generate_via_tab_comb_mom`): `min_width` vertical rails with corner via-landing tabs and guaranteed even finger count.
+  - **Multi-tab alternating comb** (`generate_multi_tab_comb_mom`): `min_width` vertical rails with distributed periodic via-landing tabs (highest $\text{density}/L$ across 10–100 µm with ~9× lower $R_s$).
   - **Space-filling fractals**: Hilbert (`generate_hilbert_mom`), Peano (`generate_peano_mom`), and Cross (`generate_cross_fractal_mom`) with `aligned` or `alternating` vertical polarity.
   - **3D voxel search**: Woven/checkerboard 3D voxel grids (`generate_voxel_mom`, `generate_3d_woven_grid`, `generate_3d_checkerboard_grid`) with simulated annealing optimization (`optimize_voxel_sa`).
 - **BEOL stackup presets**: `freepdk45_m1_m3`, `freepdk45_m2_m4`, and `generic_3layer` via `get_stackup_preset`.
@@ -160,6 +161,7 @@ fractal-capacitor/
 │   │   ├── compact_comb.py
 │   │   ├── fingers.py
 │   │   ├── fractals.py
+│   │   ├── multi_tab_comb.py
 │   │   ├── via_tab_comb.py
 │   │   └── voxel_search.py
 │   └── solvers/

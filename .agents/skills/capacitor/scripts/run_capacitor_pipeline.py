@@ -13,6 +13,7 @@ from momcap.drc import check_drc
 from momcap.export_gds import export_gds
 from momcap.geometry.compact_comb import generate_compact_comb_mom
 from momcap.geometry.fingers import generate_finger_mom
+from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
@@ -39,6 +40,7 @@ def main() -> None:
             "fingers_staggered",
             "compact_comb",
             "via_tab_comb",
+            "multi_tab_comb",
             "hilbert_aligned",
             "hilbert_alternating",
             "peano_aligned",
@@ -75,6 +77,8 @@ def main() -> None:
         layout = generate_compact_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "via_tab_comb":
         layout = generate_via_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
+    elif topo == "multi_tab_comb":
+        layout = generate_multi_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo.startswith("hilbert_"):
         layout = generate_hilbert_mom(stk, order=args.order or 3, z_mode=topo.split("_", 1)[1])  # type: ignore[arg-type]
     elif topo.startswith("peano_"):

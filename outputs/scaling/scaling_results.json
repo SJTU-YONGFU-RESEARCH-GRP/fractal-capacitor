@@ -1043,5 +1043,100 @@
       "num_layers": 3
     },
     "drc_ok": true
+  },
+  {
+    "target_um": 10.0,
+    "actual_w_um": 10.07,
+    "actual_h_um": 10.0,
+    "num_layers": 3,
+    "topology": "multi_tab_comb",
+    "surr": {
+      "c_lat_ff": 123.12723102031416,
+      "c_area_ff": 18.2002257672344,
+      "c_fringe_ff": 26.01797434809978,
+      "c_total_ff": 167.34543113564834,
+      "c_sub_ff": 4.11648008082599,
+      "r_series_ohm": 0.49514621922550284,
+      "footprint_area_um2": 100.7,
+      "density_ff_per_um2": 1.6618215604334492,
+      "num_layers": 3
+    },
+    "drc_ok": true
+  },
+  {
+    "target_um": 20.0,
+    "actual_w_um": 20.150000000000006,
+    "actual_h_um": 20.0,
+    "num_layers": 3,
+    "topology": "multi_tab_comb",
+    "surr": {
+      "c_lat_ff": 505.2907708120112,
+      "c_area_ff": 73.59527128591937,
+      "c_fringe_ff": 107.0351797137579,
+      "c_total_ff": 685.9212218116885,
+      "c_sub_ff": 16.344758384765047,
+      "r_series_ohm": 0.379775308808024,
+      "footprint_area_um2": 403.0000000000001,
+      "density_ff_per_um2": 1.7020377712448842,
+      "num_layers": 3
+    },
+    "drc_ok": true
+  },
+  {
+    "target_um": 35.0,
+    "actual_w_um": 34.99000000000001,
+    "actual_h_um": 35.0,
+    "num_layers": 3,
+    "topology": "multi_tab_comb",
+    "surr": {
+      "c_lat_ff": 1551.9121271806819,
+      "c_area_ff": 224.60322315016185,
+      "c_fringe_ff": 329.0724496654682,
+      "c_total_ff": 2105.5877999963122,
+      "c_sub_ff": 49.501685337226384,
+      "r_series_ohm": 0.32948151886589705,
+      "footprint_area_um2": 1224.6500000000003,
+      "density_ff_per_um2": 1.71933842321995,
+      "num_layers": 3
+    },
+    "drc_ok": true
+  },
+  {
+    "target_um": 50.0,
+    "actual_w_um": 50.11000000000001,
+    "actual_h_um": 50.0,
+    "num_layers": 3,
+    "topology": "multi_tab_comb",
+    "surr": {
+      "c_lat_ff": 3188.7179368370844,
+      "c_area_ff": 460.31985392371865,
+      "c_fringe_ff": 676.4223299570098,
+      "c_total_ff": 4325.460120717813,
+      "c_sub_ff": 101.1362746671626,
+      "r_series_ohm": 0.30991580677883246,
+      "footprint_area_um2": 2505.5000000000005,
+      "density_ff_per_um2": 1.7263859990891288,
+      "num_layers": 3
+    },
+    "drc_ok": true
+  },
+  {
+    "target_um": 100.0,
+    "actual_w_um": 100.22999999999999,
+    "actual_h_um": 99.99999999999999,
+    "num_layers": 3,
+    "topology": "multi_tab_comb",
+    "surr": {
+      "c_lat_ff": 12819.879759252959,
+      "c_area_ff": 1845.1717166591884,
+      "c_fringe_ff": 2720.7567711815477,
+      "c_total_ff": 17385.808247093693,
+      "c_sub_ff": 403.94086627003674,
+      "r_series_ohm": 0.2868498833847712,
+      "footprint_area_um2": 10022.999999999998,
+      "density_ff_per_um2": 1.734591264800329,
+      "num_layers": 3
+    },
+    "drc_ok": true
   }
 ]
