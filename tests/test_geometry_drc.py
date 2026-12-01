@@ -12,6 +12,7 @@ from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
+    generate_hilbert_dense_mom,
     generate_hilbert_mom,
     generate_peano_mom,
 )
@@ -75,6 +76,7 @@ def test_hilbert_peano_cross_drc_clean(n_layers: int, z_mode: str) -> None:
 
     for layout in (
         generate_hilbert_mom(stk, order=2, z_mode=z_mode),  # type: ignore[arg-type]
+        generate_hilbert_dense_mom(stk, order=2, z_mode=z_mode),  # type: ignore[arg-type]
         generate_peano_mom(stk, order=1, z_mode=z_mode),  # type: ignore[arg-type]
         generate_cross_fractal_mom(stk, depth=2, z_mode=z_mode),  # type: ignore[arg-type]
     ):

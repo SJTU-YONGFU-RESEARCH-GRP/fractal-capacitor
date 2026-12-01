@@ -23,6 +23,7 @@ from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
+    generate_hilbert_dense_mom,
     generate_hilbert_mom,
     generate_peano_mom,
 )
@@ -202,7 +203,9 @@ def build_layout_for_size(
         z_mode = topology.split("_", 1)[1]
         return make_finger_for_size(stackup, target_um, z_mode)
 
-    if topology == "hilbert_alternating":
+    if topology == "hilbert_dense":
+        unit = generate_hilbert_dense_mom(stackup, order=4, z_mode="alternating" if n_l > 1 else "aligned")
+    elif topology == "hilbert_alternating":
         unit = generate_hilbert_mom(stackup, order=3, z_mode="alternating" if n_l > 1 else "aligned")
     elif topology == "hilbert_aligned":
         unit = generate_hilbert_mom(stackup, order=3, z_mode="aligned")
@@ -234,6 +237,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ((1, "fingers_aligned"), "1L Fingers (Aligned)", ORANGE, "--", "o"),
         ((3, "cross_alternating"), "3L Cross-Fractal (Alt)", PURPLE_CYCLE[1], "-", "P"),
         ((3, "peano_alternating"), "3L Peano (Alt)", PURPLE_CYCLE[2], "-.", "X"),
+        ((3, "hilbert_dense"), "3L Hilbert Dense (Alt)", "#cc0000", ":", "o"),
         ((3, "hilbert_alternating"), "3L Hilbert (Alt)", PURPLE_CYCLE[3], ":", "*"),
         ((3, "voxel_woven"), "3L 3D Woven Voxel", BAR_EDGE, ":", "h"),
     ]
@@ -333,6 +337,7 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ("fingers_aligned", "Fingers\n(Aligned)"),
         ("fingers_staggered", "Fingers\n(Stag)"),
         ("cross_alternating", "Cross\n(Alt)"),
+        ("hilbert_dense", "Hilbert\nDense"),
         ("peano_alternating", "Peano\n(Alt)"),
         ("hilbert_alternating", "Hilbert\n(Alt)"),
         ("voxel_woven", "3D Woven\nVoxel"),
@@ -493,6 +498,7 @@ def main() -> None:
         (stk3, "fingers_alternating"),
         (stk3, "fingers_staggered"),
         (stk3, "cross_alternating"),
+        (stk3, "hilbert_dense"),
         (stk3, "peano_alternating"),
         (stk3, "hilbert_alternating"),
         (stk3, "voxel_woven"),

@@ -230,6 +230,146 @@ def generate_hilbert_mom(
     )
 
 
+def generate_hilbert_dense_mom(
+    stackup: StackupConfig,
+    order: int = 4,
+    z_mode: FractalZMode = "alternating",
+    tab_pitch_um: float = 0.5,
+    add_vias: bool = True,
+    name: str | None = None,
+) -> CapacitorLayout:
+    """Generate a dense w_min/s_min-pitch stride-4 interleaved Hilbert MOM capacitor (order 1..5).
+
+    Uses stride-4 embedding so opposite-polarity tracks interleave at the minimum
+    BEOL pitch (w_min + s_min) instead of coarsening the core for via enclosures,
+    with distributed via-landing tabs placed only on the outer vertical rails.
+    """
+    if not (1 <= order <= 5):
+        raise ValueError(f"Hilbert order must be in [1, 5], got {order}")
+    n = 2**order
+    pts = [_hilbert_d2xy(n, d) for d in range(n * n)]
+
+    m = 4 * n + 1
+    grid = np.zeros((m, m), dtype=np.int8)
+    for i, (cx, cy) in enumerate(pts):
+        gx, gy = 4 * cx + 2, 4 * cy + 2
+        grid[gy, gx] = 1
+        if i > 0:
+            px, py = pts[i - 1]
+            pgx, pgy = 4 * px + 2, 4 * py + 2
+            y0, y1 = min(gy, pgy), max(gy, pgy)
+            x0, x1 = min(gx, pgx), max(gx, pgx)
+            grid[y0 : y1 + 1, x0 : x1 + 1] = 1
+
+    sx, _ = pts[0]
+    grid[1, 4 * sx + 2] = 1
+    grid[0, :] = 1
+
+    plus_mask = grid == 1
+    blocked = plus_mask.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dx == 0 and dy == 0:
+                continue
+            ys = slice(max(0, dy), m + min(0, dy))
+            xs = slice(max(0, dx), m + min(0, dx))
+            bys = slice(max(0, -dy), m + min(0, -dy))
+            bxs = slice(max(0, -dx), m + min(0, -dx))
+            blocked[ys, xs] |= plus_mask[bys, bxs]
+
+    grid[m - 1, :] = -1
+    q: deque[tuple[int, int]] = deque((m - 1, x) for x in range(m) if not blocked[m - 1, x])
+    while q:
+        y, x = q.popleft()
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < m and 0 <= nx < m and not blocked[ny, nx] and grid[ny, nx] == 0:
+                grid[ny, nx] = -1
+                q.append((ny, nx))
+
+    n_layers = stackup.num_layers
+    cell_um = max(
+        max(l.min_width_um for l in stackup.layers),
+        max(l.min_spacing_um for l in stackup.layers),
+    )
+
+    if n_layers > 1 and z_mode != "aligned":
+        grid_3d = np.zeros((n_layers, m, m + 4), dtype=np.int8)
+        for z in range(n_layers):
+            layer_2d = grid.copy()
+            if z_mode == "alternating" and (z % 2 == 1):
+                layer_2d = -layer_2d
+            elif z_mode == "rotated" and (z % 2 == 1):
+                layer_2d = np.rot90(layer_2d, k=2)
+            grid_3d[z, :, 2 : 2 + m] = layer_2d
+            if int(layer_2d[0, 0]) == 1:
+                grid_3d[z, 0, 1] = 1
+            else:
+                grid_3d[z, 0, m + 2] = -1
+            if int(layer_2d[m - 1, 0]) == -1:
+                grid_3d[z, m - 1, m + 2] = -1
+            else:
+                grid_3d[z, m - 1, 1] = 1
+    else:
+        grid_3d = np.zeros((n_layers, m, m), dtype=np.int8)
+        for z in range(n_layers):
+            grid_3d[z] = grid.copy()
+
+    layout = CapacitorLayout.from_voxels(
+        name=name or f"hilbert_dense_{n_layers}L_{z_mode}_ord{order}",
+        grid=grid_3d,
+        pitch_um=cell_um,
+        fill_um=cell_um,
+        add_vias=False,
+        merge_runs=True,
+        metadata={"topology": "hilbert_dense", "order": order, "z_mode": z_mode},
+    )
+
+    if n_layers > 1:
+        total_w = (m + 4) * cell_um if z_mode != "aligned" else m * cell_um
+        total_h = m * cell_um
+        pad_w = cell_um
+        min_via_pitch = 2.0 * cell_um
+        v_size = 0.5 * cell_um
+        if stackup.vias:
+            for v in stackup.vias:
+                pad_w = max(pad_w, v.size_um + 2.0 * v.min_enclosure_um)
+                min_via_pitch = max(min_via_pitch, v.size_um + v.min_spacing_um)
+            v_size = max(v.size_um for v in stackup.vias)
+
+        if z_mode != "aligned":
+            for z in range(n_layers):
+                layout.add_rect(z, 0.0, 0.0, cell_um, total_h, "+")
+                layout.add_rect(z, total_w - cell_um, 0.0, total_w, total_h, "-")
+
+            if add_vias:
+                eff_pitch = max(tab_pitch_um, min_via_pitch + 1e-6)
+                y_start = 0.5 * pad_w
+                y_end = total_h - 0.5 * pad_w
+                n_tabs = max(2, int((y_end - y_start) // eff_pitch) + 1)
+                step = (y_end - y_start) / max(1, n_tabs - 1)
+                tab_ys = [y_start + i * step for i in range(n_tabs)]
+                half_p = 0.5 * pad_w
+                if pad_w > cell_um:
+                    for z in range(n_layers):
+                        for cy in tab_ys:
+                            layout.add_rect(z, -(pad_w - cell_um), cy - half_p, cell_um, cy + half_p, "+")
+                            layout.add_rect(z, total_w - cell_um, cy - half_p, total_w + (pad_w - cell_um), cy + half_p, "-")
+                for lower_idx in range(n_layers - 1):
+                    for cy in tab_ys:
+                        layout.add_via(lower_idx, cell_um - half_p, cy, v_size, "+")
+                        layout.add_via(lower_idx, total_w - cell_um + half_p, cy, v_size, "-")
+
+    layout.ports = []
+    for term, p_name in (("+", "P_plus"), ("-", "P_minus")):
+        for r in layout.rects:
+            if r.terminal == term:
+                layout.ports.append(Port(name=p_name, terminal=term, layer_idx=r.layer_idx, x=r.cx, y=r.cy))
+                break
+
+    return layout
+
+
 def generate_peano_mom(
     stackup: StackupConfig,
     order: int = 1,

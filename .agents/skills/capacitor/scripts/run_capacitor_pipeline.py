@@ -17,6 +17,7 @@ from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
 from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
+    generate_hilbert_dense_mom,
     generate_hilbert_mom,
     generate_peano_mom,
 )
@@ -43,6 +44,7 @@ def main() -> None:
             "multi_tab_comb",
             "hilbert_aligned",
             "hilbert_alternating",
+            "hilbert_dense",
             "peano_aligned",
             "peano_alternating",
             "cross_aligned",
@@ -79,6 +81,8 @@ def main() -> None:
         layout = generate_via_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
     elif topo == "multi_tab_comb":
         layout = generate_multi_tab_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
+    elif topo == "hilbert_dense":
+        layout = generate_hilbert_dense_mom(stk, order=3, z_mode="alternating" if args.layers > 1 else "aligned")
     elif topo.startswith("hilbert_"):
         layout = generate_hilbert_mom(stk, order=args.order or 3, z_mode=topo.split("_", 1)[1])  # type: ignore[arg-type]
     elif topo.startswith("peano_"):

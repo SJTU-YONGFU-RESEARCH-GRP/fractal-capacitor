@@ -1,20 +1,20 @@
 {
-  "design_name": "multi_tab_comb_3L_N12",
-  "gds_file": "multi_tab_comb_3L_N12.gds",
+  "design_name": "hilbert_dense_3L_alternating_ord3",
+  "gds_file": "hilbert_dense_3L_alternating_ord3.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": -0.10500000000000001,
-        "y": 2.1050000000000004
+        "x": 1.26,
+        "y": 0.035
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 1.715,
-        "y": 2.1050000000000004
+        "x": 0.17500000000000002,
+        "y": 0.17500000000000002
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "multi_tab_comb_3L_N12_only_M1",
+      "name": "hilbert_dense_3L_alternating_ord3_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "multi_tab_comb_3L_N12_only_M2",
+      "name": "hilbert_dense_3L_alternating_ord3_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "multi_tab_comb_3L_N12_only_M3",
+      "name": "hilbert_dense_3L_alternating_ord3_only_M3",
       "active_layers": [
         "M3"
       ],
