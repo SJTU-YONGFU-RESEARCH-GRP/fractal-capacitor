@@ -359,6 +359,23 @@ def generate_hilbert_dense_mom(
                     for cy in tab_ys:
                         layout.add_via(lower_idx, cell_um - half_p, cy, v_size, "+")
                         layout.add_via(lower_idx, total_w - cell_um + half_p, cy, v_size, "-")
+        elif add_vias:
+            # Aligned mode: place distributed via tabs along bottom '+' busbar (y=0) and top '-' busbar (y=total_h)
+            eff_pitch = max(tab_pitch_um, min_via_pitch + 1e-6)
+            x_start = 0.5 * pad_w
+            x_end = total_w - 0.5 * pad_w
+            n_tabs = max(2, int((x_end - x_start) // eff_pitch) + 1)
+            step = (x_end - x_start) / max(1, n_tabs - 1)
+            tab_xs = [x_start + i * step for i in range(n_tabs)]
+            half_p = 0.5 * pad_w
+            if pad_w > cell_um:
+                for z in range(n_layers):
+                    layout.add_rect(z, 0.0, -(pad_w - cell_um), total_w, cell_um, "+")
+                    layout.add_rect(z, 0.0, total_h - cell_um, total_w, total_h + (pad_w - cell_um), "-")
+            for lower_idx in range(n_layers - 1):
+                for cx in tab_xs:
+                    layout.add_via(lower_idx, cx, cell_um - half_p, v_size, "+")
+                    layout.add_via(lower_idx, cx, total_h - cell_um + half_p, v_size, "-")
 
     layout.ports = []
     for term, p_name in (("+", "P_plus"), ("-", "P_minus")):
