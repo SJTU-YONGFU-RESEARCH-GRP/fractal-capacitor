@@ -1,0 +1,110 @@
+{
+  "design_name": "hilbert_3L_alternating_ord3",
+  "gds_file": "hilbert_3L_alternating_ord3.gds",
+  "units": "um",
+  "terminals": {
+    "P_plus": [
+      {
+        "layer": "M1",
+        "x": 1.05,
+        "y": 0.05
+      }
+    ],
+    "P_minus": [
+      {
+        "layer": "M1",
+        "x": 2.25,
+        "y": 0.05
+      }
+    ]
+  },
+  "stackup": {
+    "name": "freepdk45_m1_m3_3L",
+    "layers": [
+      {
+        "name": "M1",
+        "z_bottom_um": 0.4,
+        "thickness_um": 0.13,
+        "min_width_um": 0.065,
+        "min_spacing_um": 0.065,
+        "eps_r": 2.5,
+        "rho_ohm_m": 2.5e-08,
+        "gds_layer": 11,
+        "gds_datatype": 0
+      },
+      {
+        "name": "M2",
+        "z_bottom_um": 0.65,
+        "thickness_um": 0.14,
+        "min_width_um": 0.07,
+        "min_spacing_um": 0.07,
+        "eps_r": 2.5,
+        "rho_ohm_m": 2.4e-08,
+        "gds_layer": 13,
+        "gds_datatype": 0
+      },
+      {
+        "name": "M3",
+        "z_bottom_um": 0.91,
+        "thickness_um": 0.14,
+        "min_width_um": 0.07,
+        "min_spacing_um": 0.07,
+        "eps_r": 2.5,
+        "rho_ohm_m": 2.4e-08,
+        "gds_layer": 15,
+        "gds_datatype": 0
+      }
+    ],
+    "vias": [
+      {
+        "name": "VIA1",
+        "bottom_layer": "M1",
+        "top_layer": "M2",
+        "size_um": 0.065,
+        "min_spacing_um": 0.075,
+        "min_enclosure_um": 0.015,
+        "resistance_ohm": 2.5,
+        "gds_layer": 12,
+        "gds_datatype": 0
+      },
+      {
+        "name": "VIA2",
+        "bottom_layer": "M2",
+        "top_layer": "M3",
+        "size_um": 0.07,
+        "min_spacing_um": 0.08,
+        "min_enclosure_um": 0.015,
+        "resistance_ohm": 2.2,
+        "gds_layer": 14,
+        "gds_datatype": 0
+      }
+    ],
+    "eps_r_ild": 2.5,
+    "eps_r_passivation": 3.9,
+    "substrate_eps_r": 11.7,
+    "description": "FreePDK45 Metal1-Metal3 stackup (low-k ILD eps_r=2.5, Cu BEOL)"
+  },
+  "ablation_jobs": [
+    {
+      "name": "hilbert_3L_alternating_ord3_only_M1",
+      "active_layers": [
+        "M1"
+      ],
+      "purpose": "Isolate single-layer C_lat + C_fringe"
+    },
+    {
+      "name": "hilbert_3L_alternating_ord3_only_M2",
+      "active_layers": [
+        "M2"
+      ],
+      "purpose": "Isolate single-layer C_lat + C_fringe"
+    },
+    {
+      "name": "hilbert_3L_alternating_ord3_only_M3",
+      "active_layers": [
+        "M3"
+      ],
+      "purpose": "Isolate single-layer C_lat + C_fringe"
+    }
+  ]
+}

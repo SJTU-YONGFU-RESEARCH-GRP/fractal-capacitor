@@ -1,0 +1,85 @@
+"""Unit tests for analytical surrogate scaling, optimization, GDS export, and solver backends."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from momcap.export_gds import export_gds
+from momcap.geometry.fingers import generate_finger_mom
+from momcap.optimize import optimize_voxel_sa, sweep_topologies
+from momcap.render_gds import is_klayout_available, render_gds_to_image
+from momcap.solvers.devicecad_backend import DeviceCADConfig, parse_devicecad_cap_matrix, run_devicecad
+from momcap.solvers.openems_backend import OpenEMSConfig, run_openems
+from momcap.stackup import get_stackup_preset
+from momcap.surrogate import evaluate_surrogate
+
+
+def test_surrogate_layer_scaling() -> None:
+    stk1 = get_stackup_preset("generic_3layer", num_layers=1)
+    stk2 = get_stackup_preset("generic_3layer", num_layers=2)
+    stk3 = get_stackup_preset("generic_3layer", num_layers=3)
+
+    f1 = generate_finger_mom(stk1, num_fingers=10, finger_length_um=5.0, z_mode="aligned")
+    f2_aligned = generate_finger_mom(stk2, num_fingers=10, finger_length_um=5.0, z_mode="aligned")
+    f3_aligned = generate_finger_mom(stk3, num_fingers=10, finger_length_um=5.0, z_mode="aligned")
+    f2_alt = generate_finger_mom(stk2, num_fingers=10, finger_length_um=5.0, z_mode="alternating")
+
+    s1 = evaluate_surrogate(f1, stk1)
+    s2_al = evaluate_surrogate(f2_aligned, stk2)
+    s3_al = evaluate_surrogate(f3_aligned, stk3)
+    s2_alt = evaluate_surrogate(f2_alt, stk2)
+
+    # 1L has zero inter-layer overlap area capacitance
+    assert s1.c_area_ff == 0.0
+    # Aligned 2L and 3L scale C_lat linearly with layer count (symmetric stackup)
+    assert abs(s2_al.c_lat_ff / s1.c_lat_ff - 2.0) < 1e-6
+    assert abs(s3_al.c_lat_ff / s1.c_lat_ff - 3.0) < 1e-6
+    assert s2_al.c_area_ff == 0.0
+    # Alternating 2L introduces substantial vertical C_area
+    assert s2_alt.c_area_ff > 0.0
+    assert s2_alt.c_total_ff > s2_al.c_total_ff
+
+
+def test_sweep_and_sa_optimization() -> None:
+    stk = get_stackup_preset("freepdk45_m1_m3", num_layers=3)
+    results = sweep_topologies(stk, layers_list=(1, 2, 3), hilbert_order=2, peano_order=1, cross_depth=2)
+    assert len(results) > 10
+    assert all(r.drc.passed for r in results)
+    assert any(r.is_pareto for r in results)
+
+    sa_res = optimize_voxel_sa(stk.slice_layers(2), size=9, steps=20, objective="density", seed=7)
+    assert sa_res.drc.passed
+    assert sa_res.surrogate.c_total_ff > 0.0
+
+
+def test_gds_and_solver_dry_run_export(tmp_path: Path) -> None:
+    stk = get_stackup_preset("freepdk45_m1_m3", num_layers=2)
+    layout = generate_finger_mom(stk, num_fingers=6, finger_length_um=2.0, z_mode="aligned")
+
+    gds_file = export_gds(layout, stk, tmp_path / "test_cap.gds")
+    assert gds_file.exists()
+    assert gds_file.stat().st_size > 100
+
+    oems_res = run_openems(layout, stk, tmp_path / "openems_sim", cfg=OpenEMSConfig(), dry_run=True)
+    assert not oems_res.executed
+    assert oems_res.script_path.exists()
+    assert (tmp_path / "openems_sim" / "geometry.json").exists()
+
+    dcad_res = run_devicecad(
+        layout,
+        stk,
+        tmp_path / "devicecad_sim",
+        cfg=DeviceCADConfig(ablate_layers=True),
+        dry_run=True,
+    )
+    assert not dcad_res.executed
+    assert dcad_res.config_path.exists()
+    assert dcad_res.gds_path.exists()
+
+    c11, c12, c22 = parse_devicecad_cap_matrix({"matrix_ff": [[12.5, -10.0], [-10.0, 12.8]]})
+    assert c11 == 12.5 and c12 == -10.0 and c22 == 12.8
+
+    if is_klayout_available():
+        png_path = render_gds_to_image(gds_file, tmp_path / "test_cap.png", stackup=stk, width=640, height=480)
+        assert png_path.exists()
+        assert png_path.stat().st_size > 1000

@@ -1,0 +1,74 @@
+"""Unit tests for 1-to-3-layer geometry generators and DRC/connectivity checks."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from momcap.drc import check_drc
+from momcap.geometry.fingers import generate_finger_mom
+from momcap.geometry.fractals import (
+    generate_cross_fractal_mom,
+    generate_hilbert_mom,
+    generate_peano_mom,
+)
+from momcap.geometry.voxel_search import generate_voxel_mom, mutate_voxel_grid
+from momcap.stackup import get_stackup_preset
+
+
+@pytest.mark.parametrize("preset", ["freepdk45_m1_m3", "generic_3layer"])
+@pytest.mark.parametrize("n_layers", [1, 2, 3])
+@pytest.mark.parametrize("z_mode", ["aligned", "alternating", "staggered"])
+def test_fingers_drc_clean(preset: str, n_layers: int, z_mode: str) -> None:
+    if n_layers == 1 and z_mode != "aligned":
+        return
+    stk = get_stackup_preset(preset, num_layers=n_layers)
+    layout = generate_finger_mom(stk, num_fingers=8, finger_length_um=3.0, z_mode=z_mode)  # type: ignore[arg-type]
+    report = check_drc(layout, stk)
+    assert report.passed, report.summary()
+    assert report.plus_components == 1
+    assert report.minus_components == 1
+
+
+@pytest.mark.parametrize("n_layers", [1, 2, 3])
+@pytest.mark.parametrize("z_mode", ["aligned", "alternating", "rotated"])
+def test_hilbert_peano_cross_drc_clean(n_layers: int, z_mode: str) -> None:
+    if n_layers == 1 and z_mode != "aligned":
+        return
+    stk = get_stackup_preset("freepdk45_m1_m3", num_layers=n_layers)
+
+    for layout in (
+        generate_hilbert_mom(stk, order=2, z_mode=z_mode),  # type: ignore[arg-type]
+        generate_peano_mom(stk, order=1, z_mode=z_mode),  # type: ignore[arg-type]
+        generate_cross_fractal_mom(stk, depth=2, z_mode=z_mode),  # type: ignore[arg-type]
+    ):
+        report = check_drc(layout, stk)
+        assert report.passed, f"{layout.name}: {report.summary()}"
+        assert report.plus_components == 1
+        assert report.minus_components == 1
+
+
+@pytest.mark.parametrize("n_layers", [1, 2, 3])
+@pytest.mark.parametrize("pattern", ["woven", "checkerboard"])
+def test_voxel_generators_drc_clean(n_layers: int, pattern: str) -> None:
+    stk = get_stackup_preset("generic_3layer", num_layers=n_layers)
+    layout = generate_voxel_mom(stk, size=11, pattern=pattern)  # type: ignore[arg-type]
+    report = check_drc(layout, stk)
+    assert report.passed, f"{layout.name}: {report.summary()}"
+    assert report.plus_components == 1
+    assert report.minus_components == 1
+
+
+def test_voxel_roundtrip_and_mutation() -> None:
+    stk = get_stackup_preset("generic_3layer", num_layers=2)
+    layout = generate_voxel_mom(stk, size=11, pattern="woven")
+    cell_um = max(
+        max(l.min_width_um for l in stk.layers),
+        max(l.min_spacing_um for l in stk.layers),
+        *(v.size_um + 2.0 * v.min_enclosure_um for v in stk.vias),
+    )
+    grid, _ = layout.to_voxels(pitch_um=cell_um)
+    assert grid.shape == (2, 11, 11)
+    rng = np.random.default_rng(123)
+    mutated = mutate_voxel_grid(grid, rng)
+    assert mutated is not None
