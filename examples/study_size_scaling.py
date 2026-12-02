@@ -170,6 +170,11 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "via-strapped internal (`-`, `+`) busbar spines; cuts `R_s` to `0.02 Ω` and raises `Q@5GHz` to `1879.6` at `1.980 fF/µm²` "
         "(`0.660 fF/µm²/L`, `novelty = 0.519`, `hv_gain = 0.002643`)."
     ),
+    "decl_moire_5col_3L": (
+        "Declarative-IR (`multigrid_mst`, `gx=5`, `z_invert_odd=true`) 5-column parallel-fed twisted Moiré-interference MST "
+        "(`moire`, `vortex`, `dipole`) with via-strapped internal (`-`, `+`) busbar spines; achieves `1.883 fF/µm²` "
+        "(`0.628 fF/µm²/L`, +12.0% over `fingers_alternating`) and pushes `Q@5GHz` to `2559.4` (`hv_gain = 0.003795`)."
+    ),
 }
 
 
@@ -427,11 +432,12 @@ def build_layout_for_size(
     elif topology == "decl_hilbert_dual_3L":
         spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
         unit = compile_topology_spec(spec, stackup)
-    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L"):
+    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L"):
         spec_map = {
             "decl_field_mst_3L": "outputs/specs/field_mst_3L.json",
             "decl_field_mst_zinv_3L": "outputs/specs/field_mst_zinv_3L.json",
             "decl_multigrid_mst_3L": "outputs/specs/multigrid_mst_3L.json",
+            "decl_moire_5col_3L": "outputs/specs/moire_5col_3L.json",
         }
         spec = json.loads(Path(spec_map[topology]).read_text(encoding="utf-8"))
         spec["size_um"] = float(target_um)
@@ -776,6 +782,7 @@ def main() -> None:
         (stk3, "decl_field_mst_3L"),
         (stk3, "decl_field_mst_zinv_3L"),
         (stk3, "decl_multigrid_mst_3L"),
+        (stk3, "decl_moire_5col_3L"),
     ]
 
     if args.replot and cache_json.exists():
