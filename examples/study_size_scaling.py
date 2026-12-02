@@ -185,10 +185,10 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "smooth spiral-contour MST paired with its planar-dual counter-electrode; sets a new peak density of `2.323 fF/µm²` "
         "(`0.774 fF/µm²/L`, +38.2% over `fingers_alternating`) with `8.0% C_area`, `Q@5GHz = 718.0`, and `hv_gain = 0.069195`."
     ),
-    "decl_archimedean_3col_3L": (
-        "Declarative-IR (`multigrid_mst`, `gx=3`, `archimedean` spiral field, `jitter=0.005`, `z_invert_odd=true`) 3-column "
-        "parallel-fed Archimedean spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `2.028 fF/µm²` "
-        "(`0.676 fF/µm²/L`, +20.7% over `fingers_alternating`) while raising `Q@5GHz` to `1834.9` (`hv_gain = 0.002001`)."
+    "decl_archimedean_4col_3L": (
+        "Declarative-IR (`multigrid_mst`, `gx=4`, `archimedean` spiral field, `jitter=0.002`, `z_invert_odd=true`) 4-column "
+        "parallel-fed Archimedean spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `1.915 fF/µm²` "
+        "(`0.638 fF/µm²/L`, +13.9% over `fingers_alternating`) with `8.7% C_area`, `Q@5GHz = 2263.8`, and `hv_gain = 0.000232`."
     ),
 }
 
@@ -447,7 +447,7 @@ def build_layout_for_size(
     elif topology == "decl_hilbert_dual_3L":
         spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
         unit = compile_topology_spec(spec, stackup)
-    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L", "decl_archimedean_3col_3L"):
+    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L", "decl_archimedean_4col_3L"):
         spec_map = {
             "decl_field_mst_3L": "outputs/specs/field_mst_3L.json",
             "decl_field_mst_zinv_3L": "outputs/specs/field_mst_zinv_3L.json",
@@ -455,7 +455,7 @@ def build_layout_for_size(
             "decl_moire_5col_3L": "outputs/specs/moire_5col_3L.json",
             "decl_moire_8col_3L": "outputs/specs/moire_8col_3L.json",
             "decl_archimedean_spiral_mst_3L": "outputs/specs/archimedean_spiral_mst_3L.json",
-            "decl_archimedean_3col_3L": "outputs/specs/archimedean_3col_3L.json",
+            "decl_archimedean_4col_3L": "outputs/specs/archimedean_4col_3L.json",
         }
         spec = json.loads(Path(spec_map[topology]).read_text(encoding="utf-8"))
         spec["size_um"] = float(target_um)
@@ -803,7 +803,7 @@ def main() -> None:
         (stk3, "decl_moire_5col_3L"),
         (stk3, "decl_moire_8col_3L"),
         (stk3, "decl_archimedean_spiral_mst_3L"),
-        (stk3, "decl_archimedean_3col_3L"),
+        (stk3, "decl_archimedean_4col_3L"),
     ]
 
     if args.replot and cache_json.exists():

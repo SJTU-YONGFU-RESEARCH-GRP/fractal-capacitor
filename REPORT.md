@@ -46,7 +46,7 @@
   - [3L `decl_moire_5col_3L` (20×20 µm)](#3l-decl_moire_5col_3l-2020-µm)
   - [3L `decl_moire_8col_3L` (20×20 µm)](#3l-decl_moire_8col_3l-2020-µm)
   - [3L `decl_archimedean_spiral_mst_3L` (20×20 µm)](#3l-decl_archimedean_spiral_mst_3l-2020-µm)
-  - [3L `decl_archimedean_3col_3L` (20×20 µm)](#3l-decl_archimedean_3col_3l-2020-µm)
+  - [3L `decl_archimedean_4col_3L` (20×20 µm)](#3l-decl_archimedean_4col_3l-2020-µm)
 
 ---
 
@@ -379,7 +379,7 @@ Declarative-IR (`field_mst`, `archimedean` spiral equipotential field `cos(14r +
 
 ![3L `decl_archimedean_spiral_mst_3L` (20×20 µm)](outputs/scaling/images/3L_decl_archimedean_spiral_mst_3L_20um.png)
 
-### 3L `decl_archimedean_3col_3L` (20×20 µm)
-Declarative-IR (`multigrid_mst`, `gx=3`, `archimedean` spiral field, `jitter=0.005`, `z_invert_odd=true`) 3-column parallel-fed Archimedean spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `2.028 fF/µm²` (`0.676 fF/µm²/L`, +20.7% over `fingers_alternating`) while raising `Q@5GHz` to `1834.9` (`hv_gain = 0.002001`).
+### 3L `decl_archimedean_4col_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=4`, `archimedean` spiral field, `jitter=0.002`, `z_invert_odd=true`) 4-column parallel-fed Archimedean spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `1.915 fF/µm²` (`0.638 fF/µm²/L`, +13.9% over `fingers_alternating`) with `8.7% C_area`, `Q@5GHz = 2263.8`, and `hv_gain = 0.000232`.
 
-![3L `decl_archimedean_3col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_archimedean_3col_3L_20um.png)
+![3L `decl_archimedean_4col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_archimedean_4col_3L_20um.png)
