@@ -1404,6 +1404,11 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                     return math.sin(8.0 * r + 2.0 * theta)
                 if fmode == "dipole":
                     return math.sin(3.0 * math.pi * px_n) * math.cos(3.0 * math.pi * py_n) + 0.4 * math.cos(6.0 * r)
+                if fmode == "moire":
+                    ang = 0.35 * (l_idx + 1)
+                    rx_m = px_n * math.cos(ang) - py_n * math.sin(ang)
+                    ry_m = px_n * math.sin(ang) + py_n * math.cos(ang)
+                    return math.cos(5.0 * math.pi * px_n) + math.cos(5.0 * math.pi * rx_m) + 0.5 * math.sin(4.0 * math.pi * ry_m)
                 return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
 
             start = (nx - 1, 0) if inv else (0, ny - 1)
