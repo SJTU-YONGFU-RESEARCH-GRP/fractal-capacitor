@@ -1,0 +1,187 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "Summary",
+    "page": 3,
+    "caption_bbox_pt": [
+      159.24000549316406,
+      58.29789733886719,
+      189.73440551757812,
+      66.26799774169922
+    ],
+    "body_bbox_pt": [
+      36.0,
+      84.0,
+      288.0,
+      284.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "ambiguous",
+    "clip_pt": [
+      36.0,
+      84.0,
+      288.0,
+      284.0
+    ],
+    "width_px": 1008,
+    "height_px": 800,
+    "csv": "table_i.csv",
+    "markdown": "table_i.md",
+    "extraction_method": "word_grid",
+    "extraction_score": 56.7,
+    "rows": 7,
+    "cols": 4,
+    "grid_score": 56.7,
+    "word_count_in_body": 42,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "Summary",
+    "page": 12,
+    "caption_bbox_pt": [
+      420.9599914550781,
+      58.29789733886719,
+      453.9754333496094,
+      66.26799774169922
+    ],
+    "body_bbox_pt": [
+      324.0,
+      156.0,
+      576.0,
+      346.2679977416992
+    ],
+    "placement": "below_caption",
+    "caption_layout": "ambiguous",
+    "clip_pt": [
+      324.0,
+      156.0,
+      576.0,
+      346.2679977416992
+    ],
+    "width_px": 1008,
+    "height_px": 762,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 114,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_iii.png",
+    "table_number": "III",
+    "caption": "Summary",
+    "page": 13,
+    "caption_bbox_pt": [
+      288.1199951171875,
+      58.29789733886719,
+      323.77178955078125,
+      66.26799774169922
+    ],
+    "body_bbox_pt": [
+      36.0,
+      68.26799774169922,
+      576.0,
+      348.2679977416992
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      36.0,
+      68.26799774169922,
+      576.0,
+      348.2679977416992
+    ],
+    "width_px": 2160,
+    "height_px": 1121,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 83,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_iv.png",
+    "table_number": "IV",
+    "caption": "Summary",
+    "page": 13,
+    "caption_bbox_pt": [
+      287.8800048828125,
+      166.6580047607422,
+      323.9958190917969,
+      174.6280975341797
+    ],
+    "body_bbox_pt": [
+      36.0,
+      176.6280975341797,
+      576.0,
+      456.6280975341797
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      36.0,
+      176.6280975341797,
+      576.0,
+      456.6280975341797
+    ],
+    "width_px": 2160,
+    "height_px": 1121,
+    "csv": "table_iv.csv",
+    "markdown": "table_iv.md",
+    "extraction_method": "word_grid",
+    "extraction_score": 74.7,
+    "rows": 8,
+    "cols": 6,
+    "grid_score": 74.7,
+    "word_count_in_body": 81,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_v.png",
+    "table_number": "V",
+    "caption": "COMPARISON OF SYSTEMATIC MISMATCH (M) AND SPACIAL CORRELATION COEFFICIENTS (L) FROM THE OPTIMIZED COMMON-CENTROIDCAPACITOR ARRAYS WITH DIFFERENT MOM STRUCTURES. (FOR THE PROPOSED VB STRUCTURE,BOTH VALUES BEFORE AND AFTER OPTIMIZATION ARE SHOWN.)",
+    "page": 13,
+    "caption_bbox_pt": [
+      67.56028747558594,
+      295.0580139160156,
+      545.1907958984375,
+      332.9081115722656
+    ],
+    "body_bbox_pt": [
+      36.0,
+      38.0,
+      576.0,
+      293.0580139160156
+    ],
+    "placement": "above_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      36.0,
+      38.0,
+      576.0,
+      293.0580139160156
+    ],
+    "width_px": 2160,
+    "height_px": 1021,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 50,
+    "needs_manual_review": true
+  }
+]

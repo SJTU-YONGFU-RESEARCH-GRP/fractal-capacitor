@@ -1,0 +1,146 @@
+[
+  {
+    "index": 1,
+    "raw": "M. E. Elta, A. Chu, L. J. Mahoney, R. T. Cerretani, and W. E. Courtney, \"Tantalum oxide capacitors for GaAs monolithic integrated circuits,\" *IEEE Electron Device Lett.*, vol. EDL-3, May 1982.",
+    "doi": "10.1109/edl.1982.25508",
+    "status": "resolved",
+    "title": "Tantalum oxide capacitors for GaAs monolithic integrated circuits",
+    "url": "https://doi.org/10.1109/edl.1982.25508",
+    "score": 133.56366
+  },
+  {
+    "index": 2,
+    "raw": "M. N. Yoder, \"Recessed interdigitated integrated capacitor,\" U.S. Patent 4 409 608, Oct. 11, 1983.",
+    "doi": "10.9785/9783504387105-014",
+    "status": "resolved",
+    "title": "Kapitel 11 Steuerhinterziehung",
+    "url": "https://doi.org/10.9785/9783504387105-014",
+    "score": 25.590616
+  },
+  {
+    "index": 3,
+    "raw": "O. E. Akcasu, \"High capacitance structure in a semiconductor device,\" U.S. Patent 5 208 725, May 4, 1993.",
+    "doi": "10.1016/b978-0-444-81643-6.50023-6",
+    "status": "resolved",
+    "title": "Band Structure Engineering and its Device Applications",
+    "url": "https://doi.org/10.1016/b978-0-444-81643-6.50023-6",
+    "score": 29.367558
+  },
+  {
+    "index": 4,
+    "raw": "A. C. C. Ng and M. Saran, \"Capacitor structure for an integrated circuit,\" U.S. Patent 5 583 359, Dec. 10, 1996.",
+    "doi": "10.1093/ww/9780199540884.013.6688",
+    "status": "resolved",
+    "title": "Bartfield, Robert, (born 30 Dec. 1949), a Circuit Judge, since 1996",
+    "url": "https://doi.org/10.1093/ww/9780199540884.013.6688",
+    "score": 28.722979
+  },
+  {
+    "index": 5,
+    "raw": "H. Samavati, A. Hajimiri, A. R. Shahani, G. N. Nasserbakht, and T. H. Lee, \"Fractal capacitors,\" *IEEE J. Solid-State Circuits*, vol. 33, pp. 2035\u20132041, Dec. 1998.",
+    "doi": "10.1109/4.735545",
+    "status": "resolved",
+    "title": "Fractal capacitors",
+    "url": "https://doi.org/10.1109/4.735545",
+    "score": 128.31804
+  },
+  {
+    "index": 6,
+    "raw": "A. Stolmeijer and D. C. Greenlaw, \"High quality capacitor for sub-micrometer integrated circuits,\" U.S. Patent 5 939 766, Aug. 17, 1999.",
+    "doi": "10.1038/13599",
+    "status": "resolved",
+    "title": "US okays patent reform bill",
+    "url": "https://doi.org/10.1038/13599",
+    "score": 33.73746
+  },
+  {
+    "index": 7,
+    "raw": "A. Hajimiri and R. Aparicio, \"Capacity limits of lateral flux and quasifractal capacitors,\" in *2000 Symp. VLSI Technology*, withdrawn after submission.",
+    "doi": "10.1109/cicc.2001.929803",
+    "status": "resolved",
+    "title": "Capacity limits and matching properties of lateral flux integrated capacitors",
+    "url": "https://doi.org/10.1109/cicc.2001.929803",
+    "score": 62.733532
+  },
+  {
+    "index": 8,
+    "raw": "R. Aparicio and A. Hajimiri, \"Capacity limits and matching properties of lateral flux integrated capacitors,\" in *IEEE CICC Dig. Tech. Papers*, May 2001, pp. 365\u2013368.",
+    "doi": "10.1109/cicc.2001.929803",
+    "status": "resolved",
+    "title": "Capacity limits and matching properties of lateral flux integrated capacitors",
+    "url": "https://doi.org/10.1109/cicc.2001.929803",
+    "score": 106.20482
+  },
+  {
+    "index": 9,
+    "raw": "J. B. Marion and W. F. Hornyak, *Principles of Physics*. New York: Holt-Saunders, 1984.",
+    "doi": "10.1119/1.13842",
+    "status": "resolved",
+    "title": "POST-USE REVIEW: <i>Physics for Science and Engineering, Part I</i>",
+    "url": "https://doi.org/10.1119/1.13842",
+    "score": 34.035408
+  },
+  {
+    "index": 10,
+    "raw": "G. D. Alley, \"Interdigital capacitors and their application to lumped-element microwave integrated circuits,\" *IEEE Trans. Microwave Theory Tech.*, vol. 18, pp. 1028\u20131033, Dec. 1970.",
+    "doi": "10.1109/tmtt.1970.1127407",
+    "status": "resolved",
+    "title": "Interdigital Capacitors and Their Application to Lumped-Element Microwave Integrated Circuits",
+    "url": "https://doi.org/10.1109/tmtt.1970.1127407",
+    "score": 125.80878
+  },
+  {
+    "index": 11,
+    "raw": "J. L. Hobdell, \"Optimization of interdigital capacitors,\" *IEEE Trans. Microwave Theory Tech.*, vol. 27, pp. 788\u2013791, Sept. 1979.",
+    "doi": "10.1109/tmtt.1979.1129730",
+    "status": "resolved",
+    "title": "Optimization of Interdigital Capacitors",
+    "url": "https://doi.org/10.1109/tmtt.1979.1129730",
+    "score": 98.53863
+  },
+  {
+    "index": 12,
+    "raw": "R. Esfandiari, D. W. Maki, and M. Siracusa, \"Design of integrated capacitors and their application to gallium arsenide monolithic filters,\" *IEEE Trans. Microwave Theory Tech.*, vol. 31, pp. 57\u201364, Jan. 1983.",
+    "doi": "10.1109/tmtt.1983.1131429",
+    "status": "resolved",
+    "title": "Design of Interdigitated Capacitors and Their Application to Gallium Arsenide Monolithic Filters",
+    "url": "https://doi.org/10.1109/tmtt.1983.1131429",
+    "score": 120.332214
+  },
+  {
+    "index": 13,
+    "raw": "E. Pattenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, \"CAD models of lumped elements on GaAs up to 18 GHz,\" *IEEE Trans. Microwave Theory Tech.*, vol. 36, pp. 294\u2013304, Feb. 1988.",
+    "doi": "10.1109/22.3518",
+    "status": "resolved",
+    "title": "CAD models of lumped elements on GaAs up to 18 GHz",
+    "url": "https://doi.org/10.1109/22.3518",
+    "score": 158.74771
+  },
+  {
+    "index": 14,
+    "raw": "K. C. Huang, D. Hyland, A. Jenkins, D. Edwards, and D. Dew-Hughes, \"A miniaturized interdigital microstrip bandpass filter,\" *IEEE Trans. Appl. Superconduct.*, vol. 9, pp. 3889\u20133892, June 1999.",
+    "doi": "10.1109/77.783877",
+    "status": "resolved",
+    "title": "A miniaturized interdigital microstrip bandpass filter",
+    "url": "https://doi.org/10.1109/77.783877",
+    "score": 126.88941
+  },
+  {
+    "index": 15,
+    "raw": "J. C. Strikwerda, *Finite Difference Schemes and Partial Differential Equations*. Belmont, CA: Wadsworth, 1989.",
+    "doi": "10.1137/1.9780898717938",
+    "status": "resolved",
+    "title": "Finite Difference Schemes and Partial Differential Equations, Second Edition",
+    "url": "https://doi.org/10.1137/1.9780898717938",
+    "score": 65.56934
+  },
+  {
+    "index": 16,
+    "raw": "J. D. Jackson, *Classical Electrodynamics*. New York: Wiley, 1999.",
+    "doi": "10.1126/science.136.3521.1046",
+    "status": "resolved",
+    "title": "Modern Applications:\n            <i>Classical Electrodynamics</i>\n            . John David Jackson. Wiley, New York, 1962. xvii + 641 pp. Illus. $13.",
+    "url": "https://doi.org/10.1126/science.136.3521.1046",
+    "score": 39.447464
+  }
+]

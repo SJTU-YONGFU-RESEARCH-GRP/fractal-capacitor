@@ -10,15 +10,26 @@ description: >-
 
 Use this skill when exploring or creating 1–3 layer Metal-Oxide-Metal (MOM) capacitor topologies, running parasitic extraction / simulation, or executing the multi-objective search and scaling workflows in `momcap`.
 
-> **Design Philosophy — Multi-Objective Pareto & Structural Novelty (No Comb Lock-In)**:
-> Before proposing a new topology, inspect the cumulative database (`outputs/db/catalog.jsonl`, `REPORT.md`, and `outputs/search/pareto_search_results.json`) to see which **Pareto regimes** and **structural families** are already covered.
+> **Design Philosophy — Pareto-Winner Discovery Above `0.5 fF/µm²/L` (No Comb Lock-In, No Useless Specs)**:
+> Before proposing a new topology, **always study**:
+> 1. `REPORT.md` (especially the Pareto `★` rows across `10×10 µm` to `100×100 µm` for `density/L`, `Q @ 5 GHz`, `R_s`, and `C/C_sub`),
+> 2. `outputs/db/catalog.jsonl` and `outputs/search/pareto_search_results.json` (to see where the 3D Pareto frontier is weakest), and
+> 3. `publications/docs/PAPERS.md` (literature digests for non-comb mechanisms such as mortise-tenon interlocking, chord-fractal unit cells, and configurable spiral arrays).
 >
-> **Do NOT copy existing `*_comb.py` templates** unless specifically targeting a perimeter-rail comb refinement. Explore genuinely distinct regimes using the **declarative topology IR** (`--spec <file.json>` via `momcap.geometry.declarative.compile_topology_spec`):
-> 1. **Unit-Cell Tiling + Symmetry Groups** (`mode: "unit_cell_tiling"` with `d4`, `c4`, `c2`, `mirror_x`/`y`): explores checkerboards, woven lattices, crosses, and isotropic meshes.
-> 2. **L-System Grammars** (`mode: "lsystem"` with custom `axiom` + `rules`): explores non-comb space-filling and branching fractals.
-> 3. **Manhattan Routing Graphs** (`mode: "routing_graph"`): explores spirals, differential coils, and 3D via-stitched trees.
+> **Do NOT copy existing `*_comb.py` templates** unless specifically targeting a perimeter-rail comb refinement. Explore genuinely distinct, native-pitch (`M1: 0.065/0.065 µm`, `M2–M3: 0.070/0.070 µm`) regimes with via-tab isolation using the **declarative topology IR** (`--spec <file.json>` via `momcap.geometry.declarative.compile_topology_spec`):
+> 1. **Mortise-Tenon Interlocking** (`mode: "mortise_tenon"`): shared `-` mortise walls + recessed `+` tenon spines + native-pitch cavity fingers.
+> 2. **Tiled Multi-Arm Spirals** (`mode: "tiled_spiral"`): `(gx × gy)` parallel-fed C4 quad-spirals with shared guard rings.
+> 3. **Fixed-Box Chord Fractals** (`mode: "chord_fractal"`): inner chord subdivisions with via-strapped perimeter spines.
+> 4. **Unit-Cell Tiling + Symmetry Groups** (`mode: "unit_cell_tiling"` with `d4`, `c4`, `c2`, `mirror_x`/`y`): checkerboards, woven lattices, crosses, and isotropic meshes.
+> 5. **L-System Grammars** (`mode: "lsystem"` with custom `axiom` + `rules`): space-filling and branching fractals.
+> 6. **Manhattan Routing Graphs** (`mode: "routing_graph"`): custom native-pitch spirals, coils, and 3D via-stitched trees.
 >
-> **Acceptance Gate (`--require-pareto-or-novel`)**: A new candidate is accepted into the cumulative database if it passes DRC/3D connectivity AND either **(a) expands the 3D Pareto hypervolume** across `(density/L, log10(Q@5GHz), C_total/C_sub)` OR **(b) achieves structural novelty** (`novelty >= 0.12` in the 7D coupling+geometry signature space). Only promote Pareto-winning specs into permanent `src/momcap/geometry/*.py` modules.
+> **Acceptance Gate (`--require-pareto-or-novel`)**: A new candidate is accepted into the cumulative database **only** if it:
+> - passes DRC/3D connectivity (`plus_components == 1`, `minus_components == 1`), **AND**
+> - clears the minimum density floor **`density/L > 0.5 fF/µm²/L`** (`--min-density 0.5`), **AND**
+> - strictly expands the 3D Pareto hypervolume (`hv_gain >= 1e-4`, `PARETO_HV_GAIN`) across `(density/L, log10(Q@5GHz), C_total/C_sub)`.
+>
+> Dominated or sub-`0.5` designs are rejected (`BELOW_DENSITY_FLOOR` / `REDUNDANT_DOMINATED`). Only promote Pareto-winning specs into permanent `src/momcap/geometry/*.py` modules.
 
 ## Workflow
 

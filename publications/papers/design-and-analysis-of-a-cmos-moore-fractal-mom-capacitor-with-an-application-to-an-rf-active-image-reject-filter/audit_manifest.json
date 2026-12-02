@@ -1,0 +1,244 @@
+{
+  "pdf": "/data1/yongfu/proj/fractal-capacitor/publications/papers/design-and-analysis-of-a-cmos-moore-fractal-mom-capacitor-with-an-application-to-an-rf-active-image-reject-filter/paper.pdf",
+  "page_count": 7,
+  "figure_caption_count": 13,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Recursive iteration of Moore fractal.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Top and explored view of the designed four-metal layer capacitor.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Capacitor (a) simulation model and (b) die microphotograph.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Variation of capacitance and Q factor with frequency.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "(a) Variation of Q with frequency for different number of vias percapacitor plate per layer and (b) RLC circuit for parasitic extraction.",
+      "page": 3
+    },
+    {
+      "number": "6",
+      "caption": "Electric \ufb02ux con\ufb01nement in the FMLC at 2.4 GHz.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "(a) Capacitance and (b) histogram\u2014PDF of capacitance values,for variation of Lmin, the minimum gap between metal lines.",
+      "page": 4
+    },
+    {
+      "number": "8",
+      "caption": "(a) Single LC resonator as band stop \ufb01lter, (b) doubleLC resonator as bandpass \ufb01lter, and (c) ideal passive IRF.",
+      "page": 5
+    },
+    {
+      "number": "9",
+      "caption": "(a) |S|-parameter and (b) transmission phase response compar-ison of a lossless and lossy IRF.",
+      "page": 5
+    },
+    {
+      "number": "10",
+      "caption": "(a) General third-order active IRF and its (b) equivalent small-signal circuit model.",
+      "page": 5
+    },
+    {
+      "number": "11",
+      "caption": "Schematic of the implemented active IRF.",
+      "page": 6
+    },
+    {
+      "number": "12",
+      "caption": "(a) Die microphotograph of the test inductor and its(b) inductance L and Q variation with frequency.",
+      "page": 6
+    },
+    {
+      "number": "13",
+      "caption": "(a) Implemented active IRF with lateral \ufb02ux fractal capacitorsand its (b) S-parameter variation with frequency.",
+      "page": 6
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "EXTRACTED PARAMETERS OF THE DESIGNED CAPACITOR AT 2.4 GHz",
+      "page": 4
+    },
+    {
+      "number": "II",
+      "caption": "STATE-OF-ART LATERAL FLUX MOM CAPACITORS",
+      "page": 6
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 6084,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 5540,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Recursive iteration of Moore fractal.",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "Top and explored view of the designed four-metal layer capacitor.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 4875,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Capacitor (a) simulation model and (b) die microphotograph.",
+          "page": 3
+        },
+        {
+          "number": "4",
+          "caption": "Variation of capacitance and Q factor with frequency.",
+          "page": 3
+        },
+        {
+          "number": "5",
+          "caption": "(a) Variation of Q with frequency for different number of vias percapacitor plate per layer and (b) RLC circuit for parasitic extraction.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4684,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Electric \ufb02ux con\ufb01nement in the FMLC at 2.4 GHz.",
+          "page": 4
+        },
+        {
+          "number": "7",
+          "caption": "(a) Capacitance and (b) histogram\u2014PDF of capacitance values,for variation of Lmin, the minimum gap between metal lines.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "EXTRACTED PARAMETERS OF THE DESIGNED CAPACITOR AT 2.4 GHz",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 4590,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "8",
+          "caption": "(a) Single LC resonator as band stop \ufb01lter, (b) doubleLC resonator as bandpass \ufb01lter, and (c) ideal passive IRF.",
+          "page": 5
+        },
+        {
+          "number": "9",
+          "caption": "(a) |S|-parameter and (b) transmission phase response compar-ison of a lossless and lossy IRF.",
+          "page": 5
+        },
+        {
+          "number": "10",
+          "caption": "(a) General third-order active IRF and its (b) equivalent small-signal circuit model.",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 2936,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "11",
+          "caption": "Schematic of the implemented active IRF.",
+          "page": 6
+        },
+        {
+          "number": "12",
+          "caption": "(a) Die microphotograph of the test inductor and its(b) inductance L and Q variation with frequency.",
+          "page": 6
+        },
+        {
+          "number": "13",
+          "caption": "(a) Implemented active IRF with lateral \ufb02ux fractal capacitorsand its (b) S-parameter variation with frequency.",
+          "page": 6
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "STATE-OF-ART LATERAL FLUX MOM CAPACITORS",
+          "page": 6
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 8016,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

@@ -76,12 +76,42 @@ def test_hypervolume_and_database_gating(tmp_path: Path) -> None:
         ],
     }
     la = compile_topology_spec(spec_a, stk)
-    rec_a = db.evaluate_and_record(la, check_drc(la, stk), evaluate_surrogate(la, stk), "cell_a")
+    # Default density floor (> 0.5 fF/um2/L) rejects sparse unit-cell tilings
+    rec_low = db.evaluate_and_record(la, check_drc(la, stk), evaluate_surrogate(la, stk), "cell_a_low")
+    assert not rec_low.accepted
+    assert rec_low.reason == "BELOW_DENSITY_FLOOR"
+
+    # Native-pitch mortise-tenon clears the 0.5 fF/um2/L floor and expands Pareto HV
+    spec_mt = {
+        "name": "mortise_tenon_test",
+        "mode": "mortise_tenon",
+        "num_layers": 3,
+        "nx": 2,
+        "ny": 1,
+        "cell_width_um": 5.6,
+        "cell_height_um": 11.4,
+        "wall_width_um": 0.11,
+        "spine_width_um": 0.11,
+        "recess_um": 0.01,
+    }
+    lmt = compile_topology_spec(spec_mt, stk)
+    drc_mt = check_drc(lmt, stk)
+    assert drc_mt.passed
+    rec_mt = db.evaluate_and_record(lmt, drc_mt, evaluate_surrogate(lmt, stk), "mortise_tenon_test")
+    assert rec_mt.accepted
+    assert rec_mt.reason == "PARETO_HV_GAIN"
+    assert rec_mt.density_per_layer > 0.5
+
+    # With floor=0.0, cell_a is accepted and re-evaluating it is rejected as redundant
+    rec_a = db.evaluate_and_record(
+        la, check_drc(la, stk), evaluate_surrogate(la, stk), "cell_a", min_density_per_layer=0.0
+    )
     assert rec_a.accepted
     assert rec_a.reason == "PARETO_HV_GAIN"
 
-    # Re-evaluating the exact same topology should be rejected as redundant
-    rec_dup = db.evaluate_and_record(la, check_drc(la, stk), evaluate_surrogate(la, stk), "cell_a_dup")
+    rec_dup = db.evaluate_and_record(
+        la, check_drc(la, stk), evaluate_surrogate(la, stk), "cell_a_dup", min_density_per_layer=0.0
+    )
     assert not rec_dup.accepted
     assert rec_dup.reason == "REDUNDANT_DOMINATED"
 

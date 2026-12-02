@@ -1,0 +1,92 @@
+[
+  {
+    "index": 1,
+    "raw": "Shahim, A.: 'Wireless dosimeter: system-on-chip versus system in package for biomedical and space applications', *IEEE Trans. Circuits Syst. II, Express Briefs*, 2008, 55, pp. 1549\u20137747.",
+    "doi": "10.1109/tcsii.2008.921573",
+    "status": "resolved",
+    "title": "Wireless Dosimeter: System-on-Chip Versus System-in-Package for Biomedical and Space Applications",
+    "url": "https://doi.org/10.1109/tcsii.2008.921573",
+    "score": 116.15685
+  },
+  {
+    "index": 2,
+    "raw": "Burghartz, J.N., Soyeur, M., Jenkins, K.A., Kies, M., Dolan, M., Stein, K.J., Malinowski, J., and Harame, D.L.: 'Integrated RF components in a SiGe bipolar technology', *IEEE J. Solid-State Circuits*, 1997, 32, pp. 1440\u20131445.",
+    "doi": "10.1109/4.628759",
+    "status": "resolved",
+    "title": "Integrated RF components in a SiGe bipolar technology",
+    "url": "https://doi.org/10.1109/4.628759",
+    "score": 148.42516
+  },
+  {
+    "index": 3,
+    "raw": "Elta, M.E., Chu, A., Mahoney, L.J., Cerretani, R.T., and Courtney, W.E.: 'Tantalum oxide capacitors for GaAs monolithic integrated circuits', *IEEE Electron Device Lett.*, 1982, EDL-3, pp. 127\u2013129.",
+    "doi": "10.1109/edl.1982.25508",
+    "status": "resolved",
+    "title": "Tantalum oxide capacitors for GaAs monolithic integrated circuits",
+    "url": "https://doi.org/10.1109/edl.1982.25508",
+    "score": 144.60013
+  },
+  {
+    "index": 4,
+    "raw": "Alley, G.D.: 'Interdigital capacitors and their application to lumped element microwave integrated circuits', *IEEE Trans. Microw. Theory Tech.*, 1970, 18, pp. 1028\u20131033.",
+    "doi": "10.1109/tmtt.1970.1127407",
+    "status": "resolved",
+    "title": "Interdigital Capacitors and Their Application to Lumped-Element Microwave Integrated Circuits",
+    "url": "https://doi.org/10.1109/tmtt.1970.1127407",
+    "score": 116.03243
+  },
+  {
+    "index": 5,
+    "raw": "Hobdell, J.L.: 'Optimization of interdigital capacitors', *IEEE Trans. Microw. Theory Tech.*, 1979, 27, pp. 788\u2013791.",
+    "doi": "10.1109/tmtt.1979.1129730",
+    "status": "resolved",
+    "title": "Optimization of Interdigital Capacitors",
+    "url": "https://doi.org/10.1109/tmtt.1979.1129730",
+    "score": 89.43571
+  },
+  {
+    "index": 6,
+    "raw": "Samavati, H., Hajimiri, A., Shahani, A.R., Nasserbakht, G.N., and Lee, T.H.: 'Fractal capacitors', *IEEE J. Solid-State Circuits*, 1998, 33, pp. 2035\u20132041.",
+    "doi": "10.1109/4.735545",
+    "status": "resolved",
+    "title": "Fractal capacitors",
+    "url": "https://doi.org/10.1109/4.735545",
+    "score": 128.5284
+  },
+  {
+    "index": 7,
+    "raw": "Aparicio, R., and Hajimiri, A.: 'Capacity limits and matching properties of lateral flux integrated capacitors', *IEEE J. Solid-State Circuits*, 2002, 37, pp. 384\u2013393.",
+    "doi": "10.1109/4.987091",
+    "status": "resolved",
+    "title": "Capacity limits and matching properties of integrated capacitors",
+    "url": "https://doi.org/10.1109/4.987091",
+    "score": 115.11536
+  },
+  {
+    "index": 8,
+    "raw": "Burghartz, J.N., Elshurafa, A.M., Radwan, A.G., Emira, A., and Salama, K.N.: 'RF MEMS fractal capacitors with high self-resonant frequencies', *IEEE J. Microelectromech. Syst.*, 2012, 21, pp. 10\u201312.",
+    "doi": "10.1109/jmems.2011.2175367",
+    "status": "resolved",
+    "title": "RF MEMS Fractal Capacitors With High Self-Resonant Frequencies",
+    "url": "https://doi.org/10.1109/jmems.2011.2175367",
+    "score": 129.60883
+  },
+  {
+    "index": 9,
+    "raw": "Chen, Y., Li, X., and Fang, D.: 'Spiral capacitor based on copper electroplating', *IEEE Int. Conf. on Nano/Micro Engineered and Molecular Systems*, Shenzhen, China, January 2009.",
+    "doi": "10.1109/nems.2009.5068612",
+    "status": "resolved",
+    "title": "Spiral capacitor based on copper electroplating",
+    "url": "https://doi.org/10.1109/nems.2009.5068612",
+    "score": 88.891174
+  },
+  {
+    "index": 10,
+    "raw": "Sagan, H.: 'Space-filling curves' (Springer-Verlag, New York, USA, 1994).",
+    "doi": "10.1007/978-1-4612-0871-6_5",
+    "status": "resolved",
+    "title": "Lebesgue\u2019s Space-Filling Curve",
+    "url": "https://doi.org/10.1007/978-1-4612-0871-6_5",
+    "score": 50.339535
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "file": "table_01.png",
+    "table_number": "1",
+    "caption": "Comparison of unit capacitance, total layout area of capacitor array, maximum DNL and INL, and power consumptionof the capacitor network in each charge-scaling DAC based on [4], [1], and this work.",
+    "page": 2,
+    "caption_bbox_pt": [
+      73.14012908935547,
+      54.945648193359375,
+      538.5879516601562,
+      73.31525421142578
+    ],
+    "body_bbox_pt": [
+      36.0,
+      108.0,
+      576.0,
+      308.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      36.0,
+      108.0,
+      576.0,
+      308.0
+    ],
+    "width_px": 2160,
+    "height_px": 800,
+    "csv": "table_01.csv",
+    "markdown": "table_01.md",
+    "extraction_method": "pdfplumber",
+    "extraction_score": 760.5,
+    "rows": 24,
+    "cols": 20,
+    "grid_score": 760.5,
+    "word_count_in_body": 173,
+    "needs_manual_review": false
+  }
+]

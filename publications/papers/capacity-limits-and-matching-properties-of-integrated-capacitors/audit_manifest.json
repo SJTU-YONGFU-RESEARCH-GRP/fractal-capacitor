@@ -1,0 +1,340 @@
+{
+  "pdf": "/data1/yongfu/proj/fractal-capacitor/publications/papers/capacity-limits-and-matching-properties-of-integrated-capacitors/paper.pdf",
+  "page_count": 10,
+  "figure_caption_count": 17,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 4,
+  "unique_table_numbers": [
+    "I",
+    "II",
+    "III",
+    "IV"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Parallel plate capacitor.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Parallel wires configuration.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Dimensions of the metal lines.",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Parallel plate structures normal to the Cartesian axis.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Vertical parallel plates structure.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Vertical bars structure.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "Modified vertical bars structure.",
+      "page": 4
+    },
+    {
+      "number": "8",
+      "caption": "Modified vertical parallel plates structure.",
+      "page": 4
+    },
+    {
+      "number": "9",
+      "caption": "Manhattan capacitor structures. (a) Parallel wires (PW). (b) Woven. (c) Woven no via. (d) Cubes 3D.",
+      "page": 5
+    },
+    {
+      "number": "10",
+      "caption": "Quasifractal capacitor structures.",
+      "page": 5
+    },
+    {
+      "number": "11",
+      "caption": "Capacitance density versus minimum lateral dimensions for t",
+      "page": 5
+    },
+    {
+      "number": "12",
+      "caption": "Field usage efficiencies for L",
+      "page": 6
+    },
+    {
+      "number": "13",
+      "caption": "Capacitance densities for L",
+      "page": 7
+    },
+    {
+      "number": "14",
+      "caption": "Die micrographs of the test capacitors. (a) First set for L",
+      "page": 7
+    },
+    {
+      "number": "15",
+      "caption": "Capacitance distribution of the VPP, PW, and HPP structures.",
+      "page": 8
+    },
+    {
+      "number": "16",
+      "caption": "High frequency admittance measurement results for the HPP, VB, andVPP structures.",
+      "page": 9
+    },
+    {
+      "number": "17",
+      "caption": "Ortho-normal decomposition into lateral and vertical parallel plates.",
+      "page": 10
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "CAPACITANCE COMPARISON",
+      "page": 7
+    },
+    {
+      "number": "II",
+      "caption": "MEASUREMENT RESULTS\u2014FIRST SET",
+      "page": 8
+    },
+    {
+      "number": "III",
+      "caption": "MEASUREMENT RESULTS\u2014SECOND SET (1 pF)",
+      "page": 8
+    },
+    {
+      "number": "IV",
+      "caption": "MEASUREMENT RESULTS\u2014SECOND SET (10 pF)",
+      "page": 9
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5427,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Parallel plate capacitor.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4818,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Parallel wires configuration.",
+          "page": 2
+        },
+        {
+          "number": "3",
+          "caption": "Dimensions of the metal lines.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3552,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Parallel plate structures normal to the Cartesian axis.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4451,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Vertical parallel plates structure.",
+          "page": 4
+        },
+        {
+          "number": "6",
+          "caption": "Vertical bars structure.",
+          "page": 4
+        },
+        {
+          "number": "7",
+          "caption": "Modified vertical bars structure.",
+          "page": 4
+        },
+        {
+          "number": "8",
+          "caption": "Modified vertical parallel plates structure.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 2681,
+      "raster_image_count": 6,
+      "figure_captions": [
+        {
+          "number": "9",
+          "caption": "Manhattan capacitor structures. (a) Parallel wires (PW). (b) Woven. (c) Woven no via. (d) Cubes 3D.",
+          "page": 5
+        },
+        {
+          "number": "10",
+          "caption": "Quasifractal capacitor structures.",
+          "page": 5
+        },
+        {
+          "number": "11",
+          "caption": "Capacitance density versus minimum lateral dimensions for t",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 3781,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "12",
+          "caption": "Field usage efficiencies for L",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 4232,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "13",
+          "caption": "Capacitance densities for L",
+          "page": 7
+        },
+        {
+          "number": "14",
+          "caption": "Die micrographs of the test capacitors. (a) First set for L",
+          "page": 7
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "CAPACITANCE COMPARISON",
+          "page": 7
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 3878,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "15",
+          "caption": "Capacitance distribution of the VPP, PW, and HPP structures.",
+          "page": 8
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "MEASUREMENT RESULTS\u2014FIRST SET",
+          "page": 8
+        },
+        {
+          "number": "III",
+          "caption": "MEASUREMENT RESULTS\u2014SECOND SET (1 pF)",
+          "page": 8
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 4257,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "16",
+          "caption": "High frequency admittance measurement results for the HPP, VB, andVPP structures.",
+          "page": 9
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "IV",
+          "caption": "MEASUREMENT RESULTS\u2014SECOND SET (10 pF)",
+          "page": 9
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 10,
+      "text_chars": 5834,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "17",
+          "caption": "Ortho-normal decomposition into lateral and vertical parallel plates.",
+          "page": 10
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

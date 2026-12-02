@@ -1,0 +1,1263 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Typical capacitor array subcircuit in a data converter.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: full schematic without title bleed or clipped V_IN/V_REF",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.377,
+      "width_column_ratio": 0.755,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.441,
+      "width_reference_ratio": 0.882,
+      "spans_midline": false,
+      "bbox": [
+        320.2049865722656,
+        167.56201171875,
+        558.3930053710938,
+        291.5830078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          299.697998046875
+        ],
+        "width_px": 756,
+        "height_px": 792
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 795,
+        "height_px": 414
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Comparison of MIM capacitors and MOM capacitors.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "full-width comparison of MIM and VB MOM capacitors (a)-(f)",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.635,
+      "width_reference_ratio": 0.635,
+      "spans_midline": true,
+      "bbox": [
+        134.52000427246094,
+        58.260009765625,
+        477.5999755859375,
+        286.1400146484375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_02_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          293.93798828125
+        ],
+        "width_px": 1620,
+        "height_px": 774
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Development of low fringing parasitic MOM capacitors.",
+    "page": 4,
+    "file": "figure_03.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "full-width development of low fringing parasitic MOM capacitors (a)-(i)",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.892,
+      "width_reference_ratio": 0.892,
+      "spans_midline": true,
+      "bbox": [
+        65.04000091552734,
+        58.260009765625,
+        546.9600219726562,
+        355.1400146484375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_03_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          362.93798828125
+        ],
+        "width_px": 1620,
+        "height_px": 981
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_03_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "On the left-hand side are all potential horizontal connections for Ca.On the right-hand side is an example that shows a long path with branch pointat Cb; this may occur if more than two horizontal connections are allowed",
+    "page": 5,
+    "file": "figure_05.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "single-column vector clip of horizontal connections Ca and Cb",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.383,
+      "width_reference_ratio": 0.765,
+      "spans_midline": false,
+      "bbox": [
+        338.0400085449219,
+        57.708614349365234,
+        544.6184692382812,
+        223.1400146484375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          225.937255859375
+        ],
+        "width_px": 756,
+        "height_px": 570
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          513.3240356445312,
+          54.708614349365234,
+          547.6184692382812,
+          159.55506896972656
+        ],
+        "width_px": 104,
+        "height_px": 315
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Top view of bottom plate connection for the two bottommost layers,Layers 1 and 2, of a 5-bit SAR-ADC capacitor array.",
+    "page": 5,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full rightmost mirrored columns",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.441,
+      "width_reference_ratio": 0.882,
+      "spans_midline": false,
+      "bbox": [
+        54.959999084472656,
+        58.5,
+        293.1600036621094,
+        245.71141052246094
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          247.0179901123047
+        ],
+        "width_px": 756,
+        "height_px": 634
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          193.71376037597656,
+          57.037315368652344,
+          261.695068359375,
+          248.71141052246094
+        ],
+        "width_px": 205,
+        "height_px": 576
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 750,
+        "height_px": 588
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Example illustrating the terms of the proposed routing data structure.",
+    "page": 6,
+    "file": "figure_08.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full Column/Row labels on left",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.462,
+      "width_reference_ratio": 0.924,
+      "spans_midline": false,
+      "bbox": [
+        312.4800109863281,
+        55.896087646484375,
+        561.9600219726562,
+        266.4161071777344
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          269.93798828125
+        ],
+        "width_px": 756,
+        "height_px": 702
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          326.4200134277344,
+          52.896087646484375,
+          493.43603515625,
+          269.4161071777344
+        ],
+        "width_px": 502,
+        "height_px": 651
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_08_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 780,
+        "height_px": 660
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Partial placement and routing (columns 6\u20138 in the middle ofthe \ufb01gure) of a capacitor array (SAR_8bit) generated using the proposedmethod in [12].",
+    "page": 6,
+    "file": "figure_06.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: left column only (SAR_8bit) without Fig. 8 bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.811,
+      "width_reference_ratio": 0.811,
+      "spans_midline": true,
+      "bbox": [
+        123.95999908447266,
+        58.6199951171875,
+        561.9600219726562,
+        270.05999755859375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_06_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          152.93798828125,
+          576.0,
+          272.93798828125
+        ],
+        "width_px": 1620,
+        "height_px": 361
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_06_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          326.4200134277344,
+          151.90408325195312,
+          493.43603515625,
+          269.4161071777344
+        ],
+        "width_px": 502,
+        "height_px": 354
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_06_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 390,
+        "height_px": 660
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Two kinds of top plate to bottom plate routing parasitic capacitanceare shown. The side views of horizontal and vertical connections and theircorresponding parasitic capacitance can be seen in (a) and (b), respectively.",
+    "page": 6,
+    "file": "figure_07.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "single-column vector clip of (a) horizontal and (b) vertical CTB",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.352,
+      "width_reference_ratio": 0.704,
+      "spans_midline": false,
+      "bbox": [
+        77.76000213623047,
+        336.6600036621094,
+        267.7200012207031,
+        430.9800109863281
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          328.7879333496094,
+          288.0,
+          433.8580017089844
+        ],
+        "width_px": 756,
+        "height_px": 316
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_07_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Example that shows all six types of tree cells for connecting bottomplates of Ci and C j.",
+    "page": 7,
+    "file": "figure_09.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: left column only (all 6 tree cell types) without Fig. 10 bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.949,
+      "width_reference_ratio": 0.949,
+      "spans_midline": true,
+      "bbox": [
+        49.439998626708984,
+        58.13995361328125,
+        561.9600219726562,
+        269.1080017089844
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_09_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          271.9779968261719
+        ],
+        "width_px": 1620,
+        "height_px": 708
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_09_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          59.51470947265625,
+          52.310813903808594,
+          500.0736083984375,
+          276.6222839355469
+        ],
+        "width_px": 1323,
+        "height_px": 674
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_09_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 768,
+        "height_px": 678
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Example that shows the three trunk types.",
+    "page": 7,
+    "file": "figure_10.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: full-height right column (three trunk types)",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.428,
+      "width_reference_ratio": 0.857,
+      "spans_midline": false,
+      "bbox": [
+        330.09393310546875,
+        153.15399169921875,
+        561.3489990234375,
+        273.6222839355469
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          156.93728637695312,
+          576.0,
+          276.9372863769531
+        ],
+        "width_px": 756,
+        "height_px": 361
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          327.09393310546875,
+          154.9744873046875,
+          500.0736083984375,
+          276.6222839355469
+        ],
+        "width_px": 520,
+        "height_px": 366
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_10_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 780,
+        "height_px": 690
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Flowchart of our route-then-place method.",
+    "page": 7,
+    "file": "figure_11.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full left dashed box border of flowchart",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.319,
+      "width_column_ratio": 0.638,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.457,
+      "width_reference_ratio": 0.914,
+      "spans_midline": false,
+      "bbox": [
+        314.0400085449219,
+        329.70001220703125,
+        560.760009765625,
+        531.1799926757812
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          323.8678283691406,
+          576.0,
+          539.0980224609375
+        ],
+        "width_px": 756,
+        "height_px": 647
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_11_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_11_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 774,
+        "height_px": 633
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "(a) Trunk assignment for a 5-bit capacitor array.",
+    "page": 8,
+    "file": "figure_12.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full 1x C1 label on left",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.462,
+      "width_reference_ratio": 0.924,
+      "spans_midline": false,
+      "bbox": [
+        312.4800109863281,
+        58.5,
+        561.9600219726562,
+        187.1400146484375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          194.9380340576172
+        ],
+        "width_px": 756,
+        "height_px": 477
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_12_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_12_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 780,
+        "height_px": 420
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "(a) Trunk ordering result after pairing of the 5-bit SAR-ADCcapacitor array in Fig. 12(b). (b) Capacitor distribution after trunk orderingin (a) for generating initial placement.",
+    "page": 10,
+    "file": "figure_13.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full rightmost 1x C1 label in (b)",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.462,
+      "width_reference_ratio": 0.924,
+      "spans_midline": false,
+      "bbox": [
+        49.439998626708984,
+        58.260009765625,
+        298.91998291015625,
+        198.05999755859375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          205.97789001464844
+        ],
+        "width_px": 756,
+        "height_px": 510
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_13_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_13_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 780,
+        "height_px": 450
+      }
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Initial Placement for a 5-bit SAR-ADC capacitor array with heightH = 4. All cells are of Type D.",
+    "page": 10,
+    "file": "figure_14.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: right column initial placement H=4 (vector default was broken 31px)",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.85,
+      "width_reference_ratio": 0.85,
+      "spans_midline": true,
+      "bbox": [
+        49.439998626708984,
+        48.54701232910156,
+        508.32000732421875,
+        248.2223663330078
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_14_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          243.82810974121094,
+          576.0,
+          253.97787475585938
+        ],
+        "width_px": 1620,
+        "height_px": 31
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_14_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_14_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 480,
+        "height_px": 624
+      }
+    ]
+  },
+  {
+    "figure_number": "15",
+    "caption": "Cell connection types change after swapping the two circledcapacitors in Fig. 9. The updated cells and trunks are marked with a star (*).",
+    "page": 11,
+    "file": "figure_15.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: left column only (Op 1 cell swap) without Fig. 16 bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.949,
+      "width_reference_ratio": 0.949,
+      "spans_midline": true,
+      "bbox": [
+        49.439998626708984,
+        58.13995361328125,
+        561.9600219726562,
+        269.0999755859375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_15_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          274.9779968261719
+        ],
+        "width_px": 1620,
+        "height_px": 717
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_15_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          59.51470947265625,
+          58.070945739746094,
+          489.0406494140625,
+          269.5494689941406
+        ],
+        "width_px": 1290,
+        "height_px": 635
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_15_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 768,
+        "height_px": 678
+      }
+    ]
+  },
+  {
+    "figure_number": "16",
+    "caption": "Cell types change after swapping two slidable trunks and removingthe 9b trunk of Ci in Fig. 10. The updated cells and trunks are marked witha star (*).",
+    "page": 11,
+    "file": "figure_16.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: full-height right column (Op 3 trunk swap)",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.425,
+      "width_reference_ratio": 0.85,
+      "spans_midline": false,
+      "bbox": [
+        331.8939208984375,
+        153.15399169921875,
+        561.3489990234375,
+        269.09600830078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_16_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          157.01800537109375,
+          576.0,
+          277.01800537109375
+        ],
+        "width_px": 756,
+        "height_px": 361
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_16_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          328.8939208984375,
+          160.73460388183594,
+          489.0406494140625,
+          269.5494689941406
+        ],
+        "width_px": 482,
+        "height_px": 327
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_16_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 780,
+        "height_px": 678
+      }
+    ]
+  },
+  {
+    "figure_number": "17",
+    "caption": "(a) Example of a unit capacitor array in a 5-bit SAR ADC. (b) Topplate routing of (a).",
+    "page": 12,
+    "file": "figure_17.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full right edge of (b) top plate routing",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.457,
+      "width_reference_ratio": 0.914,
+      "spans_midline": false,
+      "bbox": [
+        51.0,
+        58.13995361328125,
+        297.7200012207031,
+        218.0999755859375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_17_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          226.0179901123047
+        ],
+        "width_px": 756,
+        "height_px": 571
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_17_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          85.10767364501953,
+          59.27825927734375,
+          140.31072998046875,
+          200.51168823242188
+        ],
+        "width_px": 166,
+        "height_px": 425
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_17_z_manual.png",
+        "method": "manual_clip",
+        "width_px": 774,
+        "height_px": 510
+      }
+    ]
+  },
+  {
+    "figure_number": "18",
+    "caption": "Automatically generated layout of an optimized 3-D MOM capacitorarray in the 9-bit SAR ADC based on the proposed method.",
+    "page": 13,
+    "file": "figure_18.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean layout raster without Tables III-V above it",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.626,
+      "width_reference_ratio": 1.251,
+      "spans_midline": true,
+      "bbox": [
+        58.345001220703125,
+        90.43397521972656,
+        396.15301513671875,
+        611.4600219726562
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_18_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          619.3780517578125
+        ],
+        "width_px": 756,
+        "height_px": 1751
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_18_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          96.10800170898438,
+          423.5279846191406,
+          252.17100524902344,
+          614.3519897460938
+        ],
+        "width_px": 469,
+        "height_px": 574
+      }
+    ]
+  }
+]

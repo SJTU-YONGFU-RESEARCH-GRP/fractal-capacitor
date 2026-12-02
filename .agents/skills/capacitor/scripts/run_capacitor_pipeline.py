@@ -89,7 +89,13 @@ def main() -> None:
         "--novelty-threshold",
         type=float,
         default=0.12,
-        help="Minimum structural signature distance for novelty acceptance",
+        help="Minimum structural signature distance for novelty metric",
+    )
+    parser.add_argument(
+        "--min-density",
+        type=float,
+        default=0.5,
+        help="Minimum density/L (fF/um2/L) floor required for DB acceptance",
     )
     parser.add_argument(
         "--require-pareto-or-novel",
@@ -157,11 +163,27 @@ def main() -> None:
         from momcap.surrogate import SurrogateResult
 
         empty_surr = SurrogateResult(0.0, 0.0, 0.0, 0.0, 0.0, 1e6, max(layout.footprint_area_um2, 1e-6), 0.0, args.layers)
-        db.evaluate_and_record(layout, drc, empty_surr, topo, novelty_threshold=args.novelty_threshold, record=True)
+        db.evaluate_and_record(
+            layout,
+            drc,
+            empty_surr,
+            topo,
+            novelty_threshold=args.novelty_threshold,
+            min_density_per_layer=args.min_density,
+            record=True,
+        )
         sys.exit(1)
 
     surr = evaluate_surrogate(layout, stk)
-    rec = db.evaluate_and_record(layout, drc, surr, topo, novelty_threshold=args.novelty_threshold, record=True)
+    rec = db.evaluate_and_record(
+        layout,
+        drc,
+        surr,
+        topo,
+        novelty_threshold=args.novelty_threshold,
+        min_density_per_layer=args.min_density,
+        record=True,
+    )
     print(
         f"DB Gate: accepted={rec.accepted} ({rec.reason}), novelty={rec.novelty:.3f}, "
         f"hv_gain={rec.hv_gain:.6f} | DB summary={db.summary()}"

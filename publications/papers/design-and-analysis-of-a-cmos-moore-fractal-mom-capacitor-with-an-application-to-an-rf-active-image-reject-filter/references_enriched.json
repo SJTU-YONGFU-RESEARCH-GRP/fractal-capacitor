@@ -1,0 +1,193 @@
+[
+  {
+    "index": 1,
+    "raw": "J. Y. Yang, J. Ma, C. H. Lee, and G. Yoo, \"Polycrystalline/amorphous HfO2 bilayer structure as a gate dielectric for beta-Ga2O3 MOS capacitors,\" *IEEE Trans. Electron Devices*, vol. 68, no. 3, pp. 1011-1015, Mar. 2021. DOI: [10.1109/TED.2021.3053189](https://doi.org/10.1109/TED.2021.3053189)",
+    "doi": "10.1109/TED.2021.3053189",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2021.3053189"
+  },
+  {
+    "index": 2,
+    "raw": "C. Lien et al., \"The demonstration of high-performance multilayer BaTiO3/BiFeO3 Stack MIM capacitors,\" *IEEE Trans. Electron Devices*, vol. 65, no. 11, pp. 4834-4838, Nov. 2018. DOI: [10.1109/TED.2018.2868849](https://doi.org/10.1109/TED.2018.2868849)",
+    "doi": "10.1109/TED.2018.2868849",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2018.2868849"
+  },
+  {
+    "index": 3,
+    "raw": "H. Omran, H. Alahmadi, and K. N. Salama, \"Matching properties of femtofarad and sub-femtofarad MOM capacitors,\" *IEEE Trans. Circuits Syst. I, Reg. Papers*, vol. 63, no. 6, pp. 763-772, Jun. 2016. DOI: [10.1109/TCSI.2016.2537824](https://doi.org/10.1109/TCSI.2016.2537824)",
+    "doi": "10.1109/TCSI.2016.2537824",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TCSI.2016.2537824"
+  },
+  {
+    "index": 4,
+    "raw": "S. Jeyaraman, V. N. R. Vanukuru, D. Nair, and A. Chakravorty, \"Modeling of high-Q conical inductors and MOM capacitors for millimeter-wave applications,\" *IEEE Trans. Electron Devices*, vol. 67, no. 12, pp. 5646-5652, Dec. 2020. DOI: [10.1109/TED.2020.3029236](https://doi.org/10.1109/TED.2020.3029236)",
+    "doi": "10.1109/TED.2020.3029236",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2020.3029236"
+  },
+  {
+    "index": 5,
+    "raw": "H. Samavati, A. Hajimiri, A. R. Shahani, G. N. Nasserbakht, and T. H. Lee, \"Fractal capacitors,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 12, pp. 2035-2041, Dec. 1998. DOI: [10.1109/4.735545](https://doi.org/10.1109/4.735545)",
+    "doi": "10.1109/4.735545",
+    "status": "present",
+    "url": "https://doi.org/10.1109/4.735545"
+  },
+  {
+    "index": 6,
+    "raw": "R. Aparicio and A. Hajimiri, \"Capacity limits and matching properties of integrated capacitors,\" *IEEE J. Solid-State Circuits*, vol. 37, no. 3, pp. 384-393, Mar. 2002. DOI: [10.1109/4.987091](https://doi.org/10.1109/4.987091)",
+    "doi": "10.1109/4.987091",
+    "status": "present",
+    "url": "https://doi.org/10.1109/4.987091"
+  },
+  {
+    "index": 7,
+    "raw": "C. Gimeno, S. Celma, B. Calvo, and J. Revuelto, \"Hilbert curve based lateral flux capacitors,\" in *Proc. Spanish Conf. Electron Devices*, Santiago de Compostela, Spain, Feb. 2009, pp. 219-222. DOI: [10.1109/SCED.2009.4800470](https://doi.org/10.1109/SCED.2009.4800470)",
+    "doi": "10.1109/SCED.2009.4800470",
+    "status": "present",
+    "url": "https://doi.org/10.1109/SCED.2009.4800470"
+  },
+  {
+    "index": 8,
+    "raw": "P. Akhendra Kumar and N. Bheema Rao, \"Fractal spiral capacitor for wireless applications,\" *Electron. Lett.*, vol. 52, no. 6, pp. 481-483, Mar. 2016. DOI: [10.1049/el.2015.3420](https://doi.org/10.1049/el.2015.3420)",
+    "doi": "10.1049/el.2015.3420",
+    "status": "present",
+    "url": "https://doi.org/10.1049/el.2015.3420"
+  },
+  {
+    "index": 9,
+    "raw": "A. M. Elshurafa, A. G. Radwan, A. Emira, and K. N. Salama, \"RF MEMS fractal capacitors with high self-resonant frequencies,\" *J. Microelectromech. Syst.*, vol. 21, no. 1, pp. 10-12, Feb. 2012. DOI: [10.1109/JMEMS.2011.2175367](https://doi.org/10.1109/JMEMS.2011.2175367)",
+    "doi": "10.1109/JMEMS.2011.2175367",
+    "status": "present",
+    "url": "https://doi.org/10.1109/JMEMS.2011.2175367"
+  },
+  {
+    "index": 10,
+    "raw": "C.-T. Chien and H.-M. Hsu, \"Chord-fractal capacitor in CMOS technology,\" *IEEE Trans. Electron Devices*, vol. 63, no. 12, pp. 4642-4646, Dec. 2016. DOI: [10.1109/TED.2016.2615866](https://doi.org/10.1109/TED.2016.2615866)",
+    "doi": "10.1109/TED.2016.2615866",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2016.2615866"
+  },
+  {
+    "index": 11,
+    "raw": "J. A. Macedo and M. A. Copeland, \"A 1.9-GHz silicon receiver with monolithic image filtering,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 3, pp. 378-386, Mar. 1998. DOI: [10.1109/4.661203](https://doi.org/10.1109/4.661203)",
+    "doi": "10.1109/4.661203",
+    "status": "present",
+    "url": "https://doi.org/10.1109/4.661203"
+  },
+  {
+    "index": 12,
+    "raw": "T.-K. Nguyen, N.-J. Oh, C.-Y. Cha, Y.-H. Oh, G.-J. Ihm, and S.-G. Lee, \"Image-rejection CMOS low-noise amplifier design optimization techniques,\" *IEEE Trans. Microw. Theory Techn.*, vol. 53, no. 2, pp. 538-547, Feb. 2005. DOI: [10.1109/TMTT.2004.840744](https://doi.org/10.1109/TMTT.2004.840744)",
+    "doi": "10.1109/TMTT.2004.840744",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TMTT.2004.840744"
+  },
+  {
+    "index": 13,
+    "raw": "A. Vallese, A. Bevilacqua, C. Sandner, M. Tiebout, A. Gerosa, and A. Neviani, \"Analysis and design of an integrated notch filter for the rejection of interference in UWB systems,\" *IEEE J. Solid-State Circuits*, vol. 44, no. 2, pp. 331-343, Feb. 2009. DOI: [10.1109/JSSC.2008.2010984](https://doi.org/10.1109/JSSC.2008.2010984)",
+    "doi": "10.1109/JSSC.2008.2010984",
+    "status": "present",
+    "url": "https://doi.org/10.1109/JSSC.2008.2010984"
+  },
+  {
+    "index": 14,
+    "raw": "Y. Li et al., \"A novel low-power notch-enhanced active filter for ultrawideband interferer rejected LNA,\" *IEEE Trans. Microw. Theory Techn.*, vol. 69, no. 3, pp. 1684-1697, Mar. 2021. DOI: [10.1109/TMTT.2021.3053264](https://doi.org/10.1109/TMTT.2021.3053264)",
+    "doi": "10.1109/TMTT.2021.3053264",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TMTT.2021.3053264"
+  },
+  {
+    "index": 15,
+    "raw": "J.-Y. Lin and H.-K. Chiou, \"Power-constrained third-order active notch filter applied in IR-LNA for UWB standards,\" *IEEE Trans. Circuits Syst. II, Exp. Briefs*, vol. 58, no. 1, pp. 11-15, Jan. 2011. DOI: [10.1109/TCSII.2010.2092825](https://doi.org/10.1109/TCSII.2010.2092825)",
+    "doi": "10.1109/TCSII.2010.2092825",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TCSII.2010.2092825"
+  },
+  {
+    "index": 16,
+    "raw": "K. Kwon, S. Kim, and K. Y. Son, \"A hybrid transformer-based CMOS duplexer with a single-ended notch-filtered LNA for highly integrated tunable RF front-ends,\" *IEEE Microw. Wireless Compon. Lett.*, vol. 28, no. 11, pp. 1032-1034, Nov. 2018. DOI: [10.1109/LMWC.2018.2869302](https://doi.org/10.1109/LMWC.2018.2869302)",
+    "doi": "10.1109/LMWC.2018.2869302",
+    "status": "present",
+    "url": "https://doi.org/10.1109/LMWC.2018.2869302"
+  },
+  {
+    "index": 17,
+    "raw": "H. Sagan, *Space-Filling Curves*. New York, NY, USA: Springer-Verlag, 1994. DOI: not found",
+    "doi": "10.1007/978-1-4612-0871-6_5",
+    "status": "resolved",
+    "title": "Lebesgue\u2019s Space-Filling Curve",
+    "url": "https://doi.org/10.1007/978-1-4612-0871-6_5",
+    "score": 50.33942
+  },
+  {
+    "index": 18,
+    "raw": "A. Ray, A. De, and T. K. Bhattacharyya, \"A package-cognizant CMOS on-chip antenna for 2.4 GHz free-space and implantable applications,\" *IEEE Trans. Antennas Propag.*, vol. 69, no. 11, pp. 7355-7363, Nov. 2021. DOI: [10.1109/TAP.2021.3076555](https://doi.org/10.1109/TAP.2021.3076555)",
+    "doi": "10.1109/TAP.2021.3076555",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TAP.2021.3076555"
+  },
+  {
+    "index": 19,
+    "raw": "A. Bhattacharya and T. K. Bhattacharyya, \"Effect of temperature variation and packaging on SOI MEMS inductor with DRIE trench on low-resistivity substrate,\" *IEEE Trans. Electron Devices*, vol. 61, no. 2, pp. 400-407, Feb. 2014. DOI: [10.1109/TED.2013.2295535](https://doi.org/10.1109/TED.2013.2295535)",
+    "doi": "10.1109/TED.2013.2295535",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2013.2295535"
+  },
+  {
+    "index": 20,
+    "raw": "A. Bhattacharya and T. K. Bhattacharyya, \"Electrothermal characteristics of electroplated ni-based tunable MEMS inductor on high-resistivity substrate with displacement actuator,\" *IEEE Magn. Lett.*, vol. 6, 2015, Art. no. 6500204. DOI: [10.1109/LMAG.2015.2412631](https://doi.org/10.1109/LMAG.2015.2412631)",
+    "doi": "10.1109/LMAG.2015.2412631",
+    "status": "present",
+    "url": "https://doi.org/10.1109/LMAG.2015.2412631"
+  },
+  {
+    "index": 21,
+    "raw": "S. A. Wartenberg, *RF Measurements of Die and Packages*, 1st ed. Norwood, MA, USA: Artech House, 2002. DOI: not found",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+A.+Wartenberg%2C+%2ARF+Measurements+of+Die+and+Packages%2A%2C+1st+ed.+Norwood%2C+MA%2C+USA%3A+Artech+House%2C+2002.+DOI%3A+not+found&rows=1"
+  },
+  {
+    "index": 22,
+    "raw": "J. Sathyasree, V. Vanukuru, D. R. Nair, and A. Chakravorty, \"A substrate model for on-chip tapered spiral inductors with forward and reverse excitations,\" *IEEE Trans. Electron Devices*, vol. 66, no. 1, pp. 802-805, Jan. 2019. DOI: [10.1109/TED.2018.2873796](https://doi.org/10.1109/TED.2018.2873796)",
+    "doi": "10.1109/TED.2018.2873796",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2018.2873796"
+  },
+  {
+    "index": 23,
+    "raw": "S. Tayenjam, V. Vanukuru, and K. Sundaram, \"An analytical model for distributed capacitance in up-down series stacked inductors,\" *IEEE Trans. Electron Devices*, vol. 67, no. 9, pp. 3510-3515, Sep. 2020. DOI: [10.1109/TED.2020.3006160](https://doi.org/10.1109/TED.2020.3006160)",
+    "doi": "10.1109/TED.2020.3006160",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2020.3006160"
+  },
+  {
+    "index": 24,
+    "raw": "P. Maffezzoni, Z. Zhang, S. Levantino, and L. Daniel, \"Variation-aware modeling of integrated capacitors based on floating random walk extraction,\" *IEEE Trans. Comput.-Aided Design Integr. Circuits Syst.*, vol. 37, no. 10, pp. 2180-2184, Oct. 2018. DOI: [10.1109/TCAD.2018.2789730](https://doi.org/10.1109/TCAD.2018.2789730)",
+    "doi": "10.1109/TCAD.2018.2789730",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TCAD.2018.2789730"
+  },
+  {
+    "index": 25,
+    "raw": "A. Abusleme, A. Dragone, G. Haller, and B. Murmann, \"Mismatch of lateral field metal-oxide-metal capacitors in 180 nm CMOS process,\" *Electron. Lett.*, vol. 48, no. 5, pp. 286-287, Mar. 2012. DOI: [10.1049/el.2011.3804](https://doi.org/10.1049/el.2011.3804)",
+    "doi": "10.1049/el.2011.3804",
+    "status": "present",
+    "url": "https://doi.org/10.1049/el.2011.3804"
+  },
+  {
+    "index": 26,
+    "raw": "W. K. W. Ali and S. H. Al-Charchafchi, \"Using equivalent dielectric constant to simplify the analysis of patch microstrip antenna with multi layer substrates,\" in *Proc. IEEE AP-S Int. Symp.*, vol. 2, Jun. 1998, pp. 676-679. DOI: [10.1109/APS.1998.702028](https://doi.org/10.1109/APS.1998.702028)",
+    "doi": "10.1109/APS.1998.702028",
+    "status": "present",
+    "url": "https://doi.org/10.1109/APS.1998.702028"
+  },
+  {
+    "index": 27,
+    "raw": "C. A. Chang, C.-C. Cheng, and J. A. Yeh, \"Analysis and modeling of liquid-crystal tunable capacitors,\" *IEEE Trans. Electron Devices*, vol. 53, no. 7, pp. 1675-1682, Jul. 2006. DOI: [10.1109/TED.2006.875818](https://doi.org/10.1109/TED.2006.875818)",
+    "doi": "10.1109/TED.2006.875818",
+    "status": "present",
+    "url": "https://doi.org/10.1109/TED.2006.875818"
+  }
+]

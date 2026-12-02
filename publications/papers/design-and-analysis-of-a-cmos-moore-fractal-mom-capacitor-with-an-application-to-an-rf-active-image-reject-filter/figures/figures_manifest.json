@@ -1,0 +1,858 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Recursive iteration of Moore fractal.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector clip of Moore fractal iterations n=1..4; replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.281,
+      "width_column_ratio": 0.562,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.449,
+      "width_reference_ratio": 0.897,
+      "spans_midline": false,
+      "bbox": [
+        315.82598876953125,
+        59.0880241394043,
+        558.031005859375,
+        121.15601348876953
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          123.9134521484375
+        ],
+        "width_px": 756,
+        "height_px": 264
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Top and explored view of the designed four-metal layer capacitor.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete top and exploded views with full legend and port labels",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.455,
+      "width_reference_ratio": 0.91,
+      "spans_midline": false,
+      "bbox": [
+        316.7250061035156,
+        145.63902282714844,
+        562.3319702148438,
+        286.0099792480469
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          143.88356018066406,
+          576.0,
+          287.8334655761719
+        ],
+        "width_px": 756,
+        "height_px": 433
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          316.3739929199219,
+          143.02398681640625,
+          565.3319702148438,
+          283.1519775390625
+        ],
+        "width_px": 747,
+        "height_px": 421
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Capacitor (a) simulation model and (b) die microphotograph.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes (a) simulation model and (b) die microphotograph with subfigure labels",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.442,
+      "width_column_ratio": 0.885,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.422,
+      "width_reference_ratio": 0.845,
+      "spans_midline": false,
+      "bbox": [
+        60.34800720214844,
+        58.8480224609375,
+        288.49200439453125,
+        171.06002807617188
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          172.87335205078125
+        ],
+        "width_px": 756,
+        "height_px": 411
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          57.34800720214844,
+          55.8480224609375,
+          291.49200439453125,
+          162.79202270507812
+        ],
+        "width_px": 703,
+        "height_px": 322
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Variation of capacitance and Q factor with frequency.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector plot of C and Q vs frequency; replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.392,
+      "width_column_ratio": 0.785,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        313.0799865722656,
+        57.9429931640625,
+        561.583984375,
+        194.0999755859375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          195.9134521484375
+        ],
+        "width_px": 756,
+        "height_px": 480
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_04_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "(a) Variation of Q with frequency for different number of vias percapacitor plate per layer and (b) RLC circuit for parasitic extraction.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector clip of (a) Q vs via count and (b) RLC model; replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.431,
+      "width_reference_ratio": 0.862,
+      "spans_midline": false,
+      "bbox": [
+        319.55999755859375,
+        221.8499755859375,
+        552.2239990234375,
+        319.0199890136719
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          215.88356018066406,
+          576.0,
+          320.8334655761719
+        ],
+        "width_px": 756,
+        "height_px": 316
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_05_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "(a) Capacitance and (b) histogram\u2014PDF of capacitance values,for variation of Lmin, the minimum gap between metal lines.",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector plot of (a) C vs Lmin and (b) PDF histogram; replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        313.0799865722656,
+        58.32098388671875,
+        561.583984375,
+        171.0599822998047
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          172.87335205078125
+        ],
+        "width_px": 756,
+        "height_px": 411
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_07_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Electric \ufb02ux con\ufb01nement in the FMLC at 2.4 GHz.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "electric flux confinement top and vertical section views without Table I bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.373,
+      "width_column_ratio": 0.746,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.444,
+      "width_reference_ratio": 0.887,
+      "spans_midline": false,
+      "bbox": [
+        54.659000396728516,
+        85.31599426269531,
+        294.2359924316406,
+        257.86700439453125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          259.63336181640625
+        ],
+        "width_px": 756,
+        "height_px": 671
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          51.659000396728516,
+          163.54400634765625,
+          297.2359924316406,
+          260.86700439453125
+        ],
+        "width_px": 738,
+        "height_px": 293
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "(a) Single LC resonator as band stop \ufb01lter, (b) doubleLC resonator as bandpass \ufb01lter, and (c) ideal passive IRF.",
+    "page": 5,
+    "file": "figure_08.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector schematics (a)-(c); replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.442,
+      "width_reference_ratio": 0.883,
+      "spans_midline": false,
+      "bbox": [
+        52.54899978637695,
+        60.007999420166016,
+        290.9649963378906,
+        157.68402099609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          159.9134521484375
+        ],
+        "width_px": 756,
+        "height_px": 372
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_08_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "(a) |S|-parameter and (b) transmission phase response compar-ison of a lossless and lossy IRF.",
+    "page": 5,
+    "file": "figure_09.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector plots of |S|-parameters and phase; replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.452,
+      "width_reference_ratio": 0.903,
+      "spans_midline": false,
+      "bbox": [
+        315.0,
+        58.3900146484375,
+        558.8200073242188,
+        171.06002807617188
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          172.6837921142578
+        ],
+        "width_px": 756,
+        "height_px": 411
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_09_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "(a) General third-order active IRF and its (b) equivalent small-signal circuit model.",
+    "page": 5,
+    "file": "figure_10.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column vector schematics of active IRF and small-signal model; replaces full-page inset",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.448,
+      "width_reference_ratio": 0.896,
+      "spans_midline": false,
+      "bbox": [
+        316.4880065917969,
+        205.1520233154297,
+        558.43896484375,
+        308.6730041503906
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          201.84327697753906,
+          576.0,
+          312.1934814453125
+        ],
+        "width_px": 756,
+        "height_px": 332
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_10_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Schematic of the implemented active IRF.",
+    "page": 6,
+    "file": "figure_11.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip of single-column active IRF schematic without Table II or Fig. 12 bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.328,
+      "width_column_ratio": 0.656,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.508,
+      "width_reference_ratio": 0.508,
+      "spans_midline": true,
+      "bbox": [
+        51.0,
+        86.04597473144531,
+        325.0679931640625,
+        362.85198974609375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_11_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          377.7134704589844
+        ],
+        "width_px": 1620,
+        "height_px": 1026
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_11_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          309.8280029296875,
+          269.68798828125,
+          367.2120056152344,
+          375.6719970703125
+        ],
+        "width_px": 173,
+        "height_px": 319
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_11_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          24.0,
+          264.0,
+          295.0,
+          378.0
+        ]
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "(a) Die microphotograph of the test inductor and its(b) inductance L and Q variation with frequency.",
+    "page": 6,
+    "file": "figure_12.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "complete (a) inductor die photo and (b) L and Q vs frequency plot",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        312.8280029296875,
+        272.05096435546875,
+        561.3090209960938,
+        383.82000732421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          265.63348388671875,
+          576.0,
+          385.63348388671875
+        ],
+        "width_px": 756,
+        "height_px": 361
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          309.8280029296875,
+          269.68798828125,
+          367.2120056152344,
+          375.6719970703125
+        ],
+        "width_px": 173,
+        "height_px": 319
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "(a) Implemented active IRF with lateral \ufb02ux fractal capacitorsand its (b) S-parameter variation with frequency.",
+    "page": 6,
+    "file": "figure_13.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "complete (a) active IRF die photo and (b) S-parameter plot",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.442,
+      "width_reference_ratio": 0.883,
+      "spans_midline": false,
+      "bbox": [
+        317.74798583984375,
+        412.02301025390625,
+        556.2659912109375,
+        519.0599365234375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          414.60357666015625,
+          576.0,
+          520.8734741210938
+        ],
+        "width_px": 756,
+        "height_px": 320
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_13_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          314.74798583984375,
+          421.3680114746094,
+          437.052001953125,
+          495.9120178222656
+        ],
+        "width_px": 368,
+        "height_px": 224
+      }
+    ]
+  }
+]
