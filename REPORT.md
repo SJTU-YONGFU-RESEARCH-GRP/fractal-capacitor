@@ -40,6 +40,9 @@
   - [3L `decl_cross_lattice_3L` (20×20 µm)](#3l-decl_cross_lattice_3l-2020-µm)
   - [3L `decl_mortise_tenon_3L` (20×20 µm)](#3l-decl_mortise_tenon_3l-2020-µm)
   - [3L `decl_hilbert_dual_3L` (20×20 µm)](#3l-decl_hilbert_dual_3l-2020-µm)
+  - [3L `decl_field_mst_3L` (20×20 µm)](#3l-decl_field_mst_3l-2020-µm)
+  - [3L `decl_field_mst_zinv_3L` (20×20 µm)](#3l-decl_field_mst_zinv_3l-2020-µm)
+  - [3L `decl_multigrid_mst_3L` (20×20 µm)](#3l-decl_multigrid_mst_3l-2020-µm)
 
 ---
 
@@ -341,3 +344,18 @@ Declarative-IR (`mortise_tenon`) 3D mortise-tenon interlocking array (Chen et al
 Declarative-IR (`routing_graph`) 3D Dual-Interleaved Hilbert + Planar-Dual Tree (order-5, `0.14 µm` native pitch) with full `M1/M3 ↔ M2` z-inversion and via-strapped perimeter busbars; achieves `1.915 fF/µm²` (`0.638 fF/µm²/L`, +18.7% over `fingers_alternating` at `10×10 µm`) with `16.0% C_area`, `17.0% C_fringe`, `Q@5GHz = 1759.4`, and expands 3D Pareto hypervolume by `hv_gain = 0.092970`.
 
 ![3L `decl_hilbert_dual_3L` (20×20 µm)](outputs/scaling/images/3L_decl_hilbert_dual_3L_20um.png)
+
+### 3L `decl_field_mst_3L` (20×20 µm)
+Declarative-IR (`field_mst`) equipotential contour Minimum Spanning Tree (`vortex`, `dipole`, `harmonic`) paired with its guaranteed-connected planar-dual counter-electrode at native pitch (`M1: 0.065/0.065 µm`, `M2–M3: 0.070/0.070 µm`); achieves `2.014 fF/µm²` (`0.671 fF/µm²/L`, +19.8% over `fingers_alternating`) with `Q@5GHz = 828.2` (`hv_gain = 0.016256`).
+
+![3L `decl_field_mst_3L` (20×20 µm)](outputs/scaling/images/3L_decl_field_mst_3L_20um.png)
+
+### 3L `decl_field_mst_zinv_3L` (20×20 µm)
+Declarative-IR (`field_mst` with `z_invert_odd=true`) equipotential MST with odd-layer polarity inversion (`M1/M3 ↔ M2`); boosts vertical `C_area` to `7.2%`, achieving `2.128 fF/µm²` (`0.709 fF/µm²/L`, +26.6% over `fingers_alternating`) and `C/C_sub = 42.7` with `Q@5GHz = 783.9` (`hv_gain = 0.037320`).
+
+![3L `decl_field_mst_zinv_3L` (20×20 µm)](outputs/scaling/images/3L_decl_field_mst_zinv_3L_20um.png)
+
+### 3L `decl_multigrid_mst_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=3`, `z_invert_odd=true`) parallel-fed 3-column equipotential MST separated by via-strapped internal (`-`, `+`) busbar spines; cuts `R_s` to `0.02 Ω` and raises `Q@5GHz` to `1879.6` at `1.980 fF/µm²` (`0.660 fF/µm²/L`, `novelty = 0.519`, `hv_gain = 0.002643`).
+
+![3L `decl_multigrid_mst_3L` (20×20 µm)](outputs/scaling/images/3L_decl_multigrid_mst_3L_20um.png)

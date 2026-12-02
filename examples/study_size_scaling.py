@@ -155,6 +155,21 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "+18.7% over `fingers_alternating` at `10×10 µm`) with `16.0% C_area`, `17.0% C_fringe`, `Q@5GHz = 1759.4`, and "
         "expands 3D Pareto hypervolume by `hv_gain = 0.092970`."
     ),
+    "decl_field_mst_3L": (
+        "Declarative-IR (`field_mst`) equipotential contour Minimum Spanning Tree (`vortex`, `dipole`, `harmonic`) paired "
+        "with its guaranteed-connected planar-dual counter-electrode at native pitch (`M1: 0.065/0.065 µm`, `M2–M3: 0.070/0.070 µm`); "
+        "achieves `2.014 fF/µm²` (`0.671 fF/µm²/L`, +19.8% over `fingers_alternating`) with `Q@5GHz = 828.2` (`hv_gain = 0.016256`)."
+    ),
+    "decl_field_mst_zinv_3L": (
+        "Declarative-IR (`field_mst` with `z_invert_odd=true`) equipotential MST with odd-layer polarity inversion (`M1/M3 ↔ M2`); "
+        "boosts vertical `C_area` to `7.2%`, achieving `2.128 fF/µm²` (`0.709 fF/µm²/L`, +26.6% over `fingers_alternating`) and "
+        "`C/C_sub = 42.7` with `Q@5GHz = 783.9` (`hv_gain = 0.037320`)."
+    ),
+    "decl_multigrid_mst_3L": (
+        "Declarative-IR (`multigrid_mst`, `gx=3`, `z_invert_odd=true`) parallel-fed 3-column equipotential MST separated by "
+        "via-strapped internal (`-`, `+`) busbar spines; cuts `R_s` to `0.02 Ω` and raises `Q@5GHz` to `1879.6` at `1.980 fF/µm²` "
+        "(`0.660 fF/µm²/L`, `novelty = 0.519`, `hv_gain = 0.002643`)."
+    ),
 }
 
 
@@ -412,6 +427,17 @@ def build_layout_for_size(
     elif topology == "decl_hilbert_dual_3L":
         spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
         unit = compile_topology_spec(spec, stackup)
+    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L"):
+        spec_map = {
+            "decl_field_mst_3L": "outputs/specs/field_mst_3L.json",
+            "decl_field_mst_zinv_3L": "outputs/specs/field_mst_zinv_3L.json",
+            "decl_multigrid_mst_3L": "outputs/specs/multigrid_mst_3L.json",
+        }
+        spec = json.loads(Path(spec_map[topology]).read_text(encoding="utf-8"))
+        spec["size_um"] = float(target_um)
+        lay = compile_topology_spec(spec, stackup)
+        lay.name = f"{topology}_{n_l}L_{int(target_um)}um"
+        return lay
     else:
         raise ValueError(f"Unknown topology: {topology}")
 
@@ -747,6 +773,9 @@ def main() -> None:
         (stk3, "decl_cross_lattice_3L"),
         (stk3, "decl_mortise_tenon_3L"),
         (stk3, "decl_hilbert_dual_3L"),
+        (stk3, "decl_field_mst_3L"),
+        (stk3, "decl_field_mst_zinv_3L"),
+        (stk3, "decl_multigrid_mst_3L"),
     ]
 
     if args.replot and cache_json.exists():
