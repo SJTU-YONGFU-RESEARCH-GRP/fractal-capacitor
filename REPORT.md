@@ -46,6 +46,7 @@
   - [3L `decl_moire_5col_3L` (20×20 µm)](#3l-decl_moire_5col_3l-2020-µm)
   - [3L `decl_moire_8col_3L` (20×20 µm)](#3l-decl_moire_8col_3l-2020-µm)
   - [3L `decl_archimedean_spiral_mst_3L` (20×20 µm)](#3l-decl_archimedean_spiral_mst_3l-2020-µm)
+  - [3L `decl_archimedean_3col_3L` (20×20 µm)](#3l-decl_archimedean_3col_3l-2020-µm)
 
 ---
 
@@ -377,3 +378,8 @@ Declarative-IR (`multigrid_mst`, `gx=6` capped, `z_invert_odd=true`) 6-column pa
 Declarative-IR (`field_mst`, `archimedean` spiral equipotential field `cos(14r + 2θ)`, `jitter=0.005`, `z_invert_odd=true`) smooth spiral-contour MST paired with its planar-dual counter-electrode; sets a new peak density of `2.323 fF/µm²` (`0.774 fF/µm²/L`, +38.2% over `fingers_alternating`) with `8.0% C_area`, `Q@5GHz = 718.0`, and `hv_gain = 0.069195`.
 
 ![3L `decl_archimedean_spiral_mst_3L` (20×20 µm)](outputs/scaling/images/3L_decl_archimedean_spiral_mst_3L_20um.png)
+
+### 3L `decl_archimedean_3col_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=3`, `archimedean` spiral field, `jitter=0.005`, `z_invert_odd=true`) 3-column parallel-fed Archimedean spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `2.028 fF/µm²` (`0.676 fF/µm²/L`, +20.7% over `fingers_alternating`) while raising `Q@5GHz` to `1834.9` (`hv_gain = 0.002001`).
+
+![3L `decl_archimedean_3col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_archimedean_3col_3L_20um.png)

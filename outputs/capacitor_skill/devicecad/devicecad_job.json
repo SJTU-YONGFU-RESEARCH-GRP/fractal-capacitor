@@ -1,6 +1,6 @@
 {
-  "design_name": "decl_archimedean_spiral_mst_3L",
-  "gds_file": "decl_archimedean_spiral_mst_3L.gds",
+  "design_name": "decl_archimedean_3col_3L",
+  "gds_file": "decl_archimedean_3col_3L.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "decl_archimedean_spiral_mst_3L_only_M1",
+      "name": "decl_archimedean_3col_3L_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "decl_archimedean_spiral_mst_3L_only_M2",
+      "name": "decl_archimedean_3col_3L_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "decl_archimedean_spiral_mst_3L_only_M3",
+      "name": "decl_archimedean_3col_3L_only_M3",
       "active_layers": [
         "M3"
       ],

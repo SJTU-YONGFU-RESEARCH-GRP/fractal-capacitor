@@ -1408,6 +1408,10 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                     return math.sin(8.0 * r + 2.0 * theta)
                 if fmode == "dipole":
                     return math.sin(3.0 * math.pi * px_n) * math.cos(3.0 * math.pi * py_n) + 0.4 * math.cos(6.0 * r)
+                if fmode == "archimedean":
+                    return math.cos(14.0 * r + 2.0 * theta)
+                if fmode == "saddle":
+                    return math.cos(10.0 * (px_n * px_n - py_n * py_n)) + 0.5 * math.sin(8.0 * r)
                 if fmode == "moire":
                     ang = 0.35 * (l_idx + 1)
                     rx_m = px_n * math.cos(ang) - py_n * math.sin(ang)
@@ -1415,13 +1419,15 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                     return math.cos(5.0 * math.pi * px_n) + math.cos(5.0 * math.pi * rx_m) + 0.5 * math.sin(4.0 * math.pi * ry_m)
                 return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
 
+            jitter_mg = float(spec.get("jitter", 0.04))
+
             start = (nx - 1, 0) if inv else (0, ny - 1)
             in_mst = {start}
             pq: list[tuple[float, tuple[int, int], tuple[int, int]]] = []
             for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 vx, vy = start[0] + ox, start[1] + oy
                 if 0 <= vx < nx and 0 <= vy < ny:
-                    w_e = abs(_phi(start) - _phi((vx, vy))) + 0.04 * rng.random()
+                    w_e = abs(_phi(start) - _phi((vx, vy))) + jitter_mg * rng.random()
                     heapq.heappush(pq, (w_e, start, (vx, vy)))
 
             primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
@@ -1434,7 +1440,7 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                 for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     wx, wy = v[0] + ox, v[1] + oy
                     if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
-                        w_e = abs(_phi(v) - _phi((wx, wy))) + 0.04 * rng.random()
+                        w_e = abs(_phi(v) - _phi((wx, wy))) + jitter_mg * rng.random()
                         heapq.heappush(pq, (w_e, v, (wx, wy)))
 
             # Emit primal-dual trees shifted by cx0 into column [cx0, cx1]
