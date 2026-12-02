@@ -4,7 +4,7 @@
   "num_layers": 3,
   "size_um": 20.0,
   "rail_width_um": 0.24,
-  "field_modes": ["radial", "spiral", "harmonic"],
+  "field_modes": ["vortex", "dipole", "harmonic"],
   "add_vias": true,
   "seed": 42
 }

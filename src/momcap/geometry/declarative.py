@@ -739,13 +739,20 @@ def _fill_leaf_region(
     y1: float,
     s_max: float,
     pattern: str,
+    bot_net: Terminal = "-",
+    top_net: Terminal = "+",
+    core_h_ref: float = 1e9,
     grid: float = 0.005,
 ) -> None:
-    """Fill a partitioned leaf [x0, y0, x1, y1] bounded by '+' (left/top) and '-' (right/bottom)."""
+    """Fill a partitioned leaf [x0, y0, x1, y1] with '+' on left, '-' on right."""
     w_box = x1 - x0
     h_box = y1 - y0
     if w_box < 0.25 or h_box < 0.25:
         return
+
+    can_vert = (bot_net == "-" and top_net == "+")
+    if not can_vert and pattern in ("comb_v", "chord", "cross_weave"):
+        pattern = "comb_h"
 
     for l_idx in range(n_layers):
         layer = stackup.layers[l_idx]
@@ -781,17 +788,21 @@ def _fill_leaf_region(
                 if fx1 > x1:
                     break
                 if (k + l_idx) % 2 == 0:
+                    if y1 >= core_h_ref - 1e-6 and fx1 > core_h_ref - s_max:
+                        continue
                     fy0 = _snap(y0 + s, grid)
                     if y1 + s_max > fy0 + w:
                         layout.add_rect(l_idx, fx0, fy0, fx1, _snap(y1 + s_max, grid), "+")
                 else:
+                    if y0 <= 1e-6 and fx0 < s_max:
+                        continue
                     fy1 = _snap(y1 - s, grid)
                     if fy1 > y0 + w:
                         layout.add_rect(l_idx, fx0, _snap(y0 - s_max, grid), fx1, fy1, "-")
 
         else:
-            # Concentric L-chord steps inside the leaf box
-            n_steps = int(min(w_box, h_box) // p)
+            # Concentric L-chord steps inside the leaf box (stop before midpoint to avoid +/- crossing)
+            n_steps = max(1, int((0.5 * min(w_box, h_box) - s_max) // p))
             for k in range(n_steps):
                 off = _snap(k * p, grid)
                 if (k + l_idx) % 2 == 0:
@@ -801,9 +812,9 @@ def _fill_leaf_region(
                     vx0 = _snap(x0 + off, grid)
                     vx1 = round(vx0 + w, 4)
                     vy0 = _snap(y0 + off + s + 0.005, grid)
-                    if hx1 > x0 + w and hy0 >= y0:
+                    if hx1 > x0 + w and hy0 >= y0 + 0.5 * h_box:
                         layout.add_rect(l_idx, _snap(x0 - s_max, grid), hy0, hx1, hy1, "+")
-                    if y1 > vy0 + w and vx1 <= x1:
+                    if y1 > vy0 + w and vx1 <= x0 + 0.5 * w_box - s and not (y1 >= core_h_ref - 1e-6 and vx1 > core_h_ref - s_max):
                         layout.add_rect(l_idx, vx0, vy0, vx1, _snap(y1 + s_max, grid), "+")
                 else:
                     hy0 = _snap(y0 + off, grid)
@@ -812,9 +823,9 @@ def _fill_leaf_region(
                     vx1 = _snap(x1 - off, grid)
                     vx0 = round(vx1 - w, 4)
                     vy1 = _snap(y1 - off - s - 0.005, grid)
-                    if x1 > hx0 + w and hy1 <= y1:
+                    if x1 > hx0 + w and hy1 <= y0 + 0.5 * h_box - s:
                         layout.add_rect(l_idx, hx0, hy0, _snap(x1 + s_max, grid), hy1, "-")
-                    if vy1 > y0 + w and vx0 >= x0:
+                    if vy1 > y0 + w and vx0 >= x0 + 0.5 * w_box and not (y0 <= 1e-6 and vx0 < s_max):
                         layout.add_rect(l_idx, vx0, _snap(y0 - s_max, grid), vx1, vy1, "-")
 
 
@@ -842,14 +853,20 @@ def _compile_recursive_partition(spec: dict[str, Any], stackup: StackupConfig) -
     w_max = max(l.min_width_um for l in stackup.layers[:n_layers])
     leaf_counter = 0
 
-    def _recurse(x0: float, y0: float, x1: float, y1: float, depth: int, orient: int) -> None:
+    def _recurse(
+        x0: float, y0: float, x1: float, y1: float,
+        depth: int, orient: int, bot_net: Terminal, top_net: Terminal,
+    ) -> None:
         nonlocal leaf_counter
         bw = x1 - x0
         bh = y1 - y0
         if depth >= max_depth or bw < 1.2 or bh < 1.2:
             pat = leaf_modes[leaf_counter % len(leaf_modes)]
             leaf_counter += 1
-            _fill_leaf_region(layout, stackup, n_layers, x0, y0, x1, y1, s_max, pat, grid=grid)
+            _fill_leaf_region(
+                layout, stackup, n_layers, x0, y0, x1, y1, s_max, pat,
+                bot_net=bot_net, top_net=top_net, core_h_ref=core_h, grid=grid,
+            )
             return
 
         spine_w = max(w_max, _snap(rail_w_eff * (0.65 ** (depth + 1)), grid))
@@ -860,10 +877,10 @@ def _compile_recursive_partition(spec: dict[str, Any], stackup: StackupConfig) -
         else:
             ratio = 0.5
 
-        do_vert = (orient % 2 == 0) if bw >= 1.2 and bh >= 1.2 else (bw >= bh)
-        if do_vert and bw >= 2.0 * spine_w + 4.0 * s_max + 0.8:
+        can_vert = (bot_net == "-" and top_net == "+") and (bw >= 2.0 * spine_w + 4.0 * s_max + 0.8)
+        do_vert = can_vert and ((orient % 2 == 0) or (bh < 2.0 * spine_w + 4.0 * s_max + 0.8))
+        if do_vert:
             xm = _snap(x0 + ratio * bw, grid)
-            # '-' spine on left of split (connects to bottom '-' bus), '+' spine on right (connects to top '+' bus)
             mx1 = _snap(xm - 0.5 * s_max, grid)
             mx0 = _snap(mx1 - spine_w, grid)
             px0 = _snap(xm + 0.5 * s_max, grid)
@@ -871,8 +888,8 @@ def _compile_recursive_partition(spec: dict[str, Any], stackup: StackupConfig) -
             for l_idx in range(n_layers):
                 layout.add_rect(l_idx, mx0, _snap(y0 - s_max, grid), mx1, y1, "-")
                 layout.add_rect(l_idx, px0, y0, px1, _snap(y1 + s_max, grid), "+")
-            _recurse(x0, y0, _snap(mx0 - s_max, grid), y1, depth + 1, orient + 1)
-            _recurse(_snap(px1 + s_max, grid), y0, x1, y1, depth + 1, orient + 1)
+            _recurse(x0, y0, _snap(mx0 - s_max, grid), y1, depth + 1, orient + 1, bot_net, top_net)
+            _recurse(_snap(px1 + s_max, grid), y0, x1, y1, depth + 1, orient + 1, bot_net, top_net)
         elif bh >= 2.0 * spine_w + 4.0 * s_max + 0.8:
             ym = _snap(y0 + ratio * bh, grid)
             my1 = _snap(ym - 0.5 * s_max, grid)
@@ -882,14 +899,17 @@ def _compile_recursive_partition(spec: dict[str, Any], stackup: StackupConfig) -
             for l_idx in range(n_layers):
                 layout.add_rect(l_idx, x0, my0, _snap(x1 + s_max, grid), my1, "-")
                 layout.add_rect(l_idx, _snap(x0 - s_max, grid), py0, x1, py1, "+")
-            _recurse(x0, y0, x1, _snap(my0 - s_max, grid), depth + 1, orient + 1)
-            _recurse(x0, _snap(py1 + s_max, grid), x1, y1, depth + 1, orient + 1)
+            _recurse(x0, y0, x1, _snap(my0 - s_max, grid), depth + 1, orient + 1, bot_net, "-")
+            _recurse(x0, _snap(py1 + s_max, grid), x1, y1, depth + 1, orient + 1, "+", top_net)
         else:
             pat = leaf_modes[leaf_counter % len(leaf_modes)]
             leaf_counter += 1
-            _fill_leaf_region(layout, stackup, n_layers, x0, y0, x1, y1, s_max, pat, grid=grid)
+            _fill_leaf_region(
+                layout, stackup, n_layers, x0, y0, x1, y1, s_max, pat,
+                bot_net=bot_net, top_net=top_net, core_h_ref=core_h, grid=grid,
+            )
 
-    _recurse(0.0, 0.0, core_w, core_h, 0, 0)
+    _recurse(0.0, 0.0, core_w, core_h, 0, 0, "-", "+")
     return layout
 
 
@@ -987,7 +1007,8 @@ def _compile_coupled_lsystem(spec: dict[str, Any], stackup: StackupConfig) -> Ca
     rail_w = float(spec.get("rail_width_um", 0.24))
     axiom = str(spec.get("axiom", "A"))
     rules: dict[str, str] = {str(k): str(v) for k, v in spec.get("rules", {"A": "-BF+AFA+FB-", "B": "+AF-BFB-FA+"}).items()}
-    order = max(1, min(5, int(spec.get("order", 3))))
+    base_order = max(1, min(7, int(spec.get("order", 4))))
+    auto_order = bool(spec.get("auto_order", True))
     add_vias = bool(spec.get("add_vias", True))
     grid = 0.005
 
@@ -1000,10 +1021,6 @@ def _compile_coupled_lsystem(spec: dict[str, Any], stackup: StackupConfig) -> Ca
         layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
     )
 
-    seq = axiom
-    for _ in range(order):
-        seq = "".join(rules.get(ch, ch) for ch in seq)
-
     for l_idx in range(n_layers):
         layer = stackup.layers[l_idx]
         w = layer.min_width_um
@@ -1012,6 +1029,16 @@ def _compile_coupled_lsystem(spec: dict[str, Any], stackup: StackupConfig) -> Ca
         origin = p
         nx = max(2, int((core_w - 2.0 * origin) // (2.0 * p)))
         ny = max(2, int((core_h - 2.0 * origin) // (2.0 * p)))
+
+        order = base_order
+        if auto_order:
+            # Scale L-system order so a 2^order curve spans max(nx, ny)
+            needed = max(base_order, int(math.ceil(math.log2(max(nx, ny)))))
+            order = min(7, needed)
+
+        seq = axiom
+        for _ in range(order):
+            seq = "".join(rules.get(ch, ch) for ch in seq)
 
         # Trace L-system inside [0..nx-1, 0..ny-1] avoiding cycles (spanning tree)
         gx, gy = 0, ny - 1
@@ -1035,11 +1062,14 @@ def _compile_coupled_lsystem(spec: dict[str, Any], stackup: StackupConfig) -> Ca
             elif ch == "-":
                 ddx, ddy = ddy, -ddx
 
-        # Complete into a full spanning tree via BFS so every cell is utilized
+        # Complete any residual margin cells with a parity-alternating BFS (no straight comb sweeps)
+        dirs = ((1, 0), (0, -1), (-1, 0), (0, 1))
         q = deque(list(visited))
         while q:
             cx, cy = q.popleft()
-            for ox, oy in ((1, 0), (0, -1), (-1, 0), (0, 1)):
+            rot = (cx + cy + l_idx) % 4
+            for k_d in range(4):
+                ox, oy = dirs[(rot + k_d) % 4]
                 vx, vy = cx + ox, cy + oy
                 if 0 <= vx < nx and 0 <= vy < ny and (vx, vy) not in visited:
                     u, v = (cx, cy), (vx, vy)
@@ -1057,7 +1087,7 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
     n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
     size_um = float(spec.get("size_um", 20.0))
     rail_w = float(spec.get("rail_width_um", 0.24))
-    field_modes: list[str] = list(spec.get("field_modes", ["radial", "spiral", "harmonic"]))
+    field_modes: list[str] = list(spec.get("field_modes", ["vortex", "dipole", "harmonic"]))
     seed = int(spec.get("seed", 42))
     add_vias = bool(spec.get("add_vias", True))
     grid = 0.005
@@ -1082,22 +1112,22 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
         ny = max(2, int((core_h - 2.0 * origin) // (2.0 * p)))
         fmode = field_modes[l_idx % len(field_modes)]
 
-        def _edge_weight(u: tuple[int, int], v: tuple[int, int]) -> float:
-            mx = 0.5 * (u[0] + v[0]) / max(1, nx - 1) - 0.5
-            my = 0.5 * (u[1] + v[1]) / max(1, ny - 1) - 0.5
-            dx_u = abs(u[0] - v[0])
-            if fmode == "radial":
-                r = math.hypot(mx, my)
-                # Prefer radial alignment toward center
-                dot = abs(mx * dx_u + my * (1 - dx_u)) / (r + 1e-4)
-                return -dot + 0.05 * rng.random()
-            if fmode == "spiral":
-                # Prefer tangential direction around center
-                tang = abs(-my * dx_u + mx * (1 - dx_u)) / (math.hypot(mx, my) + 1e-4)
-                return -tang + 0.05 * rng.random()
+        def _phi(pt: tuple[int, int]) -> float:
+            px_n = pt[0] / max(1, nx - 1) - 0.5
+            py_n = pt[1] / max(1, ny - 1) - 0.5
+            r = math.hypot(px_n, py_n)
+            theta = math.atan2(py_n, px_n)
+            if fmode == "vortex":
+                return math.sin(10.0 * r + 2.0 * theta)
+            if fmode == "dipole":
+                return math.sin(4.0 * math.pi * px_n) * math.cos(4.0 * math.pi * py_n) + 0.5 * math.cos(8.0 * r)
             if fmode == "harmonic":
-                return math.sin(6.0 * mx) * math.cos(6.0 * my) + 0.1 * dx_u + 0.05 * rng.random()
-            return rng.random()
+                return math.cos(6.0 * math.pi * px_n + 1.5 * py_n) + math.sin(6.0 * math.pi * py_n - 1.5 * px_n)
+            return math.sin(8.0 * r)
+
+        def _edge_weight(u: tuple[int, int], v: tuple[int, int]) -> float:
+            # Follow equipotential contours (minimal |phi(u) - phi(v)|) + small jitter for organic branching
+            return abs(_phi(u) - _phi(v)) + 0.05 * rng.random()
 
         # Prim's MST from top-left (0, ny-1)
         start = (0, ny - 1)
