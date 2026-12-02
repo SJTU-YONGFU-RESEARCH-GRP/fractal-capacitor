@@ -73,6 +73,10 @@ Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor
   ```bash
   PYTHONPATH=src python3 examples/study_size_scaling.py
   ```
+- For **multi-objective topological search beyond density** ($\text{density}/L$ vs. $Q@5\text{GHz}$ vs. $C_{\text{total}}/C_{\text{sub}}$ Pareto front + multi-objective SA voxel search):
+  ```bash
+  PYTHONPATH=src python3 .agents/skills/capacitor/scripts/run_topological_search.py --stackup freepdk45_m1_m3
+  ```
 
 ### 6. Update `README.md` & Check In Results
 - Whenever using `/capacitor` to add topologies, stackups, solver backends, scripts, or updated scaling/benchmark results, update `README.md` and `REPORT.md`, run `gds_chunks.py split outputs --untrack` for any `.gds` $\ge 25\ \text{MB}$, verify `pytest -q`, and commit & push the results.

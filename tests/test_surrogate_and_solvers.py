@@ -6,7 +6,7 @@ from pathlib import Path
 
 from momcap.export_gds import export_gds
 from momcap.geometry.fingers import generate_finger_mom
-from momcap.optimize import optimize_voxel_sa, sweep_topologies
+from momcap.optimize import optimize_voxel_sa, plot_multi_objective_pareto, sweep_topologies
 from momcap.render_gds import is_klayout_available, render_gds_to_image
 from momcap.solvers.devicecad_backend import DeviceCADConfig, parse_devicecad_cap_matrix, run_devicecad
 from momcap.solvers.openems_backend import OpenEMSConfig, run_openems
@@ -50,6 +50,23 @@ def test_sweep_and_sa_optimization() -> None:
     sa_res = optimize_voxel_sa(stk.slice_layers(2), size=9, steps=20, objective="density", seed=7)
     assert sa_res.drc.passed
     assert sa_res.surrogate.c_total_ff > 0.0
+
+
+def test_multi_objective_search_and_plots(tmp_path: Path) -> None:
+    stk = get_stackup_preset("freepdk45_m1_m3", num_layers=3)
+    results = sweep_topologies(stk, layers_list=(1, 3), include_extended=True)
+    assert any(r.topology == "dual_spiral" for r in results)
+    assert any(r.topology == "kaust_woven" for r in results)
+    assert all(r.drc.passed for r in results)
+
+    for obj in ("c_sub_ratio", "fom_rf"):
+        sa_res = optimize_voxel_sa(stk, size=9, steps=15, objective=obj, seed=11)  # type: ignore[arg-type]
+        assert sa_res.drc.passed
+        assert sa_res.surrogate.c_total_ff > 0.0
+
+    svgs = plot_multi_objective_pareto(results, tmp_path / "search_plots")
+    assert len(svgs) == 2
+    assert all(p.exists() and p.stat().st_size > 500 for p in svgs)
 
 
 def test_gds_and_solver_dry_run_export(tmp_path: Path) -> None:

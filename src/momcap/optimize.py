@@ -11,12 +11,23 @@ import numpy as np
 
 from momcap.drc import DRCReport, check_drc
 from momcap.geometry.base import CapacitorLayout
+from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
+from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
 from momcap.geometry.fractals import (
     generate_cross_fractal_mom,
+    generate_hilbert_dense_mom,
     generate_hilbert_mom,
+    generate_hilbert_woven_mom,
     generate_peano_mom,
 )
+from momcap.geometry.kaust_fractal_tree import generate_kaust_fractal_tree_mom
+from momcap.geometry.kaust_woven import generate_kaust_woven_mom
+from momcap.geometry.multi_tab_comb import generate_multi_tab_comb_mom
+from momcap.geometry.native_pitch_comb import generate_native_pitch_comb_mom
+from momcap.geometry.via_tab_comb import generate_via_tab_comb_mom
+from momcap.geometry.via_wall_comb import generate_via_wall_comb_mom
 from momcap.geometry.voxel_search import (
     generate_3d_woven_grid,
     generate_voxel_mom,
@@ -26,7 +37,7 @@ from momcap.geometry.voxel_search import (
 from momcap.stackup import StackupConfig
 from momcap.surrogate import SurrogateResult, evaluate_surrogate
 
-SAObjective = Literal["density", "c_lat", "c_area", "c_fringe", "q_factor"]
+SAObjective = Literal["density", "c_lat", "c_area", "c_fringe", "q_factor", "c_sub_ratio", "fom_rf"]
 
 
 @dataclass
@@ -88,8 +99,9 @@ def sweep_topologies(
     cross_depth: int = 2,
     num_fingers: int = 10,
     finger_length_um: float = 4.0,
+    include_extended: bool = True,
 ) -> list[CandidateResult]:
-    """Sweep classical finger, fractal, and 3D voxel topologies across 1, 2, and 3 layers."""
+    """Sweep classical finger, comb, spiral, fractal, and 3D voxel topologies across 1-3 layers."""
     results: list[CandidateResult] = []
 
     for n_layers in layers_list:
@@ -138,6 +150,23 @@ def sweep_topologies(
         layouts.append(("voxel_woven", generate_voxel_mom(stk, size=11, pattern="woven")))
         layouts.append(("voxel_checkerboard", generate_voxel_mom(stk, size=11, pattern="checkerboard")))
 
+        if include_extended:
+            layouts.extend(
+                [
+                    ("compact_comb", generate_compact_comb_mom(stk, num_fingers=num_fingers, finger_length_um=finger_length_um)),
+                    ("via_tab_comb", generate_via_tab_comb_mom(stk, num_fingers=num_fingers, finger_length_um=finger_length_um)),
+                    ("multi_tab_comb", generate_multi_tab_comb_mom(stk, num_fingers=num_fingers, finger_length_um=finger_length_um)),
+                    ("dense_tab_comb", generate_dense_tab_comb_mom(stk, num_fingers=num_fingers, finger_length_um=finger_length_um)),
+                    ("native_pitch_comb", generate_native_pitch_comb_mom(stk, core_width_um=max(2.0, finger_length_um), finger_length_um=finger_length_um)),
+                    ("via_wall_comb", generate_via_wall_comb_mom(stk, num_fingers=num_fingers, finger_length_um=finger_length_um)),
+                    ("dual_spiral", generate_dual_spiral_mom(stk, size_um=max(3.0, finger_length_um))),
+                    ("kaust_woven", generate_kaust_woven_mom(stk, size_um=max(3.0, finger_length_um))),
+                    ("kaust_fractal_tree", generate_kaust_fractal_tree_mom(stk, size_um=max(4.0, finger_length_um))),
+                    ("hilbert_dense", generate_hilbert_dense_mom(stk, order=hilbert_order, z_mode="alternating" if n_layers > 1 else "aligned")),
+                    ("hilbert_woven", generate_hilbert_woven_mom(stk, size_cells=25)),
+                ]
+            )
+
         for topo_name, layout in layouts:
             drc = check_drc(layout, stk)
             surr = evaluate_surrogate(layout, stk)
@@ -166,6 +195,10 @@ def _score_surrogate(surr: SurrogateResult, objective: SAObjective) -> float:
         return surr.c_fringe_ff / max(surr.footprint_area_um2, 1e-9)
     if objective == "q_factor":
         return surr.q_factor(5e9)
+    if objective == "c_sub_ratio":
+        return surr.c_total_ff / max(surr.c_sub_ff, 1e-12)
+    if objective == "fom_rf":
+        return surr.density_ff_per_um2 * math.log10(1.0 + max(surr.q_factor(5e9), 0.0))
     raise ValueError(f"Unknown objective: {objective}")
 
 
@@ -288,3 +321,122 @@ def plot_pareto_summary(candidates: list[CandidateResult], out_path: str | Path)
     fig.savefig(out)
     plt.close(fig)
     return out
+
+
+def plot_multi_objective_pareto(candidates: list[CandidateResult], out_dir: str | Path) -> list[Path]:
+    """Generate dev-plot SVGs exploring Density/L vs. Q@5GHz and vs. C_total/C_sub."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from momcap.plot_style import (
+        ACCENT_PURPLE,
+        FIGSIZE,
+        LABEL_SIZE,
+        LINEWIDTH_SECONDARY,
+        ORANGE,
+        PRIMARY_BLUE,
+        SECONDARY_RED,
+        TITLE_SIZE,
+        apply_rcparams,
+        apply_style,
+    )
+
+    apply_rcparams()
+    valid = [c for c in candidates if c.drc.passed]
+    out_root = Path(out_dir)
+    out_root.mkdir(parents=True, exist_ok=True)
+    saved: list[Path] = []
+
+    layer_styles = {
+        1: (PRIMARY_BLUE, "o", "1L Candidates"),
+        2: (ACCENT_PURPLE, "s", "2L Candidates"),
+        3: (SECONDARY_RED, "^", "3L Candidates"),
+    }
+
+    # 1. Density/L vs. Q @ 5 GHz (log-X)
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    apply_style(ax)
+    for n_l, (col, mk, lbl) in layer_styles.items():
+        sub = [c for c in valid if c.num_layers == n_l]
+        if not sub:
+            continue
+        ax.scatter(
+            [max(c.surrogate.q_factor(5e9), 1.0) for c in sub],
+            [c.surrogate.density_per_layer_ff_per_um2 for c in sub],
+            marker=mk,
+            color=col,
+            s=65,
+            alpha=0.82,
+            label=lbl,
+        )
+    pareto = [c for c in valid if c.is_pareto]
+    if pareto:
+        ax.scatter(
+            [max(c.surrogate.q_factor(5e9), 1.0) for c in pareto],
+            [c.surrogate.density_per_layer_ff_per_um2 for c in pareto],
+            marker="*",
+            color=ORANGE,
+            edgecolors="black",
+            s=180,
+            zorder=5,
+            label="Pareto-Optimal Front",
+        )
+        for c in pareto:
+            ax.annotate(
+                f"{c.num_layers}L {c.topology}",
+                (max(c.surrogate.q_factor(5e9), 1.0), c.surrogate.density_per_layer_ff_per_um2),
+                textcoords="offset points",
+                xytext=(6, 4),
+                fontsize=8,
+                fontweight="bold",
+            )
+    ax.set_xscale("log")
+    ax.set_xlabel("Quality Factor $Q$ @ 5 GHz (log scale)", fontsize=LABEL_SIZE)
+    ax.set_ylabel("Density / Layer (fF/$\\mu\\mathrm{m}^2$/L)", fontsize=LABEL_SIZE)
+    ax.set_title("Topological Search: Density/Layer vs. Quality Factor $Q$", fontsize=TITLE_SIZE)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, fontsize=11, frameon=True)
+    fig.tight_layout()
+    p1 = out_root / "pareto_density_vs_q.svg"
+    fig.savefig(p1, bbox_inches="tight")
+    plt.close(fig)
+    saved.append(p1)
+
+    # 2. Density/L vs. Substrate Isolation (C_total / C_sub)
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    apply_style(ax)
+    for n_l, (col, mk, lbl) in layer_styles.items():
+        sub = [c for c in valid if c.num_layers == n_l]
+        if not sub:
+            continue
+        ax.scatter(
+            [c.surrogate.c_total_ff / max(c.surrogate.c_sub_ff, 1e-12) for c in sub],
+            [c.surrogate.density_per_layer_ff_per_um2 for c in sub],
+            marker=mk,
+            color=col,
+            s=65,
+            alpha=0.82,
+            label=lbl,
+        )
+    if pareto:
+        p_sorted = sorted(pareto, key=lambda c: c.surrogate.c_total_ff / max(c.surrogate.c_sub_ff, 1e-12))
+        ax.plot(
+            [c.surrogate.c_total_ff / max(c.surrogate.c_sub_ff, 1e-12) for c in p_sorted],
+            [c.surrogate.density_per_layer_ff_per_um2 for c in p_sorted],
+            linestyle="--",
+            linewidth=LINEWIDTH_SECONDARY,
+            color=ORANGE,
+            label="Pareto-Optimal Envelope",
+        )
+    ax.set_xlabel("Substrate Isolation Ratio $C_{\\mathrm{total}} / C_{\\mathrm{sub}}$", fontsize=LABEL_SIZE)
+    ax.set_ylabel("Density / Layer (fF/$\\mu\\mathrm{m}^2$/L)", fontsize=LABEL_SIZE)
+    ax.set_title("Topological Search: Density/Layer vs. Substrate Isolation", fontsize=TITLE_SIZE)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, fontsize=11, frameon=True)
+    fig.tight_layout()
+    p2 = out_root / "pareto_density_vs_csub.svg"
+    fig.savefig(p2, bbox_inches="tight")
+    plt.close(fig)
+    saved.append(p2)
+
+    return saved
