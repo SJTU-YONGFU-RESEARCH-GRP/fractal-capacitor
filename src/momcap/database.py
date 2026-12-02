@@ -184,9 +184,12 @@ class TopologyDatabase:
         surr: SurrogateResult,
         topology_name: str,
         novelty_threshold: float = 0.12,
+        min_density_per_layer: float = 0.5,
+        min_hv_gain: float = 1e-4,
+        allow_novel_only: bool = False,
         record: bool = True,
     ) -> DatabaseRecord:
-        """Evaluate novelty + 3D Pareto hypervolume gain and optionally persist to DB."""
+        """Evaluate 3D Pareto hypervolume gain above a density floor and optionally persist."""
         sig = compute_topology_signature(layout, surr)
         valid_recs = [r for r in self.records if r.drc_passed and r.accepted]
         nov = novelty_score(sig, [r.signature for r in valid_recs])
@@ -201,16 +204,20 @@ class TopologyDatabase:
         ]
         hv_before = compute_hypervolume_3d(existing_pts)
         cand_pt = objective_vector(surr)
-        hv_after = compute_hypervolume_3d(existing_pts + [cand_pt]) if drc.passed else hv_before
+        passes_floor = surr.density_per_layer_ff_per_um2 > min_density_per_layer
+        hv_after = compute_hypervolume_3d(existing_pts + [cand_pt]) if (drc.passed and passes_floor) else hv_before
         hv_gain = max(0.0, hv_after - hv_before)
 
         if not drc.passed:
             accepted = False
             reason = "DRC_FAIL"
-        elif hv_gain > 1e-6:
+        elif not passes_floor:
+            accepted = False
+            reason = "BELOW_DENSITY_FLOOR"
+        elif hv_gain >= min_hv_gain:
             accepted = True
             reason = "PARETO_HV_GAIN"
-        elif nov >= novelty_threshold:
+        elif allow_novel_only and nov >= novelty_threshold:
             accepted = True
             reason = "NOVEL_REGIME"
         else:

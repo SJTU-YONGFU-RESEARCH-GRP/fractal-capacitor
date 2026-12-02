@@ -1,0 +1,600 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "(a) Unit cell of fractal pattern. (b) Fractal initiator and correspondingparameter (L, k, h, and m). (c) Step 1 of pattern generation. (d) First iterationof fractal pattern.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean crop of (a)-(d) without title text bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.336,
+      "width_reference_ratio": 0.671,
+      "spans_midline": false,
+      "bbox": [
+        346.5480041503906,
+        143.0879669189453,
+        527.77197265625,
+        328.1519775390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          335.8179931640625
+        ],
+        "width_px": 756,
+        "height_px": 900
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          343.5480041503906,
+          140.0879669189453,
+          530.77197265625,
+          331.1519775390625
+        ],
+        "width_px": 563,
+        "height_px": 574
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "(a) Two capacitor plates as a unit cell. (b) Pattern after \ufb01rst k-iteration.(c) Pattern after second k-iteration.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "preserves (1+h)*L and (1+h+h^2)*L labels and (c) panel",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.448,
+      "width_reference_ratio": 0.895,
+      "spans_midline": false,
+      "bbox": [
+        47.56736373901367,
+        59.0679931640625,
+        289.2200012207031,
+        140.93096923828125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          150.937255859375
+        ],
+        "width_px": 756,
+        "height_px": 345
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          44.56736373901367,
+          67.00796508789062,
+          288.49200439453125,
+          143.59197998046875
+        ],
+        "width_px": 733,
+        "height_px": 230
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "(a) Initiator of a traditional pattern. (b) First iteration of pattern.(c) Second iteration of pattern.",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean crop of (a)-(c) without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.468,
+      "width_reference_ratio": 0.937,
+      "spans_midline": false,
+      "bbox": [
+        46.90797805786133,
+        185.20794677734375,
+        299.77203369140625,
+        266.23193359375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          179.86839294433594,
+          288.0,
+          271.01800537109375
+        ],
+        "width_px": 756,
+        "height_px": 275
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          43.90797805786133,
+          182.20794677734375,
+          302.77203369140625,
+          269.23193359375
+        ],
+        "width_px": 778,
+        "height_px": 262
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "(a) Nonuniform initiator used in the proposed algorithm.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "complete (a)-(j) panels",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.688,
+      "width_reference_ratio": 0.688,
+      "spans_midline": true,
+      "bbox": [
+        119.98799896240234,
+        58.84788513183594,
+        491.4120178222656,
+        524.23193359375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_04_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          525.723876953125
+        ],
+        "width_px": 1620,
+        "height_px": 1470
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_04_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          36.0,
+          56.84788513183594,
+          576.0,
+          287.67193603515625
+        ],
+        "width_px": 1620,
+        "height_px": 694
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Vacant initiators used in the vacant area to increase capacitance.",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean crop of four vacant initiators without header bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.445,
+      "width_column_ratio": 0.89,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.375,
+      "width_reference_ratio": 0.75,
+      "spans_midline": false,
+      "bbox": [
+        73.27062225341797,
+        57.099334716796875,
+        275.8485412597656,
+        195.03643798828125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          196.97789001464844
+        ],
+        "width_px": 756,
+        "height_px": 483
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          70.27062225341797,
+          54.099334716796875,
+          278.8485412597656,
+          198.03643798828125
+        ],
+        "width_px": 627,
+        "height_px": 433
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Final pattern after seventh iteration. Device area (=72.2 \u03bcm2) is\ufb01xed in this algorithm.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete seventh-iteration layout without border clip",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.447,
+      "width_reference_ratio": 0.895,
+      "spans_midline": false,
+      "bbox": [
+        53.50797653198242,
+        218.2079620361328,
+        295.09197998046875,
+        458.95196533203125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          216.94798278808594,
+          288.0,
+          459.85028076171875
+        ],
+        "width_px": 756,
+        "height_px": 730
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          50.50797653198242,
+          215.2079620361328,
+          298.09197998046875,
+          461.95196533203125
+        ],
+        "width_px": 744,
+        "height_px": 741
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Photograph of the manufactured chip, the enlargement shows thedevice.",
+    "page": 4,
+    "file": "figure_08.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: clean die photo and enlargement without Table I bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.456,
+      "width_reference_ratio": 0.911,
+      "spans_midline": false,
+      "bbox": [
+        314.50799560546875,
+        94.69000244140625,
+        560.5320434570312,
+        494.35198974609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          498.0580139160156
+        ],
+        "width_px": 756,
+        "height_px": 1387
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          311.50799560546875,
+          96.40797424316406,
+          563.5320434570312,
+          497.35198974609375
+        ],
+        "width_px": 757,
+        "height_px": 1204
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_08_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          311.0,
+          387.0,
+          564.0,
+          498.0
+        ],
+        "width_px": 759,
+        "height_px": 333
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Minimal chord capacitance (Cpp,u) and the corner capacitance(C f f,u).",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "tight clean crop of Cpp,u and Cff,u unit cell",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.928,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.218,
+      "width_reference_ratio": 0.436,
+      "spans_midline": false,
+      "bbox": [
+        115.42799377441406,
+        492.04803466796875,
+        233.05198669433594,
+        601.9920043945312
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          490.7879638671875,
+          288.0,
+          605.6173095703125
+        ],
+        "width_px": 756,
+        "height_px": 345
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          112.42799377441406,
+          489.04803466796875,
+          236.05198669433594,
+          604.9920043945312
+        ],
+        "width_px": 372,
+        "height_px": 348
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Measurement and simulation capacitances and Q values of theproposed fractal pattern. Inset: equivalent circuit and extracted modelparameters.",
+    "page": 5,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete plot including right y-axis Q Value label",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.457,
+      "width_reference_ratio": 0.913,
+      "spans_midline": false,
+      "bbox": [
+        50.988006591796875,
+        58.36793518066406,
+        297.61199951171875,
+        210.19195556640625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          211.89715576171875
+        ],
+        "width_px": 756,
+        "height_px": 528
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          47.988006591796875,
+          55.36793518066406,
+          300.61199951171875,
+          213.19195556640625
+        ],
+        "width_px": 759,
+        "height_px": 474
+      }
+    ]
+  }
+]

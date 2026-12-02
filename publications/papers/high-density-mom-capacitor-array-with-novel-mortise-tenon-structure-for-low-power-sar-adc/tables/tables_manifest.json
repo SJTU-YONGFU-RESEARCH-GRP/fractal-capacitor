@@ -1,0 +1,54 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "Comparison of density and top plate to substrate parasitic capacitance C^TS for the MIM capacitor and MOM capacitor with the structures of interdigitated parallel wires (IPW), woven, parallel stacked wires (PSW), vertical bars (VB), and multi-layer sandwich (MLS).",
+    "page": 2,
+    "clip_pt": [308.0, 224.0, 564.0, 345.0],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "csv": null,
+    "markdown": null,
+    "extraction_method": "image_only",
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "Comparison of unit capacitor characteristics for MIM, multi-layer sandwich (MLS) MOM [4], and mortise-tenon MOM capacitors. (All unit capacitors are of minimum area according to design rules of the TSMC 180 nm process.)",
+    "page": 3,
+    "clip_pt": [50.0, 205.0, 306.0, 340.0],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "csv": null,
+    "markdown": null,
+    "extraction_method": "image_only",
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_iii.png",
+    "table_number": "III",
+    "caption": "The benchmark circuits.",
+    "page": 5,
+    "clip_pt": [50.0, 518.0, 302.0, 632.0],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "csv": null,
+    "markdown": null,
+    "extraction_method": "image_only",
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_iv.png",
+    "table_number": "IV",
+    "caption": "Comparison of unit capacitance, total layout area of the capacitor array, maximum absolute DNL and INL, and power consumption of the capacitor network in each SAR ADC based on Lin et al.'s approach with MIM capacitors [3] and our approach with mortise-tenon MOM capacitors.",
+    "page": 6,
+    "clip_pt": [50.0, 44.0, 562.0, 205.0],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "csv": null,
+    "markdown": null,
+    "extraction_method": "image_only",
+    "needs_manual_review": true
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "pdf": "/data1/yongfu/proj/fractal-capacitor/publications/papers/A_Highly_Configurable_and_Extensible_Spiral_Capacitor_Design_for_High_Density_or_High_Precision_Applications.pdf",
+  "page_count": 5,
+  "figure_caption_count": 6,
+  "unique_figure_numbers": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "2",
+      "caption": "Two different methods of implementing multi-layer MOM capacitor(a) parallel-stacked capacitor (b) sandwiched capacitor (c) cross-connectedcapacitor.",
+      "page": 1
+    },
+    {
+      "number": "3",
+      "caption": "Different types of lithography classi\ufb01cation for metal interconnect",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Diagonal Distances between the corners of the spiral capacitor.",
+      "page": 2
+    },
+    {
+      "number": "5",
+      "caption": "Examples of Proposed Extensible Spiral Structure Capacitor: (a) spiral capacitor with an iteration of i1=1 with a group of g=1, (b) method #1 is toincrease iteration, i1=2 with group of g=1, and (c) method #2 is to incre",
+      "page": 3
+    },
+    {
+      "number": "6",
+      "caption": "Lithography simulation result on a 10\u00b5m \u00d7 10\u00b5m with 100nm line-width and 100nm line-space (a) Conventional Interdigital MOM Capacitor andProposed Extensible Spiral Capacitor with (b) highly extensible and repeatable form",
+      "page": 3
+    },
+    {
+      "number": "7",
+      "caption": "Lithography hotspot (marked as \u2018Green\u2019 maker) observed at thecorner of the MOM capacitor if the line end spacing is 100nm.",
+      "page": 3
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "A LIST OF DESIGN RULES USED IN THE CAPACITOR",
+      "page": 2
+    },
+    {
+      "number": "II",
+      "caption": "COMPARISONS BETWEEN INTERDIGITAL CAPACITOR AND THE PROPOSED CAPACITOR OF DIFFERENT ITERATIONS",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 4814,
+      "raster_image_count": 0,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Two different methods of implementing multi-layer MOM capacitor(a) parallel-stacked capacitor (b) sandwiched capacitor (c) cross-connectedcapacitor.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4647,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Different types of lithography classi\ufb01cation for metal interconnect",
+          "page": 2
+        },
+        {
+          "number": "4",
+          "caption": "Diagonal Distances between the corners of the spiral capacitor.",
+          "page": 2
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "A LIST OF DESIGN RULES USED IN THE CAPACITOR",
+          "page": 2
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2201,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Examples of Proposed Extensible Spiral Structure Capacitor: (a) spiral capacitor with an iteration of i1=1 with a group of g=1, (b) method #1 is toincrease iteration, i1=2 with group of g=1, and (c) method #2 is to incre",
+          "page": 3
+        },
+        {
+          "number": "6",
+          "caption": "Lithography simulation result on a 10\u00b5m \u00d7 10\u00b5m with 100nm line-width and 100nm line-space (a) Conventional Interdigital MOM Capacitor andProposed Extensible Spiral Capacitor with (b) highly extensible and repeatable form",
+          "page": 3
+        },
+        {
+          "number": "7",
+          "caption": "Lithography hotspot (marked as \u2018Green\u2019 maker) observed at thecorner of the MOM capacitor if the line end spacing is 100nm.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 5220,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "COMPARISONS BETWEEN INTERDIGITAL CAPACITOR AND THE PROPOSED CAPACITOR OF DIFFERENT ITERATIONS",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 4284,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "pdf": "/data1/yongfu/proj/fractal-capacitor/publications/papers/High-density_MOM_capacitor_array_with_novel_mortise-tenon_structure_for_low-power_SAR_ADC.pdf",
+  "page_count": 6,
+  "figure_caption_count": 9,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 4,
+  "unique_table_numbers": [
+    "I",
+    "II",
+    "III",
+    "IV"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "The comparator and capacitor network of a SAR ADCwith layout parasitics [3].",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "(a) MIM capacitor. (b) MOM capacitor: interdigitated parallel wires. (c) MOM capacitor: woven. (d) MOM capacitor:parallel stacked wires. (e) MOM capacitor: vertical bars. (f) MOM capacitor: multi-layer sandwich.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "The proposed mortise-tenon structure, (a) without parasitic reduction and reliability consideration, (b) with parasiticreduction but without reliability consideration, and (c) with both parasitic reduction and reliabilit",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "(a)(c) Cross section and layout of a sized unit capacitorwith a single large tenon. (b)(d) Cross section and layout of asized unit capacitor with multiple small tenons.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Comparison of capacitance when sizing up a mortise-tenon unit capacitor with single tenon and multiple tenons.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Stick diagram layout of a common-centroid unitcapacitor array in a 6-bit SAR ADC generated using theplacement and detail routing method in [3]. The dashed circlesshow different top and bottom plate routing patterns.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "Routing patterns between two adjacent unit capacitors in a capacitor array.",
+      "page": 5
+    },
+    {
+      "number": "8",
+      "caption": "The layouts of the capacitor network in a 9-bit SARADC based on (a) the approach in [3] with MIM capacitors,and (b) our approach with mortise-tenon MOM capacitors.",
+      "page": 5
+    },
+    {
+      "number": "9",
+      "caption": "Comparison of two different placements of the capacitor network in a 9-bit SAR ADC, as well as the correspondingsystematic mismatch (M) and spatial correlation (L).",
+      "page": 6
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "Comparison of density and top plate to substrateparasitic capacitance CT S for the MIM capacitor and MOMcapacitor with the structures of interdigitated parallel wires(IPW), woven, parallel stacked wires (PSW), vertical bars(VB), and multi-layer sandwich (MLS).",
+      "page": 2
+    },
+    {
+      "number": "II",
+      "caption": "Comparison of unit capacitor characteristics forMIM, multi-layer sandwich (MLS) MOM [4], and mortise-tenon MOM capacitors. (All unit capacitors are of minimumarea according to design rules of the TSMC 180 nm process.)",
+      "page": 3
+    },
+    {
+      "number": "III",
+      "caption": "The benchmark circuits.",
+      "page": 5
+    },
+    {
+      "number": "IV",
+      "caption": "Comparison of unit capacitance, total layout area of the capacitor array, maximum absolute DNL and INL, andpower consumption of the capacitor network in each SAR ADC based on Lin et al.\u2019s approach with MIM capacitors [3] andour approach with mortise-tenon MOM capacitors.",
+      "page": 6
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5087,
+      "raster_image_count": 0,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "The comparator and capacitor network of a SAR ADCwith layout parasitics [3].",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4872,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "(a) MIM capacitor. (b) MOM capacitor: interdigitated parallel wires. (c) MOM capacitor: woven. (d) MOM capacitor:parallel stacked wires. (e) MOM capacitor: vertical bars. (f) MOM capacitor: multi-layer sandwich.",
+          "page": 2
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "Comparison of density and top plate to substrateparasitic capacitance CT S for the MIM capacitor and MOMcapacitor with the structures of interdigitated parallel wires(IPW), woven, parallel stacked wires (PSW), vertical bars(VB), and multi-layer sandwich (MLS).",
+          "page": 2
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3856,
+      "raster_image_count": 7,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "The proposed mortise-tenon structure, (a) without parasitic reduction and reliability consideration, (b) with parasiticreduction but without reliability consideration, and (c) with both parasitic reduction and reliabilit",
+          "page": 3
+        },
+        {
+          "number": "4",
+          "caption": "(a)(c) Cross section and layout of a sized unit capacitorwith a single large tenon. (b)(d) Cross section and layout of asized unit capacitor with multiple small tenons.",
+          "page": 3
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "Comparison of unit capacitor characteristics forMIM, multi-layer sandwich (MLS) MOM [4], and mortise-tenon MOM capacitors. (All unit capacitors are of minimumarea according to design rules of the TSMC 180 nm process.)",
+          "page": 3
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4801,
+      "raster_image_count": 143,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Comparison of capacitance when sizing up a mortise-tenon unit capacitor with single tenon and multiple tenons.",
+          "page": 4
+        },
+        {
+          "number": "6",
+          "caption": "Stick diagram layout of a common-centroid unitcapacitor array in a 6-bit SAR ADC generated using theplacement and detail routing method in [3]. The dashed circlesshow different top and bottom plate routing patterns.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 4151,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Routing patterns between two adjacent unit capacitors in a capacitor array.",
+          "page": 5
+        },
+        {
+          "number": "8",
+          "caption": "The layouts of the capacitor network in a 9-bit SARADC based on (a) the approach in [3] with MIM capacitors,and (b) our approach with mortise-tenon MOM capacitors.",
+          "page": 5
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "III",
+          "caption": "The benchmark circuits.",
+          "page": 5
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 6543,
+      "raster_image_count": 0,
+      "figure_captions": [
+        {
+          "number": "9",
+          "caption": "Comparison of two different placements of the capacitor network in a 9-bit SAR ADC, as well as the correspondingsystematic mismatch (M) and spatial correlation (L).",
+          "page": 6
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "IV",
+          "caption": "Comparison of unit capacitance, total layout area of the capacitor array, maximum absolute DNL and INL, andpower consumption of the capacitor network in each SAR ADC based on Lin et al.\u2019s approach with MIM capacitors [3] andour approach with mortise-tenon MOM capacitors.",
+          "page": 6
+        }
+      ],
+      "reference_lines": 0
+    }
+  ]
+}

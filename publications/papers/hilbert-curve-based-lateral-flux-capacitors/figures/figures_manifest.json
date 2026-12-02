@@ -1,0 +1,598 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "(a) Lateral flux capacitance density improvement with technology scaling and (b) Bottom-plate parasitic capacitance reduction capacitance.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: clean crop of (a) and (b) without title/author text",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.478,
+      "width_column_ratio": 0.956,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.457,
+      "width_reference_ratio": 0.915,
+      "spans_midline": false,
+      "bbox": [
+        314.6399841308594,
+        195.0,
+        561.6000366210938,
+        302.8799743652344
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          322.8611755371094
+        ],
+        "width_px": 756,
+        "height_px": 861
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          308.0,
+          190.0,
+          568.0,
+          323.0
+        ]
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Quasifractal geometry based on Hilbert curves",
+    "page": 2,
+    "file": "figure_04.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes order 1/2/3 labels below Hilbert curves",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.379,
+      "width_column_ratio": 0.758,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.427,
+      "width_reference_ratio": 0.853,
+      "spans_midline": false,
+      "bbox": [
+        323.5199890136719,
+        55.199974060058594,
+        553.9199829101562,
+        116.15997314453125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          128.9416046142578
+        ],
+        "width_px": 756,
+        "height_px": 279
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          320.5199890136719,
+          52.199974060058594,
+          556.9199829101562,
+          119.15997314453125
+        ],
+        "width_px": 710,
+        "height_px": 202
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Interdigitated capacitor: (a) simple one-metal structure using lateral flux and (b) two metal structure exploiting both lateral and vertical flux to increase capacitance per unit area layouts: a conventional parallel-pla",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "complete (a) and (b) panels above caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.474,
+      "width_column_ratio": 0.948,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.463,
+      "width_reference_ratio": 0.925,
+      "spans_midline": false,
+      "bbox": [
+        47.28010177612305,
+        51.1199951171875,
+        297.1199951171875,
+        118.32000732421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          136.26161193847656
+        ],
+        "width_px": 756,
+        "height_px": 301
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Perimeter-Area ratio of Hilbert structure",
+    "page": 2,
+    "file": "figure_05.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean perimeter/area vs order plot without full-page bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.286,
+      "width_column_ratio": 0.571,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.438,
+      "width_reference_ratio": 0.875,
+      "spans_midline": false,
+      "bbox": [
+        321.8399963378906,
+        158.39996337890625,
+        558.1200561523438,
+        289.55999755859375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          160.95562744140625,
+          576.0,
+          291.5417785644531
+        ],
+        "width_px": 756,
+        "height_px": 393
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_05_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Example of fractal capacitor [3]",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean raster of fractal capacitor without body text",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.235,
+      "width_column_ratio": 0.471,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.27,
+      "width_reference_ratio": 0.54,
+      "spans_midline": false,
+      "bbox": [
+        102.4800033569336,
+        594.1199951171875,
+        248.16000366210938,
+        701.52001953125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          235.83660888671875,
+          288.0,
+          702.541748046875
+        ],
+        "width_px": 756,
+        "height_px": 1401
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          99.4800033569336,
+          591.1199951171875,
+          251.16000366210938,
+          704.52001953125
+        ],
+        "width_px": 456,
+        "height_px": 341
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Metal 5-Metal 6 MIM capacitor",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "complete Metal 5-Metal 6 MIM layout including bottom terminal",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.391,
+      "width_column_ratio": 0.781,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.275,
+      "width_reference_ratio": 0.55,
+      "spans_midline": false,
+      "bbox": [
+        107.15999603271484,
+        52.32001876831055,
+        255.72000122070312,
+        163.32000732421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          175.1416778564453
+        ],
+        "width_px": 756,
+        "height_px": 418
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          104.15999603271484,
+          49.32001876831055,
+          258.7200012207031,
+          166.32000732421875
+        ],
+        "width_px": 465,
+        "height_px": 352
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Metal 5 Hilbert capacitor: (a) full structure and (b) detailed layout improved by using more than one metal structures exploiting both lateral and vertical electric field component.",
+    "page": 3,
+    "file": "figure_08.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes both (a) full structure and (b) detailed layout with (b) label",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.474,
+      "width_column_ratio": 0.948,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.409,
+      "width_reference_ratio": 0.818,
+      "spans_midline": false,
+      "bbox": [
+        329.8800048828125,
+        52.31996154785156,
+        550.6799926757812,
+        378.1200256347656
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          395.3417663574219
+        ],
+        "width_px": 756,
+        "height_px": 1079
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          326.8800048828125,
+          49.31996154785156,
+          553.6799926757812,
+          381.1200256347656
+        ],
+        "width_px": 682,
+        "height_px": 997
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Metal 5 interdigitated capacitor: (a) full structure and (b) detailed layout layout arrangement fully surrounded with dummies for better matching.",
+    "page": 3,
+    "file": "figure_07.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes both (a) full structure and (b) detailed layout",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.474,
+      "width_column_ratio": 0.948,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.39,
+      "width_reference_ratio": 0.78,
+      "spans_midline": false,
+      "bbox": [
+        66.84000396728516,
+        383.6399841308594,
+        277.44000244140625,
+        541.6799926757812
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          218.9158935546875,
+          288.0,
+          558.9013061523438
+        ],
+        "width_px": 756,
+        "height_px": 1021
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          63.840003967285156,
+          380.6399841308594,
+          280.44000244140625,
+          544.6799926757812
+        ],
+        "width_px": 651,
+        "height_px": 494
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Part of chip layout: (a) GSG Hilbert capacitor and (b) Open de-embedding structure",
+    "page": 4,
+    "file": "figure_09.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes both (a) GSG Hilbert capacitor and (b) open de-embedding with labels",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.443,
+      "width_column_ratio": 0.886,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.24,
+      "width_reference_ratio": 0.481,
+      "spans_midline": false,
+      "bbox": [
+        116.8800048828125,
+        51.66998291015625,
+        246.7200164794922,
+        344.9540100097656
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          361.6213684082031
+        ],
+        "width_px": 756,
+        "height_px": 977
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          113.8800048828125,
+          48.66998291015625,
+          249.7200164794922,
+          347.9540100097656
+        ],
+        "width_px": 409,
+        "height_px": 898
+      }
+    ]
+  }
+]

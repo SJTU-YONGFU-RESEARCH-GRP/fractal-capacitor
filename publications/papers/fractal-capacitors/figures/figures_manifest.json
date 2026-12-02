@@ -1,0 +1,1146 @@
+[
+  {
+    "figure_number": "3",
+    "caption": "Ratio of metal thickness to horizontal metal spacing versus technol-ogy (channel length).",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: right-column t/s plot without Fig. 1 bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.91,
+      "width_reference_ratio": 0.91,
+      "spans_midline": true,
+      "bbox": [
+        45.0,
+        59.58008575439453,
+        536.5797119140625,
+        221.8203125
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_03_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          576.0,
+          223.8275604248047
+        ],
+        "width_px": 1620,
+        "height_px": 564
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_03_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          42.0,
+          56.58008575439453,
+          539.5797119140625,
+          224.8203125
+        ],
+        "width_px": 1493,
+        "height_px": 506
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_03_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          315.0,
+          55.0,
+          550.0,
+          224.0
+        ],
+        "width_px": 705,
+        "height_px": 507
+      }
+    ]
+  },
+  {
+    "figure_number": "1",
+    "caption": "Effect of scaling on lateral \ufb02ux capacitors (a) before scaling and (b)after scaling.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: full (a) and (b) lateral scaling diagram",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          255.39947509765625,
+          288.0,
+          278.6072082519531
+        ],
+        "width_px": 756,
+        "height_px": 70
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          36.0,
+          55.0,
+          296.0,
+          278.0
+        ],
+        "width_px": 780,
+        "height_px": 669
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Construction of a Koch curve. (a) An initiator, (b) a generator, and(c) the \ufb01rst step of the process.",
+    "page": 2,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: full (a)-(c) Koch construction with labels and left border",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.429,
+      "width_reference_ratio": 0.858,
+      "spans_midline": false,
+      "bbox": [
+        315.77978515625,
+        265.08038330078125,
+        547.3795776367188,
+        333.84027099609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          255.39947509765625,
+          576.0,
+          347.7872314453125
+        ],
+        "width_px": 756,
+        "height_px": 278
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          312.77978515625,
+          262.08038330078125,
+          550.3795776367188,
+          336.84027099609375
+        ],
+        "width_px": 714,
+        "height_px": 225
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          310.0,
+          260.0,
+          555.0,
+          348.0
+        ],
+        "width_px": 735,
+        "height_px": 264
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Vertical \ufb02ux versus lateral \ufb02ux. (a) A standard parallel-plate structureand (b) cross-connected metal layers.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes both (a) and (b) labels cleanly",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.408,
+      "width_reference_ratio": 0.815,
+      "spans_midline": false,
+      "bbox": [
+        58.5,
+        319.92022705078125,
+        278.57989501953125,
+        463.9201965332031
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          310.23968505859375,
+          288.0,
+          477.86724853515625
+        ],
+        "width_px": 756,
+        "height_px": 504
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          55.5,
+          316.92022705078125,
+          281.57989501953125,
+          466.9201965332031
+        ],
+        "width_px": 679,
+        "height_px": 451
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Three-dimensional representation of a fractal capacitor using a singlemetal layer.",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean 3D single-layer fractal capacitor",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.433,
+      "width_reference_ratio": 0.866,
+      "spans_midline": false,
+      "bbox": [
+        314.69989013671875,
+        59.58021545410156,
+        548.4598999023438,
+        216.78021240234375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          218.78758239746094
+        ],
+        "width_px": 756,
+        "height_px": 549
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          311.69989013671875,
+          56.58021545410156,
+          551.4598999023438,
+          219.78021240234375
+        ],
+        "width_px": 720,
+        "height_px": 491
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "A Koch island with M = 4; N = 32; and r = 1=8.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean Koch island without page header sliver",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.38,
+      "width_column_ratio": 0.759,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.424,
+      "width_reference_ratio": 0.847,
+      "spans_midline": false,
+      "bbox": [
+        54.18000030517578,
+        59.580108642578125,
+        282.8999938964844,
+        287.5801086425781
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          288.42718505859375
+        ],
+        "width_px": 756,
+        "height_px": 758
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          51.18000030517578,
+          56.580108642578125,
+          285.8999938964844,
+          290.5801086425781
+        ],
+        "width_px": 705,
+        "height_px": 703
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Reduction of the bottom-plate parasitic capacitance.",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean bottom-plate parasitic reduction diagram",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.37,
+      "width_column_ratio": 0.74,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.392,
+      "width_reference_ratio": 0.785,
+      "spans_midline": false,
+      "bbox": [
+        62.63999938964844,
+        59.58012390136719,
+        274.55999755859375,
+        209.82012939453125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          211.8275604248047
+        ],
+        "width_px": 756,
+        "height_px": 528
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          59.63999938964844,
+          56.58012390136719,
+          277.55999755859375,
+          212.82012939453125
+        ],
+        "width_px": 655,
+        "height_px": 470
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Boost factor versus lateral spacing.",
+    "page": 4,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean boost factor vs lateral spacing plot",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.27,
+      "width_column_ratio": 0.54,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.396,
+      "width_reference_ratio": 0.791,
+      "spans_midline": false,
+      "bbox": [
+        324.77978515625,
+        59.580413818359375,
+        538.3796997070312,
+        221.8203125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          223.8275604248047
+        ],
+        "width_px": 756,
+        "height_px": 564
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          321.77978515625,
+          56.580413818359375,
+          541.3796997070312,
+          224.8203125
+        ],
+        "width_px": 660,
+        "height_px": 506
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Fractal dimension of (a) is smaller than that of (b).",
+    "page": 4,
+    "file": "figure_08.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes both (a) and (b) subfigure labels",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.368,
+      "width_column_ratio": 0.736,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.316,
+      "width_reference_ratio": 0.631,
+      "spans_midline": false,
+      "bbox": [
+        83.33999633789062,
+        244.14010620117188,
+        253.739990234375,
+        466.6200866699219
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          234.45953369140625,
+          288.0,
+          480.56781005859375
+        ],
+        "width_px": 756,
+        "height_px": 739
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          80.33999633789062,
+          241.14010620117188,
+          256.739990234375,
+          469.6200866699219
+        ],
+        "width_px": 530,
+        "height_px": 686
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Overview of LGFC, the layout generator for fractal capacitors.",
+    "page": 5,
+    "file": "figure_12.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean LGFC CAD tool overview",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.443,
+      "width_column_ratio": 0.885,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.387,
+      "width_reference_ratio": 0.774,
+      "spans_midline": false,
+      "bbox": [
+        327.0599060058594,
+        59.5802001953125,
+        536.0997924804688,
+        167.5802001953125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          169.5875701904297
+        ],
+        "width_px": 756,
+        "height_px": 401
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          324.0599060058594,
+          56.5802001953125,
+          539.0997924804688,
+          170.5802001953125
+        ],
+        "width_px": 646,
+        "height_px": 343
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "An interdigitated capacitor.",
+    "page": 5,
+    "file": "figure_10.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean interdigitated capacitor",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.228,
+      "width_column_ratio": 0.457,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.4,
+      "width_reference_ratio": 0.799,
+      "spans_midline": false,
+      "bbox": [
+        60.65999984741211,
+        59.580078125,
+        276.41998291015625,
+        199.26007080078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          201.26756286621094
+        ],
+        "width_px": 756,
+        "height_px": 496
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          57.65999984741211,
+          56.580078125,
+          279.41998291015625,
+          202.26007080078125
+        ],
+        "width_px": 667,
+        "height_px": 438
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "A woven structure.",
+    "page": 5,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean woven structure",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.18,
+      "width_column_ratio": 0.36,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.453,
+      "width_reference_ratio": 0.906,
+      "spans_midline": false,
+      "bbox": [
+        46.31999969482422,
+        233.57998657226562,
+        290.8800048828125,
+        385.8599853515625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          223.8995361328125,
+          288.0,
+          387.8076171875
+        ],
+        "width_px": 756,
+        "height_px": 493
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          43.31999969482422,
+          230.57998657226562,
+          293.8800048828125,
+          388.8599853515625
+        ],
+        "width_px": 753,
+        "height_px": 476
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "Die micrograph of a prototype fractal capacitor.",
+    "page": 5,
+    "file": "figure_13.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: right-column die micrograph",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.355,
+      "width_column_ratio": 0.71,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.926,
+      "width_reference_ratio": 0.926,
+      "spans_midline": true,
+      "bbox": [
+        46.31999969482422,
+        201.8839111328125,
+        546.130615234375,
+        423.1202087402344
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_13_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          36.0,
+          410.4395751953125,
+          576.0,
+          425.1275939941406
+        ],
+        "width_px": 1620,
+        "height_px": 45
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_13_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          24.0,
+          40.0,
+          588.0,
+          732.0
+        ],
+        "width_px": 1692,
+        "height_px": 2076
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_13_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          310.0,
+          198.0,
+          555.0,
+          424.0
+        ],
+        "width_px": 735,
+        "height_px": 678
+      }
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Two-port network measurements.",
+    "page": 6,
+    "file": "figure_14.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean two-port Y12 measurement plot",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.265,
+      "width_column_ratio": 0.529,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.393,
+      "width_reference_ratio": 0.787,
+      "spans_midline": false,
+      "bbox": [
+        62.400001525878906,
+        59.579986572265625,
+        274.79998779296875,
+        208.739990234375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_14_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          36.0,
+          288.0,
+          210.7476043701172
+        ],
+        "width_px": 756,
+        "height_px": 525
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_14_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          59.400001525878906,
+          56.579986572265625,
+          277.79998779296875,
+          211.739990234375
+        ],
+        "width_px": 656,
+        "height_px": 467
+      }
+    ]
+  },
+  {
+    "figure_number": "16",
+    "caption": "Measurement sites across the wafer.",
+    "page": 6,
+    "file": "figure_16.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean wafer measurement sites diagram",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.284,
+      "width_column_ratio": 0.568,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.448,
+      "width_reference_ratio": 0.895,
+      "spans_midline": false,
+      "bbox": [
+        310.7398986816406,
+        59.5802001953125,
+        552.4197998046875,
+        214.14019775390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_16_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          36.0,
+          576.0,
+          216.14756774902344
+        ],
+        "width_px": 756,
+        "height_px": 541
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_16_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          307.7398986816406,
+          56.5802001953125,
+          555.4197998046875,
+          217.14019775390625
+        ],
+        "width_px": 744,
+        "height_px": 483
+      }
+    ]
+  },
+  {
+    "figure_number": "15",
+    "caption": "Best \ufb01t parameters.",
+    "page": 6,
+    "file": "figure_15.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean best-fit RLC model schematic",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.181,
+      "width_column_ratio": 0.363,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.302,
+      "width_reference_ratio": 0.604,
+      "spans_midline": false,
+      "bbox": [
+        87.12000274658203,
+        243.06008911132812,
+        250.08001708984375,
+        352.3800964355469
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_15_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          36.0,
+          233.37957763671875,
+          288.0,
+          354.3876037597656
+        ],
+        "width_px": 756,
+        "height_px": 364
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_15_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          84.12000274658203,
+          240.06008911132812,
+          253.08001708984375,
+          355.3800964355469
+        ],
+        "width_px": 508,
+        "height_px": 347
+      }
+    ]
+  },
+  {
+    "figure_number": "17",
+    "caption": "Capacitance distribution across the wafer.",
+    "page": 6,
+    "file": "figure_17.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean wafer capacitance distribution histogram",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.317,
+      "width_column_ratio": 0.633,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.393,
+      "width_reference_ratio": 0.787,
+      "spans_midline": false,
+      "bbox": [
+        325.4397888183594,
+        248.46029663085938,
+        537.8397216796875,
+        398.8201904296875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_17_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          324.0,
+          238.779541015625,
+          576.0,
+          400.7676086425781
+        ],
+        "width_px": 756,
+        "height_px": 487
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_17_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          322.4397888183594,
+          245.46029663085938,
+          540.8397216796875,
+          401.8201904296875
+        ],
+        "width_px": 656,
+        "height_px": 470
+      }
+    ]
+  }
+]

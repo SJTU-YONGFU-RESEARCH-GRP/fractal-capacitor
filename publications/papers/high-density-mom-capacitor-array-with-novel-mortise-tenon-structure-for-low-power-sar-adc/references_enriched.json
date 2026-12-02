@@ -1,0 +1,133 @@
+[
+  {
+    "index": 1,
+    "raw": "R. J. Baker, *CMOS Circuit Design, Layout, and Simulation*, 3rd ed. Wiley-IEEE Press, 2010.",
+    "doi": "10.1002/9780470891179",
+    "status": "resolved",
+    "title": "CMOS",
+    "url": "https://doi.org/10.1002/9780470891179",
+    "score": 58.593235
+  },
+  {
+    "index": 2,
+    "raw": "M. P.-H. Lin, Y.-T. He, V. W.-H. Hsiao, R.-G. Chang, and S.-Y. Lee, \"Common-centroid capacitor layout generation considering device matching and parasitic minimization,\" *IEEE TCAD*, vol. 30, no. 23, pp. 32\u201345, Jul. 2013.",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+P.-H.+Lin%2C+Y.-T.+He%2C+V.+W.-H.+Hsiao%2C+R.-G.+Chang%2C+and+S.-Y.+Lee%2C+%22Common-centroid+capacitor+layout+generation+considering+device+matching+and+parasitic+minimization%2C%22+%2AIEEE+TCAD%2A%2C+vol.+30%2C+no.+23%2C+pp.+32%E2%80%9345%2C+Jul.+2013.&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "M. P.-H. Lin, V. W.-H. Hsiao, and C.-Y. Lin, \"Parasitic-aware sizing and detailed routing for binary-weighted capacitors in charge-scaling DAC,\" in *Proc. DAC*, 2014, pp. 165:1\u2013165:6.",
+    "doi": "10.1109/dac.2014.6881492",
+    "status": "resolved",
+    "title": "Parasitic-aware sizing and detailed routing for binary-weighted capacitors in charge-scaling DAC",
+    "url": "https://doi.org/10.1109/dac.2014.6881492",
+    "score": 125.99033
+  },
+  {
+    "index": 4,
+    "raw": "C. C. Liu, S. J. Chang, G. Y. Huang, and Y. Z. Lin, \"A 10-bit 50-MS/s SAR ADC with a monotonic capacitor switching procedure,\" *IEEE JSSC*, vol. 45, no. 4, pp. 731\u2013740, Apr. 2010.",
+    "doi": "10.1109/jssc.2010.2042254",
+    "status": "resolved",
+    "title": "A 10-bit 50-MS/s SAR ADC With a Monotonic Capacitor Switching Procedure",
+    "url": "https://doi.org/10.1109/jssc.2010.2042254",
+    "score": 104.40176
+  },
+  {
+    "index": 5,
+    "raw": "G. Y. Huang, S. J. Chang, C. C. Liu, and Y. Z. Lin, \"10-bit 30-MS/s SAR ADC using a switchback switching method,\" *IEEE TVLSI*, vol. 21, no. 3, pp. 584\u2013588, Mar. 2013.",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=G.+Y.+Huang%2C+S.+J.+Chang%2C+C.+C.+Liu%2C+and+Y.+Z.+Lin%2C+%2210-bit+30-MS%2Fs+SAR+ADC+using+a+switchback+switching+method%2C%22+%2AIEEE+TVLSI%2A%2C+vol.+21%2C+no.+3%2C+pp.+584%E2%80%93588%2C+Mar.+2013.&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "W. Hu, Y. T. Liu, T. Nguyen, D. C. Lie, and B. P. Ginsburg, \"An 8-bit single-ended ultra-low-power SAR ADC with a novel DAC switching method and a counter-based digital control circuitry,\" *IEEE TCAS-I*, vol. 60, no. 7, pp. 1726\u20131739, Jul. 2013.",
+    "doi": "10.1109/tcsi.2012.2230587",
+    "status": "resolved",
+    "title": "An 8-Bit Single-Ended Ultra-Low-Power SAR ADC With a Novel DAC Switching Method and a Counter-Based Digital Control Circuitry",
+    "url": "https://doi.org/10.1109/tcsi.2012.2230587",
+    "score": 134.93301
+  },
+  {
+    "index": 7,
+    "raw": "K. H. Chiang, S. J. Chang, G. Y. Huang, and Y. Z. Lin, \"A 10b 100ks/s SAR ADC with charge recycling switching method,\" in *Proc. A-SSCC*, 2014, pp. 329\u2013332.",
+    "doi": "10.1109/asscc.2014.7008927",
+    "status": "resolved",
+    "title": "A 10b 100kS/s SAR ADC with charge recycling switching method",
+    "url": "https://doi.org/10.1109/asscc.2014.7008927",
+    "score": 117.90679
+  },
+  {
+    "index": 8,
+    "raw": "D. Osipov and S. Paul, \"Two-step reset method for energy-efficient SAR ADC switching schemes,\" *Electronics Letters*, vol. 52, no. 10, pp. 816\u2013817, 2016.",
+    "doi": "10.1049/el.2016.0890",
+    "status": "resolved",
+    "title": "Two\u2010step reset method for energy\u2010efficient SAR ADC switching schemes",
+    "url": "https://doi.org/10.1049/el.2016.0890",
+    "score": 132.39973
+  },
+  {
+    "index": 9,
+    "raw": "C.-W. Lin, J.-M. Lin, Y.-C. Chiu, C.-P. Huang, and S.-J. Chang, \"Mismatch-aware common-centroid placement for arbitrary-ratio capacitor arrays considering dummy capacitors,\" *IEEE TCAD*, vol. 31, no. 12, pp. 1789\u20131802, Dec. 2012.",
+    "doi": "10.1109/tcad.2012.2204993",
+    "status": "resolved",
+    "title": "Mismatch-Aware Common-Centroid Placement for Arbitrary-Ratio Capacitor Arrays Considering Dummy Capacitors",
+    "url": "https://doi.org/10.1109/tcad.2012.2204993",
+    "score": 126.468704
+  },
+  {
+    "index": 10,
+    "raw": "Y. Li, Z. Zhang, D. Chua, and Y. Lian, \"Placement for binary-weighted capacitive array in SAR ADC using multiple weighting methods,\" *IEEE TCAD*, vol. 33, no. 9, pp. 1277\u20131287, Sep. 2014.",
+    "doi": "10.1109/tcad.2014.2323217",
+    "status": "resolved",
+    "title": "Placement for Binary-Weighted Capacitive Array in SAR ADC Using Multiple Weighting Methods",
+    "url": "https://doi.org/10.1109/tcad.2014.2323217",
+    "score": 109.607735
+  },
+  {
+    "index": 11,
+    "raw": "K.-H. Ho, H.-C. Ou, Y.-W. Chang, and H.-F. Tsao, \"Coupling-aware length-ratio-matching routing for capacitor arrays in analog integrated circuits,\" *IEEE TCAD*, vol. 34, no. 2, pp. 161\u2013172, Feb. 2015.",
+    "doi": "10.1109/tcad.2014.2379656",
+    "status": "resolved",
+    "title": "Coupling-Aware Length-Ratio-Matching Routing for Capacitor Arrays in Analog Integrated Circuits",
+    "url": "https://doi.org/10.1109/tcad.2014.2379656",
+    "score": 110.64233
+  },
+  {
+    "index": 12,
+    "raw": "C. F. T. Soares and A. Petraglia, \"Automatic placement to improve capacitance matching using a generalized common-centroid layout and spatial correlation optimization,\" *IEEE TCAD*, vol. 34, no. 10, pp. 1691\u20131695, Oct. 2015.",
+    "doi": "10.1109/tcad.2015.2419624",
+    "status": "resolved",
+    "title": "Automatic Placement to Improve Capacitance Matching Using a Generalized Common-Centroid Layout and Spatial Correlation Optimization",
+    "url": "https://doi.org/10.1109/tcad.2015.2419624",
+    "score": 115.68495
+  },
+  {
+    "index": 13,
+    "raw": "H. Habal, F. Burcea, and H. Graeb, \"Procedural capacitor placement in differential charge-scaling converters by nonlinearity analysis,\" in *Proc. DAC*, 2016, pp. 102:1\u2013102:6.",
+    "doi": "10.1145/2897937.2898073",
+    "status": "resolved",
+    "title": "Procedural capacitor placement in differential charge-scaling converters by nonlinearity analysis",
+    "url": "https://doi.org/10.1145/2897937.2898073",
+    "score": 114.1441
+  },
+  {
+    "index": 14,
+    "raw": "R. Aparicio and A. Hajimiri, \"Capacity limits and matching properties of integrated capacitors,\" *IEEE JSSC*, vol. 37, no. 3, pp. 384\u2013393, Mar. 2002.",
+    "doi": "10.1109/4.987091",
+    "status": "resolved",
+    "title": "Capacity limits and matching properties of integrated capacitors",
+    "url": "https://doi.org/10.1109/4.987091",
+    "score": 92.754684
+  },
+  {
+    "index": 15,
+    "raw": "P. J. A. Harpe, C. Zhou, Y. Bi, N. P. van der Meijs, X. Wang, K. Philips, G. Dolmans, and H. de Groot, \"A 26 uW 8 bit 10 MS/s asynchronous SAR ADC for low energy radios,\" *IEEE JSSC*, vol. 46, no. 7, pp. 1585\u20131595, Jul. 2011.",
+    "doi": "10.1109/jssc.2011.2143870",
+    "status": "resolved",
+    "title": "A 26 $\\mu$W 8 bit 10 MS/s Asynchronous SAR ADC for Low Energy Radios",
+    "url": "https://doi.org/10.1109/jssc.2011.2143870",
+    "score": 138.57108
+  }
+]

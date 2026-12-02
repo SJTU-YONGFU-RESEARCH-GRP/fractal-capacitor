@@ -1,0 +1,66 @@
+[
+  {
+    "index": 1,
+    "raw": "J. N. Burghartz, M. Soyeur, K. A. Jenkins, M. Kies, M. Dolan, K. J. Stein, J. Malinowski, and D. L. Harame, \"Integrated RF components in a SiGe bipolar technology,\" *IEEE J. Solid-State Circuits*, vol. 32, pp. 1440\u20131445, Sept. 1997.",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz%2C+M.+Soyeur%2C+K.+A.+Jenkins%2C+M.+Kies%2C+M.+Dolan%2C+K.+J.+Stein%2C+J.+Malinowski%2C+and+D.+L.+Harame%2C+%22Integrated+RF+components+in+a+SiGe+bipolar+technology%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+32%2C+pp.+1440%E2%80%931445%2C+Sept.+1997.&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "O. E. Akcasu, \"High capacitance structures in a semiconductor device,\" U.S. Patent 5 208 725, May 1993.",
+    "doi": "10.1007/978-1-4899-2415-5_15",
+    "status": "resolved",
+    "title": "Artificial Semiconductor Structures: Electronic Properties and Device Applications",
+    "url": "https://doi.org/10.1007/978-1-4899-2415-5_15",
+    "score": 32.26128
+  },
+  {
+    "index": 3,
+    "raw": "M. Bohr, \"Interconnect scaling\u2014The real limiter to high performance ULSI,\" in *Int. Electron Devices Meeting Tech. Dig.*, 1995, pp. 241\u2013244.",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Bohr%2C+%22Interconnect+scaling%E2%80%94The+real+limiter+to+high+performance+ULSI%2C%22+in+%2AInt.+Electron+Devices+Meeting+Tech.+Dig.%2A%2C+1995%2C+pp.+241%E2%80%93244.&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "M. Bohr, S. S. Ahmed, S. U. Ahmed, M. Bost, T. Ghani, J. Greason, R. Hainsey, C. Jan, P. Packan, S. Sivakumar, S. Thompson, J. Tsai, and S. Yang, \"A high performance 0.25 $\\mu$m logic technology optimized for 1.8 V operation,\" in *Int. Electron Devices Meeting Tech. Dig.*, 1996, pp. 847\u2013850.",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Bohr%2C+S.+S.+Ahmed%2C+S.+U.+Ahmed%2C+M.+Bost%2C+T.+Ghani%2C+J.+Greason%2C+R.+Hainsey%2C+C.+Jan%2C+P.+Packan%2C+S.+Sivakumar%2C+S.+Thompson%2C+J.+Tsai%2C+and+S.+Yang%2C+%22A+high+performance+0.25+%24%5Cmu%24m+logic+technology+optimized+for+1.8+V+operation%2C%22+in+%2AInt.+Electron+Devices+Meeting+Tech.+Dig.%2A%2C+1996%2C+pp.+847%E2%80%93850.&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "S. Venkatesan, A. V. Gelatos, V. Misra, B. Smith, R. Islam, J. Cope, B. Wilson, D. Tuttle, R. Cardwell, S. Anderson, M. Angyal, R. Bajaj, C. Capasso, P. Crabtree, S. Das, J. Farkas, S. Filipiak, B. Fiordalice, M. Freeman, P. V. Gilbert, M. Herrick, A. Jain, H. Kawasaki, C. King, J. Klein, T. Lii, K. Reid, T. Saaranen, C. Simpson, T. Sparks, P. Tsui, R. Venkatraman, D. Watts, E. J. Witzman, R. Woodruff, I. Yang, N. Bhat, G. Hamilton, and Y. Yu, \"A high performance 1.8 V, 0.20 $\\mu$m CMOS technology with copper metallization,\" *Int. Electron Devices Meeting Tech. Dig.*, 1997, pp. 769\u2013772.",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Venkatesan%2C+A.+V.+Gelatos%2C+V.+Misra%2C+B.+Smith%2C+R.+Islam%2C+J.+Cope%2C+B.+Wilson%2C+D.+Tuttle%2C+R.+Cardwell%2C+S.+Anderson%2C+M.+Angyal%2C+R.+Bajaj%2C+C.+Capasso%2C+P.+Crabtree%2C+S.+Das%2C+J.+Farkas%2C+S.+Filipiak%2C+B.+Fiordalice%2C+M.+Freeman%2C+P.+V.+Gilbert%2C+M.+Herrick%2C+A.+Jain%2C+H.+Kawasaki%2C+C.+King%2C+J.+Klein%2C+T.+Lii%2C+K.+Reid%2C+T.+Saaranen%2C+C.+Simpson%2C+T.+Sparks%2C+P.+Tsui%2C+R.+Venkatraman%2C+D.+Watts%2C+E.+J.+Witzman%2C+R.+Woodruff%2C+I.+Yang%2C+N.+Bhat%2C+G.+Hamilton%2C+and+Y.+Yu%2C+%22A+high+performance+1.8+V%2C+0.20+%24%5Cmu%24m+CMOS+technology+with+copper+metallization%2C%22+%2AInt.+Electron+Devices+Meeting+Tech.+Dig.%2A%2C+1997%2C+pp.+769%E2%80%93772.&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "B. B. Mandelbrot, *The Fractal Geometry of Nature*. New York: Freeman, 1983.",
+    "doi": "10.1119/1.13295",
+    "status": "resolved",
+    "title": "<i>The Fractal Geometry of Nature</i>",
+    "url": "https://doi.org/10.1119/1.13295",
+    "score": 40.610374
+  },
+  {
+    "index": 7,
+    "raw": "E. Pettenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, \"Models of lumped elements on GaAs up to 18 GHz,\" *IEEE Trans. Microwave Theory Tech.*, vol. 36, pp. 294\u2013304, Feb. 1988.",
+    "doi": "10.1109/22.3518",
+    "status": "resolved",
+    "title": "CAD models of lumped elements on GaAs up to 18 GHz",
+    "url": "https://doi.org/10.1109/22.3518",
+    "score": 138.68666
+  },
+  {
+    "index": 8,
+    "raw": "Ansoft Corp., *Maxwell 3D Parameter Extractor*, 1997.",
+    "doi": "10.12783/dteees/peem2016/5026",
+    "status": "resolved",
+    "title": "Parameter Emulation of Superconductive Motor Based on Ansoft Maxwell",
+    "url": "https://doi.org/10.12783/dteees/peem2016/5026",
+    "score": 28.264559
+  }
+]

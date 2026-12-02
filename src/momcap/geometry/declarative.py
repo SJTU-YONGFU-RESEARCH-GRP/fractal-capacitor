@@ -324,6 +324,343 @@ def _compile_routing_graph(spec: dict[str, Any], stackup: StackupConfig) -> Capa
     return layout
 
 
+def _compile_mortise_tenon(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a native-pitch 3D mortise-tenon array (Chen et al., DATE 2017).
+
+    Combines shared '-' mortise walls (multiple-tenon wall merging) with
+    recessed '+' tenon spines and per-layer native pitch fingers inside each
+    mortise cavity, isolating via pads to the shared walls and spines.
+    """
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    nx = max(1, int(spec.get("nx", 2)))
+    ny = max(1, int(spec.get("ny", 2)))
+    cell_w = float(spec.get("cell_width_um", 5.0))
+    cell_h = float(spec.get("cell_height_um", 5.0))
+    wall_w = float(spec.get("wall_width_um", 0.16))
+    spine_w = float(spec.get("spine_width_um", 0.16))
+    recess_um = float(spec.get("recess_um", 0.04))
+    add_vias = bool(spec.get("add_vias", True))
+
+    s_max = max(l.min_spacing_um for l in stackup.layers[:n_layers])
+    grid = 0.005
+    total_w = _snap(nx * cell_w + (nx + 1) * wall_w, grid)
+    total_h = _snap(ny * cell_h + (ny + 1) * wall_w, grid)
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_mortise_tenon_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "mortise_tenon")), "ir_mode": "mortise_tenon"},
+    )
+
+    top_bar_y0 = _snap(total_h + s_max + 0.01, grid)
+    top_bar_y1 = _snap(top_bar_y0 + wall_w, grid)
+    bot_bar_y1 = 0.0
+    bot_bar_y0 = _snap(-wall_w, grid)
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        pitch = _snap(w + s, grid)
+
+        layout.add_rect(l_idx, 0.0, bot_bar_y0, total_w, bot_bar_y1, "-")
+        for col in range(nx + 1):
+            wx0 = _snap(col * (cell_w + wall_w), grid)
+            wx1 = _snap(wx0 + wall_w, grid)
+            layout.add_rect(l_idx, wx0, 0.0, wx1, total_h, "-")
+
+        layout.add_rect(l_idx, 0.0, top_bar_y0, total_w, top_bar_y1, "+")
+
+        for col in range(nx):
+            cav_x0 = _snap(col * (cell_w + wall_w) + wall_w, grid)
+            cav_x1 = _snap(cav_x0 + cell_w, grid)
+            cx = _snap(0.5 * (cav_x0 + cav_x1), grid)
+            sx0 = _snap(cx - 0.5 * spine_w, grid)
+            sx1 = _snap(cx + 0.5 * spine_w, grid)
+            spine_y0 = _snap(s_max + recess_um, grid)
+            layout.add_rect(l_idx, sx0, spine_y0, sx1, top_bar_y0 + 1e-5, "+")
+
+            y = _snap(s_max + recess_um + 0.035, grid)
+            idx = 0
+            while y + 0.5 * w <= total_h - s_max - 0.01:
+                fy0 = _snap(y - 0.5 * w, grid)
+                fy1 = _snap(fy0 + w, grid)
+                term: Terminal = "+" if ((idx + l_idx) % 2 == 0) else "-"
+                if term == "+":
+                    lx0 = _snap(cav_x0 + s + 0.005, grid)
+                    rx1 = _snap(cav_x1 - s - 0.005, grid)
+                    if lx0 < sx0:
+                        layout.add_rect(l_idx, lx0, fy0, sx0 + 1e-5, fy1, "+")
+                    if sx1 < rx1:
+                        layout.add_rect(l_idx, sx1 - 1e-5, fy0, rx1, fy1, "+")
+                else:
+                    lx1 = _snap(sx0 - s - 0.005, grid)
+                    rx0 = _snap(sx1 + s + 0.005, grid)
+                    if cav_x0 < lx1:
+                        layout.add_rect(l_idx, cav_x0 - 1e-5, fy0, lx1, fy1, "-")
+                    if rx0 < cav_x1:
+                        layout.add_rect(l_idx, rx0, fy0, cav_x1 + 1e-5, fy1, "-")
+                y = _snap(y + pitch, grid)
+                idx += 1
+
+    if add_vias and n_layers > 1:
+        for l_idx in range(n_layers - 1):
+            v_rule = stackup.via_between(l_idx)
+            if v_rule is None:
+                continue
+            step = _snap(v_rule.size_um + v_rule.min_spacing_um + 0.02, grid)
+            vy = _snap(0.15, grid)
+            while vy <= total_h - 0.15:
+                for col in range(nx + 1):
+                    wx = _snap(col * (cell_w + wall_w) + 0.5 * wall_w, grid)
+                    layout.add_via(l_idx, wx, vy, v_rule.size_um, "-")
+                for col in range(nx):
+                    cav_x0 = _snap(col * (cell_w + wall_w) + wall_w, grid)
+                    cx = _snap(cav_x0 + 0.5 * cell_w, grid)
+                    if vy >= s_max + recess_um + 0.1:
+                        layout.add_via(l_idx, cx, vy, v_rule.size_um, "+")
+                vy = _snap(vy + step, grid)
+            vx = _snap(0.15, grid)
+            while vx <= total_w - 0.15:
+                layout.add_via(l_idx, vx, _snap(0.5 * (top_bar_y0 + top_bar_y1), grid), v_rule.size_um, "+")
+                layout.add_via(l_idx, vx, _snap(0.5 * (bot_bar_y0 + bot_bar_y1), grid), v_rule.size_um, "-")
+                vx = _snap(vx + step, grid)
+
+    layout.ports = [
+        Port(name="P_plus", terminal="+", layer_idx=0, x=0.5 * total_w, y=0.5 * (top_bar_y0 + top_bar_y1)),
+        Port(name="P_minus", terminal="-", layer_idx=0, x=0.5 * total_w, y=0.5 * (bot_bar_y0 + bot_bar_y1)),
+    ]
+    return layout
+
+
+def _compile_tiled_spiral(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a parallel-tiled native-pitch C4 quad-spiral array (Huang et al., ISCAS 2021).
+
+    Tiles (gx x gy) compact 4-arm native-pitch spirals with shared '-' guard
+    rings on M1-M2 and an M3 '+' bridge busbar connecting all '+' center hubs,
+    lowering series resistance R_s while preserving native-pitch density.
+    """
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    gx = max(1, int(spec.get("gx", 2)))
+    gy = max(1, int(spec.get("gy", 2)))
+    cell_um = float(spec.get("cell_size_um", 5.0))
+    ring_w = float(spec.get("ring_width_um", 0.14))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_tiled_spiral_{gx}x{gy}_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "tiled_spiral")), "ir_mode": "tiled_spiral"},
+    )
+
+    half = _snap(0.5 * cell_um, grid)
+    step_c = _snap(cell_um + ring_w, grid)
+    r_max = _snap(half - 0.18, grid)
+    r_min = 0.45
+
+    def _add_seg(l_idx: int, x0: float, y0: float, x1: float, y1: float, w: float, term: Terminal) -> None:
+        rx0 = _snap(min(x0, x1) - 0.5 * w, grid)
+        ry0 = _snap(min(y0, y1) - 0.5 * w, grid)
+        rx1 = _snap(max(x0, x1) + 0.5 * w, grid)
+        ry1 = _snap(max(y0, y1) + 0.5 * w, grid)
+        layout.add_rect(l_idx, rx0, ry0, rx1, ry1, term)
+
+    def _rot90(pts: list[tuple[float, float]], times: int) -> list[tuple[float, float]]:
+        out = list(pts)
+        for _ in range(times):
+            out = [(py, -px) for (px, py) in out]
+        return out
+
+    max_x = _snap(gx * step_c, grid)
+    max_y = _snap(gy * step_c, grid)
+    ring_layers = [0, 1] if (n_layers >= 3 and (gx > 1 or gy > 1)) else list(range(n_layers))
+    for l_idx in ring_layers:
+        for ix in range(gx + 1):
+            rx = _snap(ix * step_c, grid)
+            _add_seg(l_idx, rx, 0.0, rx, max_y, ring_w, "-")
+        for iy in range(gy + 1):
+            ry = _snap(iy * step_c, grid)
+            _add_seg(l_idx, 0.0, ry, max_x, ry, ring_w, "-")
+
+    if n_layers >= 3 and (gx > 1 or gy > 1):
+        _add_seg(2, 0.0, 0.0, 0.0, max_y, ring_w, "-")
+        _add_seg(2, max_x, 0.0, max_x, max_y, ring_w, "-")
+        _add_seg(2, 0.0, 0.0, max_x, 0.0, ring_w, "-")
+        top_plus_y = _snap(max_y + ring_w + 0.10, grid)
+        _add_seg(2, step_c * 0.5, top_plus_y, max_x - step_c * 0.5, top_plus_y, ring_w, "+")
+
+    for ix in range(gx):
+        for iy in range(gy):
+            cx = _snap((ix + 0.5) * step_c, grid)
+            cy = _snap((iy + 0.5) * step_c, grid)
+            if n_layers >= 3 and (gx > 1 or gy > 1):
+                top_plus_y = _snap(max_y + ring_w + 0.10, grid)
+                _add_seg(2, cx, cy, cx, top_plus_y, ring_w, "+")
+
+            for l_idx in range(n_layers):
+                if n_layers >= 3 and (gx > 1 or gy > 1) and l_idx == 2:
+                    continue
+                layer = stackup.layers[l_idx]
+                w = layer.min_width_um
+                s = layer.min_spacing_um
+                p = _snap(w + s, grid)
+                term_a: Terminal = "+" if (l_idx % 2 == 0) else "-"
+                term_b: Terminal = "-" if (l_idx % 2 == 0) else "+"
+
+                arm0: list[tuple[float, float]] = [(-r_max, r_max)]
+                cur_x, cur_y = -r_max, r_max
+                k = 0
+                while True:
+                    inset_next = (k + 1) * p
+                    if r_max - inset_next < r_min:
+                        break
+                    side = k % 4
+                    val = _snap(r_max - inset_next, grid)
+                    if side == 0:
+                        cur_x = val
+                    elif side == 1:
+                        cur_y = -val
+                    elif side == 2:
+                        cur_x = -val
+                    else:
+                        cur_y = val
+                    arm0.append((_snap(cur_x, grid), _snap(cur_y, grid)))
+                    k += 1
+
+                for arm in range(4):
+                    term = term_a if (arm % 2 == 0) else term_b
+                    rpts = _rot90(arm0, arm)
+                    for m in range(len(rpts) - 1):
+                        _add_seg(l_idx, cx + rpts[m][0], cy + rpts[m][1], cx + rpts[m + 1][0], cy + rpts[m + 1][1], w, term)
+
+                ex, ey = arm0[-1]
+                if l_idx % 2 == 0:
+                    for seg in ([(ex, ey), (0.0, ey)], [(0.0, ey), (0.0, -ey)], [(0.0, -ey), (-ex, -ey)]):
+                        _add_seg(l_idx, cx + seg[0][0], cy + seg[0][1], cx + seg[1][0], cy + seg[1][1], w, "+")
+                else:
+                    for seg in ([(ey, -ex), (ey, 0.0)], [(ey, 0.0), (-ey, 0.0)], [(-ey, 0.0), (-ey, ex)]):
+                        _add_seg(l_idx, cx + seg[0][0], cy + seg[0][1], cx + seg[1][0], cy + seg[1][1], w, "+")
+                _add_seg(l_idx, cx - 0.06, cy, cx + 0.06, cy, 0.14, "+")
+
+                if l_idx in ring_layers:
+                    if l_idx % 2 == 0:
+                        _add_seg(l_idx, cx + r_max, cy + r_max, cx + half, cy + r_max, w, "-")
+                        _add_seg(l_idx, cx + half, cy + r_max, cx + half, cy + half, w, "-")
+                        _add_seg(l_idx, cx - r_max, cy - r_max, cx - half, cy - r_max, w, "-")
+                        _add_seg(l_idx, cx - half, cy - r_max, cx - half, cy - half, w, "-")
+                    else:
+                        _add_seg(l_idx, cx - r_max, cy + r_max, cx - half, cy + r_max, w, "-")
+                        _add_seg(l_idx, cx - half, cy + r_max, cx - half, cy + half, w, "-")
+                        _add_seg(l_idx, cx + r_max, cy - r_max, cx + half, cy - r_max, w, "-")
+                        _add_seg(l_idx, cx + half, cy - r_max, cx + half, cy - half, w, "-")
+
+            if add_vias and n_layers >= 2:
+                for vl in range(n_layers - 1):
+                    vr = stackup.via_between(vl)
+                    if vr is not None:
+                        layout.add_via(vl, cx, cy, vr.size_um, "+")
+
+    if add_vias and n_layers >= 2:
+        vr0 = stackup.via_between(0)
+        if vr0 is not None:
+            step_v = _snap(vr0.size_um + vr0.min_spacing_um + 0.03, grid)
+            for ix in range(gx + 1):
+                rx = _snap(ix * step_c, grid)
+                vy = 0.2
+                while vy <= max_y - 0.2:
+                    layout.add_via(0, rx, _snap(vy, grid), vr0.size_um, "-")
+                    vy += step_v
+
+    port_plus_y = _snap(max_y + ring_w + 0.10, grid) if (n_layers >= 3 and (gx > 1 or gy > 1)) else _snap(0.5 * step_c, grid)
+    port_plus_l = 2 if (n_layers >= 3 and (gx > 1 or gy > 1)) else 0
+    layout.ports = [
+        Port(name="P_plus", terminal="+", layer_idx=port_plus_l, x=_snap(0.5 * step_c, grid), y=port_plus_y),
+        Port(name="P_minus", terminal="-", layer_idx=0, x=0.0, y=_snap(0.5 * max_y, grid)),
+    ]
+    return layout
+
+
+def _compile_chord_fractal(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a fixed-boundary inner-chord fractal capacitor (Chien & Hsu, TED 2016).
+
+    Confines geometric growth strictly inside a fixed L x L rectangle using
+    per-layer native pitch and multi-layer via-strapped perimeter spines to
+    eliminate the high series resistance of single-layer minimum-width traces.
+    """
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 10.0))
+    rail_w = float(spec.get("rail_width_um", 0.20))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_chord_fractal_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "chord_fractal")), "ir_mode": "chord_fractal"},
+    )
+
+    s_max = max(l.min_spacing_um for l in stackup.layers[:n_layers])
+    core_w = _snap(size_um - 2.0 * rail_w - 2.0 * s_max, grid)
+    core_h = _snap(size_um - 2.0 * rail_w - 2.0 * s_max, grid)
+    left_x0 = _snap(-rail_w - s_max, grid)
+    right_x0 = _snap(core_w + s_max, grid)
+    bot_y0 = _snap(-rail_w - s_max, grid)
+    top_y0 = _snap(core_h + s_max, grid)
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        p = _snap(w + s, grid)
+
+        layout.add_rect(l_idx, left_x0, 0.0, left_x0 + rail_w, top_y0 + rail_w, "+")
+        layout.add_rect(l_idx, left_x0, top_y0, core_w - s_max, top_y0 + rail_w, "+")
+        layout.add_rect(l_idx, right_x0, bot_y0, right_x0 + rail_w, core_h, "-")
+        layout.add_rect(l_idx, s_max, bot_y0, right_x0 + rail_w, bot_y0 + rail_w, "-")
+
+        n_steps = int(min(core_w, core_h) // p)
+        for k in range(n_steps):
+            offset = _snap(k * p, grid)
+            term: Terminal = "+" if ((k + l_idx) % 2 == 0) else "-"
+            if term == "+":
+                hx0 = _snap(offset, grid)
+                hy1 = _snap(core_h - offset, grid)
+                hy0 = _snap(hy1 - w, grid)
+                vx1 = _snap(offset + w, grid)
+                if hx0 < core_w - offset - s - w:
+                    layout.add_rect(l_idx, left_x0 + rail_w, hy0, _snap(core_w - offset - s - 0.005, grid), hy1, "+")
+                if hy0 > offset + s + w:
+                    layout.add_rect(l_idx, hx0, _snap(offset + s + 0.005, grid), vx1, top_y0, "+")
+            else:
+                hy0 = _snap(offset, grid)
+                hy1 = _snap(hy0 + w, grid)
+                vx1 = _snap(core_w - offset, grid)
+                vx0 = _snap(vx1 - w, grid)
+                if offset + s + w < vx1:
+                    layout.add_rect(l_idx, _snap(offset + s + 0.005, grid), hy0, right_x0, hy1, "-")
+                if hy1 < core_h - offset - s - w:
+                    layout.add_rect(l_idx, vx0, bot_y0 + rail_w, vx1, _snap(core_h - offset - s - 0.005, grid), "-")
+
+    if add_vias and n_layers > 1:
+        for l_idx in range(n_layers - 1):
+            vr = stackup.via_between(l_idx)
+            if vr is None:
+                continue
+            step_v = _snap(vr.size_um + vr.min_spacing_um + 0.02, grid)
+            pos = 0.2
+            while pos <= core_h - 0.2:
+                layout.add_via(l_idx, _snap(left_x0 + 0.5 * rail_w, grid), _snap(pos, grid), vr.size_um, "+")
+                layout.add_via(l_idx, _snap(right_x0 + 0.5 * rail_w, grid), _snap(pos, grid), vr.size_um, "-")
+                pos += step_v
+
+    layout.ports = [
+        Port(name="P_plus", terminal="+", layer_idx=0, x=_snap(left_x0 + 0.5 * rail_w, grid), y=_snap(0.5 * core_h, grid)),
+        Port(name="P_minus", terminal="-", layer_idx=0, x=_snap(right_x0 + 0.5 * rail_w, grid), y=_snap(0.5 * core_h, grid)),
+    ]
+    return layout
+
+
 def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupConfig) -> CapacitorLayout:
     """Compile a declarative topology spec (dict or JSON path) into ``CapacitorLayout``."""
     if isinstance(spec, (str, Path)):
@@ -338,4 +675,10 @@ def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupCon
         return _compile_lsystem(spec_dict, stackup)
     if mode == "routing_graph":
         return _compile_routing_graph(spec_dict, stackup)
+    if mode == "mortise_tenon":
+        return _compile_mortise_tenon(spec_dict, stackup)
+    if mode == "tiled_spiral":
+        return _compile_tiled_spiral(spec_dict, stackup)
+    if mode == "chord_fractal":
+        return _compile_chord_fractal(spec_dict, stackup)
     raise ValueError(f"Unsupported declarative topology mode: {mode!r}")
