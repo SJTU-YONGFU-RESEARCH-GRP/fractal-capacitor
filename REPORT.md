@@ -44,6 +44,7 @@
   - [3L `decl_field_mst_zinv_3L` (20×20 µm)](#3l-decl_field_mst_zinv_3l-2020-µm)
   - [3L `decl_multigrid_mst_3L` (20×20 µm)](#3l-decl_multigrid_mst_3l-2020-µm)
   - [3L `decl_moire_5col_3L` (20×20 µm)](#3l-decl_moire_5col_3l-2020-µm)
+  - [3L `decl_moire_8col_3L` (20×20 µm)](#3l-decl_moire_8col_3l-2020-µm)
 
 ---
 
@@ -365,3 +366,8 @@ Declarative-IR (`multigrid_mst`, `gx=3`, `z_invert_odd=true`) parallel-fed 3-col
 Declarative-IR (`multigrid_mst`, `gx=5`, `z_invert_odd=true`) 5-column parallel-fed twisted Moiré-interference MST (`moire`, `vortex`, `dipole`) with via-strapped internal (`-`, `+`) busbar spines; achieves `1.883 fF/µm²` (`0.628 fF/µm²/L`, +12.0% over `fingers_alternating`) and pushes `Q@5GHz` to `2559.4` (`hv_gain = 0.003795`).
 
 ![3L `decl_moire_5col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_moire_5col_3L_20um.png)
+
+### 3L `decl_moire_8col_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=6` capped, `z_invert_odd=true`) 6-column parallel-fed twisted Moiré-interference MST (`moire`, `vortex`, `dipole`) with via-strapped internal (`-`, `+`) busbar spines; pushes `Q@5GHz` to `2939.1` at `1.679 fF/µm²` (`0.560 fF/µm²/L`, `hv_gain = 0.000698`).
+
+![3L `decl_moire_8col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_moire_8col_3L_20um.png)
