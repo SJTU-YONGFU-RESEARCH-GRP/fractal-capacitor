@@ -32,7 +32,7 @@ from momcap.geometry.fractals import (
 )
 from momcap.geometry.voxel_search import generate_voxel_mom
 from momcap.optimize import optimize_voxel_sa
-from momcap.render_gds import is_klayout_available, render_gds_to_image
+from momcap.render_gds import is_klayout_available, render_gds_4panel, render_gds_to_image
 from momcap.solvers.devicecad_backend import DeviceCADConfig, run_devicecad
 from momcap.solvers.openems_backend import OpenEMSConfig, run_openems
 from momcap.stackup import get_stackup_preset
@@ -229,7 +229,8 @@ def main() -> None:
     print(f"GDSII: {gds_path}")
     if is_klayout_available():
         png_path = render_gds_to_image(gds_path, out_dir / f"{layout.name}.png", stackup=stk)
-        print(f"Rendered PNG: {png_path}")
+        png_4p = render_gds_4panel(gds_path, out_dir / f"{layout.name}_4panel.png", stackup=stk)
+        print(f"Rendered PNG: {png_path} | 4-Panel: {png_4p}")
 
     oems = run_openems(layout, stk, out_dir / "openems", cfg=OpenEMSConfig(), dry_run=args.dry_run)
     dcad = run_devicecad(

@@ -122,3 +122,19 @@ def test_ablation_smoke(tmp_path: Path) -> None:
     assert len(traces) == 3
     assert (tmp_path / "ablation" / "ablation_comparison.json").exists()
     assert (tmp_path / "ablation" / "plots" / "ablation_hv_diversity.svg").exists()
+
+
+def test_algorithmic_ir_modes_drc() -> None:
+    stk = get_stackup_preset("freepdk45_m1_m3", num_layers=3)
+    specs = [
+        {"name": "t_rp", "mode": "recursive_partition", "num_layers": 3, "size_um": 6.0, "max_depth": 2},
+        {"name": "t_cl", "mode": "coupled_lsystem", "num_layers": 3, "size_um": 6.0, "auto_order": True},
+        {"name": "t_fm", "mode": "field_mst", "num_layers": 3, "size_um": 6.0, "field_modes": ["vortex", "dipole", "harmonic"]},
+    ]
+    for sp in specs:
+        layout = compile_topology_spec(sp, stk)
+        drc = check_drc(layout, stk)
+        assert drc.passed, f"{sp['name']}: {drc.summary()}"
+        assert drc.plus_components == 1 and drc.minus_components == 1
+        res = evaluate_surrogate(layout, stk)
+        assert res.density_per_layer_ff_per_um2 > 0.35

@@ -23,6 +23,9 @@ Use this skill when exploring or creating 1–3 layer Metal-Oxide-Metal (MOM) ca
 > 4. **Unit-Cell Tiling + Symmetry Groups** (`mode: "unit_cell_tiling"` with `d4`, `c4`, `c2`, `mirror_x`/`y`): checkerboards, woven lattices, crosses, and isotropic meshes.
 > 5. **L-System Grammars** (`mode: "lsystem"` with custom `axiom` + `rules`): space-filling and branching fractals.
 > 6. **Manhattan Routing Graphs** (`mode: "routing_graph"`): custom native-pitch spirals, coils, and 3D via-stitched trees.
+> 7. **Hierarchical BSP / Quadtree Partitioning** (`mode: "recursive_partition"`): golden-ratio/adaptive splits with tapered spines and heterogeneous leaf fills (`comb_h`, `comb_v`, `chord`, `cross_weave`).
+> 8. **Coupled Dual-Net L-Systems** (`mode: "coupled_lsystem"`): full-chip `auto_order` L-system `+` fractal paired with its guaranteed-connected planar-dual `-` counter-electrode at native pitch.
+> 9. **Potential-Field Equipotential MST** (`mode: "field_mst"`): `vortex`, `dipole`, `harmonic`, and `radial` equipotential Prim's MST `+` trees paired with planar-dual `-` trees.
 >
 > **Acceptance Gate (`--require-pareto-or-novel`)**: A new candidate is accepted into the cumulative database **only** if it:
 > - passes DRC/3D connectivity (`plus_components == 1`, `minus_components == 1`), **AND**

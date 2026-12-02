@@ -1,0 +1,10 @@
+{
+  "name": "decl_geodesic_forest_3L",
+  "mode": "geodesic_forest",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "root_stride": 2,
+  "add_vias": true,
+  "seed": 42
+}

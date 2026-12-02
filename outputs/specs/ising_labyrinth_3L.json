@@ -1,0 +1,11 @@
+{
+  "name": "decl_ising_labyrinth_3L",
+  "mode": "ising_labyrinth",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "z_invert_odd": true,
+  "sweeps": 4,
+  "add_vias": true,
+  "seed": 42
+}

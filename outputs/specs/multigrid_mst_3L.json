@@ -1,0 +1,12 @@
+{
+  "name": "decl_multigrid_mst_3L",
+  "mode": "multigrid_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "gx": 3,
+  "z_invert_odd": true,
+  "field_modes": ["vortex", "dipole", "harmonic"],
+  "add_vias": true,
+  "seed": 42
+}

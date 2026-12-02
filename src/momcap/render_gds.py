@@ -28,11 +28,16 @@ def is_klayout_available(klayout_cmd: str = "klayout") -> bool:
     return shutil.which(klayout_cmd) is not None
 
 
-def write_klayout_lyp(stackup: StackupConfig, lyp_path: str | Path) -> Path:
+def write_klayout_lyp(
+    stackup: StackupConfig,
+    lyp_path: str | Path,
+    visible_layers: set[tuple[int, int]] | None = None,
+) -> Path:
     """Write a KLayout `.lyp` layer-properties XML file matching `stackup` GDS layers."""
     entries: list[str] = []
     for idx, layer in enumerate(stackup.layers):
         fill_c, frame_c, dither = _METAL_PALETTE[idx % len(_METAL_PALETTE)]
+        vis = "true" if (visible_layers is None or (layer.gds_layer, layer.gds_datatype) in visible_layers) else "false"
         entries.append(
             f"""  <properties>
     <frame-color>{frame_c}</frame-color>
@@ -42,7 +47,7 @@ def write_klayout_lyp(stackup: StackupConfig, lyp_path: str | Path) -> Path:
     <dither-pattern>I{dither}</dither-pattern>
     <line-style/>
     <valid>true</valid>
-    <visible>true</visible>
+    <visible>{vis}</visible>
     <transparent>false</transparent>
     <width>1</width>
     <marked>false</marked>
@@ -55,6 +60,7 @@ def write_klayout_lyp(stackup: StackupConfig, lyp_path: str | Path) -> Path:
 
     for via in stackup.vias:
         fill_c, frame_c, dither = _VIA_COLOR
+        vis = "true" if (visible_layers is None or (via.gds_layer, via.gds_datatype) in visible_layers) else "false"
         entries.append(
             f"""  <properties>
     <frame-color>{frame_c}</frame-color>
@@ -64,7 +70,7 @@ def write_klayout_lyp(stackup: StackupConfig, lyp_path: str | Path) -> Path:
     <dither-pattern>I{dither}</dither-pattern>
     <line-style/>
     <valid>true</valid>
-    <visible>true</visible>
+    <visible>{vis}</visible>
     <transparent>false</transparent>
     <width>1</width>
     <marked>false</marked>
@@ -109,6 +115,7 @@ def render_gds_to_image(
     height: int = 900,
     white_background: bool = True,
     klayout_cmd: str = "klayout",
+    visible_layers: set[tuple[int, int]] | None = None,
 ) -> Path:
     """Render a GDSII file to a PNG image using headless KLayout."""
     if not is_klayout_available(klayout_cmd):
@@ -128,7 +135,7 @@ def render_gds_to_image(
 
         lyp_arg = ""
         if stackup is not None:
-            lyp_path = write_klayout_lyp(stackup, tmp / "stackup.lyp")
+            lyp_path = write_klayout_lyp(stackup, tmp / "stackup.lyp", visible_layers=visible_layers)
             lyp_arg = str(lyp_path)
 
         env = os.environ.copy()
@@ -178,3 +185,83 @@ def render_layout_to_image(
             height=height,
             white_background=white_background,
         )
+
+
+def render_gds_4panel(
+    gds_path: str | Path,
+    out_png: str | Path,
+    stackup: StackupConfig,
+    panel_size: int = 800,
+    white_background: bool = True,
+    klayout_cmd: str = "klayout",
+) -> Path:
+    """Render a 2x2 composite PNG: Combined (all layers+vias) and per-layer+via views."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    layers = stackup.layers
+    vias = stackup.vias
+
+    def _lpair(idx: int) -> tuple[int, int]:
+        return (layers[idx].gds_layer, layers[idx].gds_datatype)
+
+    def _vpair(idx: int) -> tuple[int, int]:
+        return (vias[idx].gds_layer, vias[idx].gds_datatype)
+
+    panels: list[tuple[str, set[tuple[int, int]] | None]] = [
+        ("Combined (All Layers + Vias)", None),
+    ]
+    if len(layers) >= 1:
+        vis1 = {_lpair(0)} | ({_vpair(0)} if len(vias) >= 1 else set())
+        lbl1 = f"{layers[0].name} + {vias[0].name}" if len(vias) >= 1 else layers[0].name
+        panels.append((lbl1, vis1))
+    if len(layers) >= 2:
+        vis2 = {_lpair(1)} | ({_vpair(1)} if len(vias) >= 2 else set())
+        lbl2 = f"{layers[1].name} + {vias[1].name}" if len(vias) >= 2 else layers[1].name
+        panels.append((lbl2, vis2))
+    else:
+        panels.append((layers[0].name, {_lpair(0)}))
+    if len(layers) >= 3:
+        panels.append((layers[2].name, {_lpair(2)}))
+    else:
+        idx_last = len(layers) - 1
+        panels.append((layers[idx_last].name, {_lpair(idx_last)}))
+
+    out = Path(out_png).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    header_h = 44
+    pad = 16
+    canvas_w = 2 * panel_size + 3 * pad
+    canvas_h = 2 * (panel_size + header_h) + 3 * pad
+    bg = (255, 255, 255) if white_background else (20, 20, 20)
+    fg = (20, 20, 20) if white_background else (240, 240, 240)
+    canvas = Image.new("RGB", (canvas_w, canvas_h), bg)
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf", 24)
+    except OSError:
+        font = ImageFont.load_default()
+
+    with tempfile.TemporaryDirectory(prefix="momcap_4panel_") as tmpdir:
+        tmp = Path(tmpdir)
+        for idx, (title, vis) in enumerate(panels):
+            sub_png = render_gds_to_image(
+                gds_path=gds_path,
+                out_png=tmp / f"panel_{idx}.png",
+                stackup=stackup,
+                width=panel_size,
+                height=panel_size,
+                white_background=white_background,
+                klayout_cmd=klayout_cmd,
+                visible_layers=vis,
+            )
+            col = idx % 2
+            row = idx // 2
+            x0 = pad + col * (panel_size + pad)
+            y0 = pad + row * (panel_size + header_h + pad)
+            draw.text((x0 + 8, y0 + 8), title, fill=fg, font=font)
+            with Image.open(sub_png) as im:
+                canvas.paste(im.convert("RGB"), (x0, y0 + header_h))
+            draw.rectangle([x0, y0 + header_h, x0 + panel_size - 1, y0 + header_h + panel_size - 1], outline=(200, 200, 200), width=2)
+
+    canvas.save(out)
+    return out

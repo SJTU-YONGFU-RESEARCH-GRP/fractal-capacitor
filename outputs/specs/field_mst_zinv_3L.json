@@ -1,0 +1,11 @@
+{
+  "name": "decl_field_mst_zinv_3L",
+  "mode": "field_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "field_modes": ["vortex", "dipole", "harmonic"],
+  "z_invert_odd": true,
+  "add_vias": true,
+  "seed": 42
+}

@@ -925,10 +925,13 @@ def _emit_primal_dual_trees(
     nx: int,
     ny: int,
     origin: float,
+    invert: bool = False,
     grid: float = 0.005,
 ) -> None:
-    """Emit a primal '+' spanning tree and its guaranteed-connected planar dual '-' tree."""
+    """Emit a primal tree and its guaranteed-connected planar dual counter-electrode."""
     p = _snap(w + s, grid)
+    p_term: Terminal = "-" if invert else "+"
+    d_term: Terminal = "+" if invert else "-"
 
     def px(i: int) -> float:
         return _snap(origin + (2 * i + 1) * p, grid)
@@ -942,17 +945,24 @@ def _emit_primal_dual_trees(
     def dy(j: int) -> float:
         return _snap(origin + 2 * j * p, grid)
 
-    # Emit primal '+' tree edges
+    # Emit primal tree edges
     for (i0, j0), (i1, j1) in primal_edges:
         x0, y0 = px(i0), py(j0)
         x1, y1 = px(i1), py(j1)
-        layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, "+")
+        layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, p_term)
 
-    # Single '+' root bridge at top-left (0, ny-1) to left '+' L-rail
-    rx, ry = px(0), py(ny - 1)
-    layout.add_rect(l_idx, _snap(-s_max, grid), ry - 0.5 * w, rx + 0.5 * w, ry + 0.5 * w, "+")
+    if not invert:
+        rx, ry = px(0), py(ny - 1)
+        layout.add_rect(l_idx, _snap(-s_max, grid), ry - 0.5 * w, rx + 0.5 * w, ry + 0.5 * w, "+")
+        omit_dual = (0, ny)
+        dual_root = (nx, 0)
+    else:
+        rx, ry = px(nx - 1), py(0)
+        layout.add_rect(l_idx, rx - 0.5 * w, ry - 0.5 * w, _snap(core_w + s_max, grid), ry + 0.5 * w, "-")
+        omit_dual = (nx, 0)
+        dual_root = (0, ny)
 
-    # Build planar dual '-' graph on (nx+1) x (ny+1) omitting top-left (0, ny)
+    # Build planar dual graph on (nx+1) x (ny+1) omitting the corner where primal exits
     dual_adj: dict[tuple[int, int], list[tuple[int, int]]] = {}
 
     def _add_dual(u: tuple[int, int], v: tuple[int, int]) -> None:
@@ -962,42 +972,40 @@ def _emit_primal_dual_trees(
     def _has_primal(a: tuple[int, int], b: tuple[int, int]) -> bool:
         return (a, b) in primal_edges or (b, a) in primal_edges
 
-    # Horizontal dual edges (i, j) -- (i+1, j) cross primal vertical (i, j-1) -- (i, j)
     for i in range(nx):
         for j in range(ny + 1):
-            if (i, j) == (0, ny):
+            if (i, j) == omit_dual or (i + 1, j) == omit_dual:
                 continue
             if 0 < j < ny and _has_primal((i, j - 1), (i, j)):
                 continue
             _add_dual((i, j), (i + 1, j))
 
-    # Vertical dual edges (i, j) -- (i, j+1) cross primal horizontal (i-1, j) -- (i, j)
     for i in range(nx + 1):
         for j in range(ny):
-            if (i, j + 1) == (0, ny):
+            if (i, j) == omit_dual or (i, j + 1) == omit_dual:
                 continue
             if 0 < i < nx and _has_primal((i - 1, j), (i, j)):
                 continue
             _add_dual((i, j), (i, j + 1))
 
-    # BFS from bottom-right (nx, 0) so every emitted '-' segment is 100% connected to '-' L-rail
-    root = (nx, 0)
-    visited = {root}
-    q = deque([root])
+    visited = {dual_root}
+    q = deque([dual_root])
     while q:
         u = q.popleft()
         for v in dual_adj.get(u, []):
             x0, y0 = dx(u[0]), dy(u[1])
             x1, y1 = dx(v[0]), dy(v[1])
             if u < v:
-                layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, "-")
+                layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, d_term)
             if v not in visited:
                 visited.add(v)
                 q.append(v)
 
-    # Connect '-' root (nx, 0) to right '-' L-rail
-    bx, by = dx(nx), dy(0)
-    layout.add_rect(l_idx, bx - 0.5 * w, by - 0.5 * w, _snap(core_w + s_max, grid), by + 0.5 * w, "-")
+    bx, by = dx(dual_root[0]), dy(dual_root[1])
+    if not invert:
+        layout.add_rect(l_idx, bx - 0.5 * w, by - 0.5 * w, _snap(core_w + s_max, grid), by + 0.5 * w, "-")
+    else:
+        layout.add_rect(l_idx, _snap(-s_max, grid), by - 0.5 * w, bx + 0.5 * w, by + 0.5 * w, "+")
 
 
 def _compile_coupled_lsystem(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
@@ -1150,7 +1158,342 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
                 if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
                     heapq.heappush(pq, (_edge_weight(v, (wx, wy)), v, (wx, wy)))
 
-        _emit_primal_dual_trees(layout, l_idx, w, s, core_w, core_h, s_max, primal_edges, nx, ny, origin, grid=grid)
+        _emit_primal_dual_trees(
+            layout, l_idx, w, s, core_w, core_h, s_max, primal_edges, nx, ny, origin,
+            invert=bool(spec.get("z_invert_odd", False)) and (l_idx % 2 == 1),
+            grid=grid,
+        )
+
+    return layout
+
+
+def _compile_ising_labyrinth(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a 2D Ising-annealed domain labyrinth MST with optional odd-layer polarity inversion."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    z_invert_odd = bool(spec.get("z_invert_odd", True))
+    sweeps = max(1, min(12, int(spec.get("sweeps", 4))))
+    seed = int(spec.get("seed", 42))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+    rng = random.Random(seed)
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_ising_labyrinth_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "ising_labyrinth")), "ir_mode": "ising_labyrinth"},
+    )
+    core_w, core_h, _, _, _, _, _, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        p = _snap(w + s, grid)
+        origin = p
+        nx = max(2, int((core_w - 2.0 * origin) // (2.0 * p)))
+        ny = max(2, int((core_h - 2.0 * origin) // (2.0 * p)))
+
+        # Spin-domain coarsening (Ising anti-ferromagnetic short-range + ferromagnetic medium-range)
+        spins = [[1 if rng.random() < 0.5 else -1 for _ in range(ny)] for _ in range(nx)]
+        for _ in range(sweeps):
+            for i in range(nx):
+                for j in range(ny):
+                    s_near = sum(spins[i + ox][j + oy] for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                                 if 0 <= i + ox < nx and 0 <= j + oy < ny)
+                    s_far = sum(spins[i + ox][j + oy] for ox, oy in ((2, 0), (-2, 0), (0, 2), (0, -2))
+                                if 0 <= i + ox < nx and 0 <= j + oy < ny)
+                    # Competing interactions create Turing/Ising labyrinth stripes
+                    spins[i][j] = 1 if (s_near - 0.6 * s_far) >= 0 else -1
+
+        def _w_ising(u: tuple[int, int], v: tuple[int, int]) -> float:
+            same_spin = 0.0 if spins[u[0]][u[1]] == spins[v[0]][v[1]] else 1.0
+            return same_spin + 0.1 * rng.random()
+
+        inv = z_invert_odd and (l_idx % 2 == 1)
+        start = (nx - 1, 0) if inv else (0, ny - 1)
+        in_mst = {start}
+        pq: list[tuple[float, tuple[int, int], tuple[int, int]]] = []
+        for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            vx, vy = start[0] + ox, start[1] + oy
+            if 0 <= vx < nx and 0 <= vy < ny:
+                heapq.heappush(pq, (_w_ising(start, (vx, vy)), start, (vx, vy)))
+
+        primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+        while pq and len(in_mst) < nx * ny:
+            _, u, v = heapq.heappop(pq)
+            if v in in_mst:
+                continue
+            in_mst.add(v)
+            primal_edges.add((min(u, v), max(u, v)))
+            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                wx, wy = v[0] + ox, v[1] + oy
+                if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
+                    heapq.heappush(pq, (_w_ising(v, (wx, wy)), v, (wx, wy)))
+
+        _emit_primal_dual_trees(
+            layout, l_idx, w, s, core_w, core_h, s_max, primal_edges, nx, ny, origin, invert=inv, grid=grid
+        )
+
+    return layout
+
+
+def _compile_geodesic_forest(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a multi-root interleaved '+'/'-' geodesic forest at native pitch for ultra-low R_s."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    z_invert_odd = bool(spec.get("z_invert_odd", False))
+    root_stride = max(2, int(spec.get("root_stride", 2)))
+    seed = int(spec.get("seed", 42))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+    rng = random.Random(seed)
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_geodesic_forest_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "geodesic_forest")), "ir_mode": "geodesic_forest"},
+    )
+    core_w, core_h, _, _, _, _, _, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        p = _snap(w + s, grid)
+        origin = _snap(0.5 * w + s, grid)
+        nx = max(4, int((core_w - 2.0 * origin) // p) + 1)
+        ny = max(4, int((core_h - 2.0 * origin) // p) + 1)
+
+        def cx(i: int) -> float:
+            return _snap(origin + i * p, grid)
+
+        def cy(j: int) -> float:
+            return _snap(origin + j * p, grid)
+
+        owner: list[list[str]] = [["" for _ in range(ny)] for _ in range(nx)]
+        pq: list[tuple[float, str, int, int, int, int]] = []
+
+        # Multi-root seeds along left '+' L-rail and right '-' L-rail (keep 2-cell clearance at top/bottom corners)
+        for j in range(1, ny - 1, root_stride):
+            owner[0][j] = "+"
+            layout.add_rect(l_idx, _snap(-s_max, grid), cy(j) - 0.5 * w, cx(0) + 0.5 * w, cy(j) + 0.5 * w, "+")
+            heapq.heappush(pq, (0.0, "+", 0, j, 1, j))
+
+        for j in range(2, ny - 1, root_stride):
+            if j < ny - 1:
+                owner[nx - 1][j] = "-"
+                layout.add_rect(l_idx, cx(nx - 1) - 0.5 * w, cy(j) - 0.5 * w, _snap(core_w + s_max, grid), cy(j) + 0.5 * w, "-")
+                heapq.heappush(pq, (0.0, "-", nx - 1, j, nx - 2, j))
+
+        def _can_claim(ti: int, tj: int, term: str) -> bool:
+            if not (0 <= ti < nx and 0 <= tj < ny) or owner[ti][tj] != "":
+                return False
+            opp = "-" if term == "+" else "+"
+            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ni, nj = ti + ox, tj + oy
+                if 0 <= ni < nx and 0 <= nj < ny and owner[ni][nj] == opp:
+                    return False
+            return True
+
+        while pq:
+            cost, term, pi, pj, ti, tj = heapq.heappop(pq)
+            if not _can_claim(ti, tj, term):
+                continue
+            owner[ti][tj] = term
+            x0, y0 = cx(pi), cy(pj)
+            x1, y1 = cx(ti), cy(tj)
+            layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, term)
+            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ni, nj = ti + ox, tj + oy
+                if _can_claim(ni, nj, term):
+                    # Geodesic wave with harmonic curl for non-straight interleaved branches
+                    wave = 0.4 * math.sin(0.35 * ni + 0.25 * nj + l_idx)
+                    step_cost = 1.0 + wave + 0.35 * rng.random()
+                    heapq.heappush(pq, (cost + step_cost, term, ti, tj, ni, nj))
+
+        _ = z_invert_odd  # reserved for future layer-alternating variant
+
+    return layout
+
+
+def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a parallel-fed multi-column equipotential MST with via-strapped internal spines."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    gx = max(2, min(6, int(spec.get("gx", 3))))
+    z_invert_odd = bool(spec.get("z_invert_odd", True))
+    field_modes: list[str] = list(spec.get("field_modes", ["vortex", "dipole", "harmonic"]))
+    seed = int(spec.get("seed", 42))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+    rng = random.Random(seed)
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_multigrid_mst_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "multigrid_mst")), "ir_mode": "multigrid_mst"},
+    )
+    core_w, core_h, _, _, _, _, rail_w_eff, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+
+    spine_w = max(
+        max(l.min_width_um for l in stackup.layers[:n_layers]),
+        _snap(0.7 * rail_w_eff, grid),
+    )
+    if add_vias and n_layers > 1 and stackup.vias:
+        min_pad = max(v.size_um + 2.0 * v.min_enclosure_um for v in stackup.vias[: n_layers - 1])
+        spine_w = max(spine_w, _snap(min_pad, grid))
+
+    # Partition core_w into gx parallel vertical columns separated by (-, +) via-strapped spine pairs
+    gap_total = (gx - 1) * (2.0 * spine_w + 3.0 * s_max)
+    col_w = _snap((core_w - gap_total) / gx, grid)
+
+    for col in range(gx):
+        cx0 = _snap(col * (col_w + 2.0 * spine_w + 3.0 * s_max), grid)
+        cx1 = _snap(core_w if col == gx - 1 else cx0 + col_w, grid)
+
+        # Add internal (-, +) via-strapped spine pair to the right of column `col`
+        if col < gx - 1:
+            mx0 = _snap(cx1 + s_max, grid)
+            mx1 = _snap(mx0 + spine_w, grid)
+            px0 = _snap(mx1 + s_max, grid)
+            px1 = _snap(px0 + spine_w, grid)
+            for l_idx in range(n_layers):
+                layout.add_rect(l_idx, mx0, _snap(-s_max, grid), mx1, core_h, "-")
+                layout.add_rect(l_idx, px0, 0.0, px1, _snap(core_h + s_max, grid), "+")
+            if add_vias and n_layers > 1:
+                for l_idx in range(n_layers - 1):
+                    vr = stackup.via_between(l_idx)
+                    if vr is None:
+                        continue
+                    step_v = _snap(vr.size_um + vr.min_spacing_um + 0.02, grid)
+                    pos = 0.25
+                    while pos <= core_h - 0.25:
+                        layout.add_via(l_idx, _snap(mx0 + 0.5 * spine_w, grid), _snap(pos, grid), vr.size_um, "-")
+                        layout.add_via(l_idx, _snap(px0 + 0.5 * spine_w, grid), _snap(pos, grid), vr.size_um, "+")
+                        pos += step_v
+
+        bw = cx1 - cx0
+        bh = core_h
+        for l_idx in range(n_layers):
+            layer = stackup.layers[l_idx]
+            w = layer.min_width_um
+            s = layer.min_spacing_um
+            p = _snap(w + s, grid)
+            origin = p
+            nx = max(2, int((bw - 2.0 * origin) // (2.0 * p)))
+            ny = max(2, int((bh - 2.0 * origin) // (2.0 * p)))
+            fmode = field_modes[(l_idx + col) % len(field_modes)]
+            inv = z_invert_odd and (l_idx % 2 == 1)
+
+            def _phi(pt: tuple[int, int]) -> float:
+                px_n = pt[0] / max(1, nx - 1) - 0.5
+                py_n = pt[1] / max(1, ny - 1) - 0.5
+                r = math.hypot(px_n, py_n)
+                theta = math.atan2(py_n, px_n)
+                if fmode == "vortex":
+                    return math.sin(8.0 * r + 2.0 * theta)
+                if fmode == "dipole":
+                    return math.sin(3.0 * math.pi * px_n) * math.cos(3.0 * math.pi * py_n) + 0.4 * math.cos(6.0 * r)
+                return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
+
+            start = (nx - 1, 0) if inv else (0, ny - 1)
+            in_mst = {start}
+            pq: list[tuple[float, tuple[int, int], tuple[int, int]]] = []
+            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                vx, vy = start[0] + ox, start[1] + oy
+                if 0 <= vx < nx and 0 <= vy < ny:
+                    w_e = abs(_phi(start) - _phi((vx, vy))) + 0.04 * rng.random()
+                    heapq.heappush(pq, (w_e, start, (vx, vy)))
+
+            primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+            while pq and len(in_mst) < nx * ny:
+                _, u, v = heapq.heappop(pq)
+                if v in in_mst:
+                    continue
+                in_mst.add(v)
+                primal_edges.add((min(u, v), max(u, v)))
+                for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    wx, wy = v[0] + ox, v[1] + oy
+                    if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
+                        w_e = abs(_phi(v) - _phi((wx, wy))) + 0.04 * rng.random()
+                        heapq.heappush(pq, (w_e, v, (wx, wy)))
+
+            # Emit primal-dual trees shifted by cx0 into column [cx0, cx1]
+            p_term: Terminal = "-" if inv else "+"
+            d_term: Terminal = "+" if inv else "-"
+
+            def _px(i: int) -> float:
+                return _snap(cx0 + origin + (2 * i + 1) * p, grid)
+
+            def _py(j: int) -> float:
+                return _snap(origin + (2 * j + 1) * p, grid)
+
+            def _dx(i: int) -> float:
+                return _snap(cx0 + origin + 2 * i * p, grid)
+
+            def _dy(j: int) -> float:
+                return _snap(origin + 2 * j * p, grid)
+
+            for (i0, j0), (i1, j1) in primal_edges:
+                x0, y0 = _px(i0), _py(j0)
+                x1, y1 = _px(i1), _py(j1)
+                layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, p_term)
+
+            if not inv:
+                rx, ry = _px(0), _py(ny - 1)
+                layout.add_rect(l_idx, _snap(cx0 - s_max, grid), ry - 0.5 * w, rx + 0.5 * w, ry + 0.5 * w, "+")
+                omit_dual, dual_root = (0, ny), (nx, 0)
+            else:
+                rx, ry = _px(nx - 1), _py(0)
+                layout.add_rect(l_idx, rx - 0.5 * w, ry - 0.5 * w, _snap(cx1 + s_max, grid), ry + 0.5 * w, "-")
+                omit_dual, dual_root = (nx, 0), (0, ny)
+
+            dual_adj: dict[tuple[int, int], list[tuple[int, int]]] = {}
+            for i in range(nx):
+                for j in range(ny + 1):
+                    if (i, j) == omit_dual or (i + 1, j) == omit_dual:
+                        continue
+                    if 0 < j < ny and (((i, j - 1), (i, j)) in primal_edges or ((i, j), (i, j - 1)) in primal_edges):
+                        continue
+                    dual_adj.setdefault((i, j), []).append((i + 1, j))
+                    dual_adj.setdefault((i + 1, j), []).append((i, j))
+            for i in range(nx + 1):
+                for j in range(ny):
+                    if (i, j) == omit_dual or (i, j + 1) == omit_dual:
+                        continue
+                    if 0 < i < nx and (((i - 1, j), (i, j)) in primal_edges or ((i, j), (i - 1, j)) in primal_edges):
+                        continue
+                    dual_adj.setdefault((i, j), []).append((i, j + 1))
+                    dual_adj.setdefault((i, j + 1), []).append((i, j))
+
+            visited = {dual_root}
+            q = deque([dual_root])
+            while q:
+                u = q.popleft()
+                for v in dual_adj.get(u, []):
+                    x0, y0 = _dx(u[0]), _dy(u[1])
+                    x1, y1 = _dx(v[0]), _dy(v[1])
+                    if u < v:
+                        layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, d_term)
+                    if v not in visited:
+                        visited.add(v)
+                        q.append(v)
+
+            bx, by = _dx(dual_root[0]), _dy(dual_root[1])
+            if not inv:
+                layout.add_rect(l_idx, bx - 0.5 * w, by - 0.5 * w, _snap(cx1 + s_max, grid), by + 0.5 * w, "-")
+            else:
+                layout.add_rect(l_idx, _snap(cx0 - s_max, grid), by - 0.5 * w, bx + 0.5 * w, by + 0.5 * w, "+")
 
     return layout
 
@@ -1181,4 +1524,10 @@ def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupCon
         return _compile_coupled_lsystem(spec_dict, stackup)
     if mode == "field_mst":
         return _compile_field_mst(spec_dict, stackup)
+    if mode == "ising_labyrinth":
+        return _compile_ising_labyrinth(spec_dict, stackup)
+    if mode == "geodesic_forest":
+        return _compile_geodesic_forest(spec_dict, stackup)
+    if mode == "multigrid_mst":
+        return _compile_multigrid_mst(spec_dict, stackup)
     raise ValueError(f"Unsupported declarative topology mode: {mode!r}")
