@@ -1,0 +1,12 @@
+{
+  "name": "decl_coupled_lsystem_zinv_3L",
+  "mode": "coupled_lsystem",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "axiom": "A",
+  "rules": {"A": "-BF+AFA+FB-", "B": "+AF-BFB-FA+"},
+  "auto_order": true,
+  "z_invert_odd": true,
+  "add_vias": true
+}

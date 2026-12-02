@@ -1,0 +1,10 @@
+{
+  "name": "decl_tiled_spiral_4x4_3L",
+  "mode": "tiled_spiral",
+  "num_layers": 3,
+  "gx": 4,
+  "gy": 4,
+  "cell_size_um": 5.0,
+  "ring_width_um": 0.16,
+  "add_vias": true
+}
