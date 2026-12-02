@@ -1,20 +1,20 @@
 {
-  "design_name": "trial_quad_spiral_3L",
-  "gds_file": "trial_quad_spiral_3L.gds",
+  "design_name": "decl_hilbert_dual_3L",
+  "gds_file": "decl_hilbert_dual_3L.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": 0.0,
-        "y": 0.0
+        "x": 4.48,
+        "y": -0.28
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 5.92,
-        "y": 0.0
+        "x": 9.24,
+        "y": 4.48
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "trial_quad_spiral_3L_only_M1",
+      "name": "decl_hilbert_dual_3L_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "trial_quad_spiral_3L_only_M2",
+      "name": "decl_hilbert_dual_3L_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "trial_quad_spiral_3L_only_M3",
+      "name": "decl_hilbert_dual_3L_only_M3",
       "active_layers": [
         "M3"
       ],

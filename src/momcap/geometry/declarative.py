@@ -8,8 +8,11 @@ L-system grammars, or Manhattan routing graphs) into DRC-checkable
 
 from __future__ import annotations
 
+import heapq
 import json
 import math
+import random
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -678,6 +681,450 @@ def _compile_chord_fractal(spec: dict[str, Any], stackup: StackupConfig) -> Capa
     return layout
 
 
+def _add_l_rails_and_vias(
+    layout: CapacitorLayout,
+    stackup: StackupConfig,
+    n_layers: int,
+    size_um: float,
+    rail_w: float,
+    add_vias: bool = True,
+    grid: float = 0.005,
+) -> tuple[float, float, float, float, float, float, float, float, float]:
+    """Add via-strapped '+' (left/top) and '-' (right/bottom) L-rails and return core bounds."""
+    s_max = max(l.min_spacing_um for l in stackup.layers[:n_layers])
+    if add_vias and n_layers > 1 and stackup.vias:
+        min_pad = max(v.size_um + 2.0 * v.min_enclosure_um for v in stackup.vias[: n_layers - 1])
+        rail_w = max(rail_w, min_pad)
+    rail_w = _snap(rail_w, grid)
+
+    core_w = _snap(size_um - 2.0 * rail_w - 2.0 * s_max, grid)
+    core_h = _snap(size_um - 2.0 * rail_w - 2.0 * s_max, grid)
+    left_x0 = _snap(-rail_w - s_max, grid)
+    right_x0 = _snap(core_w + s_max, grid)
+    bot_y0 = _snap(-rail_w - s_max, grid)
+    top_y0 = _snap(core_h + s_max, grid)
+
+    for l_idx in range(n_layers):
+        layout.add_rect(l_idx, left_x0, 0.0, left_x0 + rail_w, top_y0 + rail_w, "+")
+        layout.add_rect(l_idx, left_x0, top_y0, core_w - s_max, top_y0 + rail_w, "+")
+        layout.add_rect(l_idx, right_x0, bot_y0, right_x0 + rail_w, core_h, "-")
+        layout.add_rect(l_idx, s_max, bot_y0, right_x0 + rail_w, bot_y0 + rail_w, "-")
+
+    if add_vias and n_layers > 1:
+        for l_idx in range(n_layers - 1):
+            vr = stackup.via_between(l_idx)
+            if vr is None:
+                continue
+            step_v = _snap(vr.size_um + vr.min_spacing_um + 0.02, grid)
+            pos = 0.2
+            while pos <= core_h - 0.2:
+                layout.add_via(l_idx, _snap(left_x0 + 0.5 * rail_w, grid), _snap(pos, grid), vr.size_um, "+")
+                layout.add_via(l_idx, _snap(right_x0 + 0.5 * rail_w, grid), _snap(pos, grid), vr.size_um, "-")
+                pos += step_v
+
+    layout.ports = [
+        Port(name="P_plus", terminal="+", layer_idx=0, x=_snap(left_x0 + 0.5 * rail_w, grid), y=_snap(0.5 * core_h, grid)),
+        Port(name="P_minus", terminal="-", layer_idx=0, x=_snap(right_x0 + 0.5 * rail_w, grid), y=_snap(0.5 * core_h, grid)),
+    ]
+    return core_w, core_h, left_x0, right_x0, bot_y0, top_y0, rail_w, s_max, grid
+
+
+def _fill_leaf_region(
+    layout: CapacitorLayout,
+    stackup: StackupConfig,
+    n_layers: int,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    s_max: float,
+    pattern: str,
+    grid: float = 0.005,
+) -> None:
+    """Fill a partitioned leaf [x0, y0, x1, y1] bounded by '+' (left/top) and '-' (right/bottom)."""
+    w_box = x1 - x0
+    h_box = y1 - y0
+    if w_box < 0.25 or h_box < 0.25:
+        return
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        p = _snap(w + s, grid)
+
+        eff_pat = pattern
+        if pattern == "cross_weave":
+            eff_pat = "comb_h" if (l_idx % 2 == 0) else "comb_v"
+
+        if eff_pat == "comb_h":
+            n_f = int((h_box + s) // p)
+            for k in range(n_f):
+                fy0 = _snap(y0 + k * p, grid)
+                fy1 = round(fy0 + w, 4)
+                if fy1 > y1:
+                    break
+                if (k + l_idx) % 2 == 0:
+                    fx1 = _snap(x1 - s, grid)
+                    if fx1 > x0 + w:
+                        layout.add_rect(l_idx, _snap(x0 - s_max, grid), fy0, fx1, fy1, "+")
+                else:
+                    fx0 = _snap(x0 + s, grid)
+                    if x1 + s_max > fx0 + w:
+                        layout.add_rect(l_idx, fx0, fy0, _snap(x1 + s_max, grid), fy1, "-")
+
+        elif eff_pat == "comb_v":
+            n_f = int((w_box + s) // p)
+            for k in range(n_f):
+                fx0 = _snap(x0 + k * p, grid)
+                fx1 = round(fx0 + w, 4)
+                if fx1 > x1:
+                    break
+                if (k + l_idx) % 2 == 0:
+                    fy0 = _snap(y0 + s, grid)
+                    if y1 + s_max > fy0 + w:
+                        layout.add_rect(l_idx, fx0, fy0, fx1, _snap(y1 + s_max, grid), "+")
+                else:
+                    fy1 = _snap(y1 - s, grid)
+                    if fy1 > y0 + w:
+                        layout.add_rect(l_idx, fx0, _snap(y0 - s_max, grid), fx1, fy1, "-")
+
+        else:
+            # Concentric L-chord steps inside the leaf box
+            n_steps = int(min(w_box, h_box) // p)
+            for k in range(n_steps):
+                off = _snap(k * p, grid)
+                if (k + l_idx) % 2 == 0:
+                    hy1 = _snap(y1 - off, grid)
+                    hy0 = round(hy1 - w, 4)
+                    hx1 = _snap(x1 - off - s - 0.005, grid)
+                    vx0 = _snap(x0 + off, grid)
+                    vx1 = round(vx0 + w, 4)
+                    vy0 = _snap(y0 + off + s + 0.005, grid)
+                    if hx1 > x0 + w and hy0 >= y0:
+                        layout.add_rect(l_idx, _snap(x0 - s_max, grid), hy0, hx1, hy1, "+")
+                    if y1 > vy0 + w and vx1 <= x1:
+                        layout.add_rect(l_idx, vx0, vy0, vx1, _snap(y1 + s_max, grid), "+")
+                else:
+                    hy0 = _snap(y0 + off, grid)
+                    hy1 = round(hy0 + w, 4)
+                    hx0 = _snap(x0 + off + s + 0.005, grid)
+                    vx1 = _snap(x1 - off, grid)
+                    vx0 = round(vx1 - w, 4)
+                    vy1 = _snap(y1 - off - s - 0.005, grid)
+                    if x1 > hx0 + w and hy1 <= y1:
+                        layout.add_rect(l_idx, hx0, hy0, _snap(x1 + s_max, grid), hy1, "-")
+                    if vy1 > y0 + w and vx0 >= x0:
+                        layout.add_rect(l_idx, vx0, _snap(y0 - s_max, grid), vx1, vy1, "-")
+
+
+def _compile_recursive_partition(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a hierarchical BSP/quadtree capacitor with tapered spines and heterogeneous leaves."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    max_depth = max(1, min(5, int(spec.get("max_depth", 3))))
+    split_rule = str(spec.get("split_rule", "golden"))
+    leaf_modes: list[str] = list(spec.get("leaf_modes", ["comb_h", "comb_v", "chord", "cross_weave"]))
+    add_vias = bool(spec.get("add_vias", True))
+    seed = int(spec.get("seed", 42))
+    rng = random.Random(seed)
+    grid = 0.005
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_recursive_partition_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "recursive_partition")), "ir_mode": "recursive_partition"},
+    )
+    core_w, core_h, _, _, _, _, rail_w_eff, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+    w_max = max(l.min_width_um for l in stackup.layers[:n_layers])
+    leaf_counter = 0
+
+    def _recurse(x0: float, y0: float, x1: float, y1: float, depth: int, orient: int) -> None:
+        nonlocal leaf_counter
+        bw = x1 - x0
+        bh = y1 - y0
+        if depth >= max_depth or bw < 1.2 or bh < 1.2:
+            pat = leaf_modes[leaf_counter % len(leaf_modes)]
+            leaf_counter += 1
+            _fill_leaf_region(layout, stackup, n_layers, x0, y0, x1, y1, s_max, pat, grid=grid)
+            return
+
+        spine_w = max(w_max, _snap(rail_w_eff * (0.65 ** (depth + 1)), grid))
+        if split_rule == "golden":
+            ratio = 0.382 if (depth % 2 == 0) else 0.618
+        elif split_rule == "random":
+            ratio = rng.uniform(0.35, 0.65)
+        else:
+            ratio = 0.5
+
+        do_vert = (orient % 2 == 0) if bw >= 1.2 and bh >= 1.2 else (bw >= bh)
+        if do_vert and bw >= 2.0 * spine_w + 4.0 * s_max + 0.8:
+            xm = _snap(x0 + ratio * bw, grid)
+            # '-' spine on left of split (connects to bottom '-' bus), '+' spine on right (connects to top '+' bus)
+            mx1 = _snap(xm - 0.5 * s_max, grid)
+            mx0 = _snap(mx1 - spine_w, grid)
+            px0 = _snap(xm + 0.5 * s_max, grid)
+            px1 = _snap(px0 + spine_w, grid)
+            for l_idx in range(n_layers):
+                layout.add_rect(l_idx, mx0, _snap(y0 - s_max, grid), mx1, y1, "-")
+                layout.add_rect(l_idx, px0, y0, px1, _snap(y1 + s_max, grid), "+")
+            _recurse(x0, y0, _snap(mx0 - s_max, grid), y1, depth + 1, orient + 1)
+            _recurse(_snap(px1 + s_max, grid), y0, x1, y1, depth + 1, orient + 1)
+        elif bh >= 2.0 * spine_w + 4.0 * s_max + 0.8:
+            ym = _snap(y0 + ratio * bh, grid)
+            my1 = _snap(ym - 0.5 * s_max, grid)
+            my0 = _snap(my1 - spine_w, grid)
+            py0 = _snap(ym + 0.5 * s_max, grid)
+            py1 = _snap(py0 + spine_w, grid)
+            for l_idx in range(n_layers):
+                layout.add_rect(l_idx, x0, my0, _snap(x1 + s_max, grid), my1, "-")
+                layout.add_rect(l_idx, _snap(x0 - s_max, grid), py0, x1, py1, "+")
+            _recurse(x0, y0, x1, _snap(my0 - s_max, grid), depth + 1, orient + 1)
+            _recurse(x0, _snap(py1 + s_max, grid), x1, y1, depth + 1, orient + 1)
+        else:
+            pat = leaf_modes[leaf_counter % len(leaf_modes)]
+            leaf_counter += 1
+            _fill_leaf_region(layout, stackup, n_layers, x0, y0, x1, y1, s_max, pat, grid=grid)
+
+    _recurse(0.0, 0.0, core_w, core_h, 0, 0)
+    return layout
+
+
+def _emit_primal_dual_trees(
+    layout: CapacitorLayout,
+    l_idx: int,
+    w: float,
+    s: float,
+    core_w: float,
+    core_h: float,
+    s_max: float,
+    primal_edges: set[tuple[tuple[int, int], tuple[int, int]]],
+    nx: int,
+    ny: int,
+    origin: float,
+    grid: float = 0.005,
+) -> None:
+    """Emit a primal '+' spanning tree and its guaranteed-connected planar dual '-' tree."""
+    p = _snap(w + s, grid)
+
+    def px(i: int) -> float:
+        return _snap(origin + (2 * i + 1) * p, grid)
+
+    def py(j: int) -> float:
+        return _snap(origin + (2 * j + 1) * p, grid)
+
+    def dx(i: int) -> float:
+        return _snap(origin + 2 * i * p, grid)
+
+    def dy(j: int) -> float:
+        return _snap(origin + 2 * j * p, grid)
+
+    # Emit primal '+' tree edges
+    for (i0, j0), (i1, j1) in primal_edges:
+        x0, y0 = px(i0), py(j0)
+        x1, y1 = px(i1), py(j1)
+        layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, "+")
+
+    # Single '+' root bridge at top-left (0, ny-1) to left '+' L-rail
+    rx, ry = px(0), py(ny - 1)
+    layout.add_rect(l_idx, _snap(-s_max, grid), ry - 0.5 * w, rx + 0.5 * w, ry + 0.5 * w, "+")
+
+    # Build planar dual '-' graph on (nx+1) x (ny+1) omitting top-left (0, ny)
+    dual_adj: dict[tuple[int, int], list[tuple[int, int]]] = {}
+
+    def _add_dual(u: tuple[int, int], v: tuple[int, int]) -> None:
+        dual_adj.setdefault(u, []).append(v)
+        dual_adj.setdefault(v, []).append(u)
+
+    def _has_primal(a: tuple[int, int], b: tuple[int, int]) -> bool:
+        return (a, b) in primal_edges or (b, a) in primal_edges
+
+    # Horizontal dual edges (i, j) -- (i+1, j) cross primal vertical (i, j-1) -- (i, j)
+    for i in range(nx):
+        for j in range(ny + 1):
+            if (i, j) == (0, ny):
+                continue
+            if 0 < j < ny and _has_primal((i, j - 1), (i, j)):
+                continue
+            _add_dual((i, j), (i + 1, j))
+
+    # Vertical dual edges (i, j) -- (i, j+1) cross primal horizontal (i-1, j) -- (i, j)
+    for i in range(nx + 1):
+        for j in range(ny):
+            if (i, j + 1) == (0, ny):
+                continue
+            if 0 < i < nx and _has_primal((i - 1, j), (i, j)):
+                continue
+            _add_dual((i, j), (i, j + 1))
+
+    # BFS from bottom-right (nx, 0) so every emitted '-' segment is 100% connected to '-' L-rail
+    root = (nx, 0)
+    visited = {root}
+    q = deque([root])
+    while q:
+        u = q.popleft()
+        for v in dual_adj.get(u, []):
+            x0, y0 = dx(u[0]), dy(u[1])
+            x1, y1 = dx(v[0]), dy(v[1])
+            if u < v:
+                layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, "-")
+            if v not in visited:
+                visited.add(v)
+                q.append(v)
+
+    # Connect '-' root (nx, 0) to right '-' L-rail
+    bx, by = dx(nx), dy(0)
+    layout.add_rect(l_idx, bx - 0.5 * w, by - 0.5 * w, _snap(core_w + s_max, grid), by + 0.5 * w, "-")
+
+
+def _compile_coupled_lsystem(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a coupled L-system primal '+' tree with its planar-dual '-' counter-electrode."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    axiom = str(spec.get("axiom", "A"))
+    rules: dict[str, str] = {str(k): str(v) for k, v in spec.get("rules", {"A": "-BF+AFA+FB-", "B": "+AF-BFB-FA+"}).items()}
+    order = max(1, min(5, int(spec.get("order", 3))))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_coupled_lsystem_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "coupled_lsystem")), "ir_mode": "coupled_lsystem"},
+    )
+    core_w, core_h, _, _, _, _, _, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+
+    seq = axiom
+    for _ in range(order):
+        seq = "".join(rules.get(ch, ch) for ch in seq)
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        p = _snap(w + s, grid)
+        origin = p
+        nx = max(2, int((core_w - 2.0 * origin) // (2.0 * p)))
+        ny = max(2, int((core_h - 2.0 * origin) // (2.0 * p)))
+
+        # Trace L-system inside [0..nx-1, 0..ny-1] avoiding cycles (spanning tree)
+        gx, gy = 0, ny - 1
+        ddx, ddy = (1, 0) if (l_idx % 2 == 0) else (0, -1)
+        visited = {(gx, gy)}
+        primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+
+        for ch in seq:
+            if ch == "F":
+                nx_g, ny_g = gx + ddx, gy + ddy
+                if 0 <= nx_g < nx and 0 <= ny_g < ny:
+                    if (nx_g, ny_g) not in visited:
+                        u, v = (gx, gy), (nx_g, ny_g)
+                        primal_edges.add((min(u, v), max(u, v)))
+                        visited.add((nx_g, ny_g))
+                    gx, gy = nx_g, ny_g
+                else:
+                    ddx, ddy = -ddy, ddx
+            elif ch == "+":
+                ddx, ddy = -ddy, ddx
+            elif ch == "-":
+                ddx, ddy = ddy, -ddx
+
+        # Complete into a full spanning tree via BFS so every cell is utilized
+        q = deque(list(visited))
+        while q:
+            cx, cy = q.popleft()
+            for ox, oy in ((1, 0), (0, -1), (-1, 0), (0, 1)):
+                vx, vy = cx + ox, cy + oy
+                if 0 <= vx < nx and 0 <= vy < ny and (vx, vy) not in visited:
+                    u, v = (cx, cy), (vx, vy)
+                    primal_edges.add((min(u, v), max(u, v)))
+                    visited.add((vx, vy))
+                    q.append((vx, vy))
+
+        _emit_primal_dual_trees(layout, l_idx, w, s, core_w, core_h, s_max, primal_edges, nx, ny, origin, grid=grid)
+
+    return layout
+
+
+def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a potential-field-guided Minimum Spanning Tree '+' with planar-dual '-'."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    field_modes: list[str] = list(spec.get("field_modes", ["radial", "spiral", "harmonic"]))
+    seed = int(spec.get("seed", 42))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+    rng = random.Random(seed)
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_field_mst_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "field_mst")), "ir_mode": "field_mst"},
+    )
+    core_w, core_h, _, _, _, _, _, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+
+    for l_idx in range(n_layers):
+        layer = stackup.layers[l_idx]
+        w = layer.min_width_um
+        s = layer.min_spacing_um
+        p = _snap(w + s, grid)
+        origin = p
+        nx = max(2, int((core_w - 2.0 * origin) // (2.0 * p)))
+        ny = max(2, int((core_h - 2.0 * origin) // (2.0 * p)))
+        fmode = field_modes[l_idx % len(field_modes)]
+
+        def _edge_weight(u: tuple[int, int], v: tuple[int, int]) -> float:
+            mx = 0.5 * (u[0] + v[0]) / max(1, nx - 1) - 0.5
+            my = 0.5 * (u[1] + v[1]) / max(1, ny - 1) - 0.5
+            dx_u = abs(u[0] - v[0])
+            if fmode == "radial":
+                r = math.hypot(mx, my)
+                # Prefer radial alignment toward center
+                dot = abs(mx * dx_u + my * (1 - dx_u)) / (r + 1e-4)
+                return -dot + 0.05 * rng.random()
+            if fmode == "spiral":
+                # Prefer tangential direction around center
+                tang = abs(-my * dx_u + mx * (1 - dx_u)) / (math.hypot(mx, my) + 1e-4)
+                return -tang + 0.05 * rng.random()
+            if fmode == "harmonic":
+                return math.sin(6.0 * mx) * math.cos(6.0 * my) + 0.1 * dx_u + 0.05 * rng.random()
+            return rng.random()
+
+        # Prim's MST from top-left (0, ny-1)
+        start = (0, ny - 1)
+        in_mst = {start}
+        pq: list[tuple[float, tuple[int, int], tuple[int, int]]] = []
+        for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            vx, vy = start[0] + ox, start[1] + oy
+            if 0 <= vx < nx and 0 <= vy < ny:
+                heapq.heappush(pq, (_edge_weight(start, (vx, vy)), start, (vx, vy)))
+
+        primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+        while pq and len(in_mst) < nx * ny:
+            _, u, v = heapq.heappop(pq)
+            if v in in_mst:
+                continue
+            in_mst.add(v)
+            primal_edges.add((min(u, v), max(u, v)))
+            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                wx, wy = v[0] + ox, v[1] + oy
+                if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
+                    heapq.heappush(pq, (_edge_weight(v, (wx, wy)), v, (wx, wy)))
+
+        _emit_primal_dual_trees(layout, l_idx, w, s, core_w, core_h, s_max, primal_edges, nx, ny, origin, grid=grid)
+
+    return layout
+
+
 def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupConfig) -> CapacitorLayout:
     """Compile a declarative topology spec (dict or JSON path) into ``CapacitorLayout``."""
     if isinstance(spec, (str, Path)):
@@ -698,4 +1145,10 @@ def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupCon
         return _compile_tiled_spiral(spec_dict, stackup)
     if mode == "chord_fractal":
         return _compile_chord_fractal(spec_dict, stackup)
+    if mode == "recursive_partition":
+        return _compile_recursive_partition(spec_dict, stackup)
+    if mode == "coupled_lsystem":
+        return _compile_coupled_lsystem(spec_dict, stackup)
+    if mode == "field_mst":
+        return _compile_field_mst(spec_dict, stackup)
     raise ValueError(f"Unsupported declarative topology mode: {mode!r}")

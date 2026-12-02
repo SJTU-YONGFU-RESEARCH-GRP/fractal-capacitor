@@ -418,6 +418,25 @@
     "drc_ok": true
   },
   {
+    "target_um": 10.0,
+    "actual_w_um": 10.12,
+    "actual_h_um": 10.14,
+    "num_layers": 3,
+    "topology": "decl_mortise_tenon_3L",
+    "surr": {
+      "c_lat_ff": 119.42825223479836,
+      "c_area_ff": 10.004429822439077,
+      "c_fringe_ff": 25.610186554478364,
+      "c_total_ff": 155.0428686117158,
+      "c_sub_ff": 4.286329511009913,
+      "r_series_ohm": 0.26059399004824485,
+      "footprint_area_um2": 102.6168,
+      "density_ff_per_um2": 1.5108916728227326,
+      "num_layers": 3
+    },
+    "drc_ok": true
+  },
+  {
     "target_um": 20.0,
     "actual_w_um": 19.955000000000002,
     "actual_h_um": 19.999999999999996,
@@ -831,6 +850,25 @@
       "r_series_ohm": 0.011310481529617434,
       "footprint_area_um2": 406.4256000000002,
       "density_ff_per_um2": 0.28065800202835534,
+      "num_layers": 3
+    },
+    "drc_ok": true
+  },
+  {
+    "target_um": 20.0,
+    "actual_w_um": 19.970000000000002,
+    "actual_h_um": 20.35,
+    "num_layers": 3,
+    "topology": "decl_mortise_tenon_3L",
+    "surr": {
+      "c_lat_ff": 480.4513892119878,
+      "c_area_ff": 40.01771928975642,
+      "c_fringe_ff": 103.57106255005208,
+      "c_total_ff": 624.0401710517963,
+      "c_sub_ff": 16.820041373228076,
+      "r_series_ohm": 0.1241609794268166,
+      "footprint_area_um2": 406.38950000000006,
+      "density_ff_per_um2": 1.53557159092889,
       "num_layers": 3
     },
     "drc_ok": true
@@ -1254,6 +1292,25 @@
     "drc_ok": true
   },
   {
+    "target_um": 35.0,
+    "actual_w_um": 35.0,
+    "actual_h_um": 35.66599899849774,
+    "num_layers": 3,
+    "topology": "decl_mortise_tenon_3L",
+    "surr": {
+      "c_lat_ff": 1475.8064783321324,
+      "c_area_ff": 122.92275701973492,
+      "c_fringe_ff": 318.14008349483106,
+      "c_total_ff": 1916.8693188466984,
+      "c_sub_ff": 51.66625923413008,
+      "r_series_ohm": 0.1241609794268166,
+      "footprint_area_um2": 1248.309964947421,
+      "density_ff_per_um2": 1.5355715909288903,
+      "num_layers": 1
+    },
+    "drc_ok": true
+  },
+  {
     "target_um": 50.0,
     "actual_w_um": 49.985,
     "actual_h_um": 50.00000000000001,
@@ -1672,6 +1729,25 @@
     "drc_ok": true
   },
   {
+    "target_um": 50.0,
+    "actual_w_um": 50.0,
+    "actual_h_um": 50.95142714071106,
+    "num_layers": 3,
+    "topology": "decl_mortise_tenon_3L",
+    "surr": {
+      "c_lat_ff": 3011.8499557798623,
+      "c_area_ff": 250.86276942803045,
+      "c_fringe_ff": 649.2654765200633,
+      "c_total_ff": 3911.978201727956,
+      "c_sub_ff": 105.44134537577568,
+      "r_series_ohm": 0.1241609794268166,
+      "footprint_area_um2": 2547.571357035553,
+      "density_ff_per_um2": 1.5355715909288903,
+      "num_layers": 1
+    },
+    "drc_ok": true
+  },
+  {
     "target_um": 100.0,
     "actual_w_um": 100.035,
     "actual_h_um": 99.99999999999999,
@@ -2085,6 +2161,25 @@
       "r_series_ohm": 0.011310481529617434,
       "footprint_area_um2": 9999.999999999996,
       "density_ff_per_um2": 0.28065800202835534,
+      "num_layers": 1
+    },
+    "drc_ok": true
+  },
+  {
+    "target_um": 100.0,
+    "actual_w_um": 100.0,
+    "actual_h_um": 101.90285428142212,
+    "num_layers": 3,
+    "topology": "decl_mortise_tenon_3L",
+    "surr": {
+      "c_lat_ff": 12047.39982311945,
+      "c_area_ff": 1003.4510777121218,
+      "c_fringe_ff": 2597.0619060802533,
+      "c_total_ff": 15647.912806911823,
+      "c_sub_ff": 421.76538150310273,
+      "r_series_ohm": 0.1241609794268166,
+      "footprint_area_um2": 10190.285428142211,
+      "density_ff_per_um2": 1.5355715909288903,
       "num_layers": 1
     },
     "drc_ok": true

@@ -143,6 +143,18 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "Declarative-IR (`unit_cell_tiling`) 3D interlocking cross-lattice with `mirror_y` symmetry, `z_invert_odd=true`, "
         "and core via strapping; expands the 3D Pareto hypervolume (`hv_gain = 0.000178`) in the ultra-high-$Q$ regime (`Q@5GHz = 102239.1`)."
     ),
+    "decl_mortise_tenon_3L": (
+        "Declarative-IR (`mortise_tenon`) 3D mortise-tenon interlocking array (Chen et al., DATE 2017) with shared `-` "
+        "mortise outer walls, recessed `+` tenon central spine, and per-layer native-pitch (`M1: 0.065/0.065 µm`, "
+        "`M2–M3: 0.070/0.070 µm`) cavity fingers; clears `density/L > 0.5 fF/µm²/L` (`0.515 fF/µm²/L`) while expanding "
+        "the 3D Pareto hypervolume (`hv_gain = 0.016305`, `Q@5GHz = 784.1`)."
+    ),
+    "decl_hilbert_dual_3L": (
+        "Declarative-IR (`routing_graph`) 3D Dual-Interleaved Hilbert + Planar-Dual Tree (order-5, `0.14 µm` native pitch) "
+        "with full `M1/M3 ↔ M2` z-inversion and via-strapped perimeter busbars; achieves `1.915 fF/µm²` (`0.638 fF/µm²/L`, "
+        "+18.7% over `fingers_alternating` at `10×10 µm`) with `16.0% C_area`, `17.0% C_fringe`, `Q@5GHz = 1759.4`, and "
+        "expands 3D Pareto hypervolume by `hv_gain = 0.092970`."
+    ),
 }
 
 
@@ -394,6 +406,12 @@ def build_layout_for_size(
         spec["nx"] = 1
         spec["ny"] = 1
         unit = compile_topology_spec(spec, stackup)
+    elif topology == "decl_mortise_tenon_3L":
+        spec = json.loads(Path("outputs/specs/mortise_tenon_3L.json").read_text(encoding="utf-8"))
+        unit = compile_topology_spec(spec, stackup)
+    elif topology == "decl_hilbert_dual_3L":
+        spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
+        unit = compile_topology_spec(spec, stackup)
     else:
         raise ValueError(f"Unknown topology: {topology}")
 
@@ -426,6 +444,8 @@ def plot_scaling_figures(rows: list[ScalingRow], out_dir: Path) -> list[tuple[st
         ((3, "hilbert_dense"), "3L Hilbert Dense (Alt)", "#cc0000", ":", "o"),
         ((3, "hilbert_alternating"), "3L Hilbert (Alt)", PURPLE_CYCLE[3], ":", "*"),
         ((3, "voxel_woven"), "3L 3D Woven Voxel", BAR_EDGE, ":", "h"),
+        ((3, "decl_mortise_tenon_3L"), "3L Mortise-Tenon", "#b8860b", "-", "D"),
+        ((3, "decl_hilbert_dual_3L"), "3L Dual-Hilbert Fractal", "#008b8b", "-", "*"),
     ]
 
     figures: list[tuple[str, Path]] = []
@@ -725,6 +745,8 @@ def main() -> None:
         (stk3, "voxel_woven"),
         (stk3, "decl_meander_weave_3L"),
         (stk3, "decl_cross_lattice_3L"),
+        (stk3, "decl_mortise_tenon_3L"),
+        (stk3, "decl_hilbert_dual_3L"),
     ]
 
     if args.replot and cache_json.exists():

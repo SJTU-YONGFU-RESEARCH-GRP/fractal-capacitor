@@ -1,0 +1,10 @@
+{
+  "name": "decl_field_mst_3L",
+  "mode": "field_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "field_modes": ["radial", "spiral", "harmonic"],
+  "add_vias": true,
+  "seed": 42
+}

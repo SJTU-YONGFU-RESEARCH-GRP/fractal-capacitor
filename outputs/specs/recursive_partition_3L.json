@@ -1,0 +1,12 @@
+{
+  "name": "decl_recursive_partition_3L",
+  "mode": "recursive_partition",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "max_depth": 3,
+  "split_rule": "golden",
+  "leaf_modes": ["comb_h", "comb_v", "chord", "cross_weave"],
+  "add_vias": true,
+  "seed": 42
+}

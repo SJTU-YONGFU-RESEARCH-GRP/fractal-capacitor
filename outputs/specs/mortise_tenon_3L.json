@@ -1,0 +1,13 @@
+{
+  "mode": "mortise_tenon",
+  "name": "decl_mortise_tenon_3L",
+  "num_layers": 3,
+  "nx": 1,
+  "ny": 1,
+  "cell_width_um": 9.5,
+  "cell_height_um": 9.5,
+  "wall_width_um": 0.14,
+  "spine_width_um": 0.14,
+  "recess_um": 0.02,
+  "add_vias": true
+}
