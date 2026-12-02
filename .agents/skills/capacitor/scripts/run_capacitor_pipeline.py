@@ -9,9 +9,11 @@ import sys
 from pathlib import Path
 
 from gds_chunks import split_large_gds
+from momcap.database import TopologyDatabase
 from momcap.drc import check_drc
 from momcap.export_gds import export_gds
 from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.declarative import compile_topology_spec
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
@@ -74,6 +76,27 @@ def main() -> None:
     parser.add_argument("--depth", type=int, default=None, help="Cross-fractal recursion depth (1..5)")
     parser.add_argument("--out-dir", default="outputs/capacitor_skill")
     parser.add_argument(
+        "--spec",
+        default=None,
+        help="Path to a declarative JSON topology spec (bypasses hardcoded .py generators)",
+    )
+    parser.add_argument(
+        "--db",
+        default="outputs/db/catalog.jsonl",
+        help="Cumulative topology database JSONL path",
+    )
+    parser.add_argument(
+        "--novelty-threshold",
+        type=float,
+        default=0.12,
+        help="Minimum structural signature distance for novelty acceptance",
+    )
+    parser.add_argument(
+        "--require-pareto-or-novel",
+        action="store_true",
+        help="Fail unless candidate expands 3D Pareto hypervolume or meets novelty threshold",
+    )
+    parser.add_argument(
         "--require-beat-baseline",
         action="store_true",
         help="Fail if density/L does not exceed matched-footprint finger baseline",
@@ -87,7 +110,10 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     topo = args.topology
-    if topo.startswith("fingers_"):
+    if args.spec:
+        layout = compile_topology_spec(args.spec, stk)
+        topo = str(layout.metadata.get("topology", Path(args.spec).stem))
+    elif topo.startswith("fingers_"):
         layout = generate_finger_mom(stk, num_fingers=12, finger_length_um=4.0, z_mode=topo.split("_", 1)[1])  # type: ignore[arg-type]
     elif topo == "compact_comb":
         layout = generate_compact_comb_mom(stk, num_fingers=12, finger_length_um=4.0)
@@ -126,10 +152,27 @@ def main() -> None:
 
     drc = check_drc(layout, stk)
     print(f"Structure: {layout.name} | {drc.summary()}")
+    db = TopologyDatabase(args.db)
     if not drc.passed:
+        from momcap.surrogate import SurrogateResult
+
+        empty_surr = SurrogateResult(0.0, 0.0, 0.0, 0.0, 0.0, 1e6, max(layout.footprint_area_um2, 1e-6), 0.0, args.layers)
+        db.evaluate_and_record(layout, drc, empty_surr, topo, novelty_threshold=args.novelty_threshold, record=True)
         sys.exit(1)
 
     surr = evaluate_surrogate(layout, stk)
+    rec = db.evaluate_and_record(layout, drc, surr, topo, novelty_threshold=args.novelty_threshold, record=True)
+    print(
+        f"DB Gate: accepted={rec.accepted} ({rec.reason}), novelty={rec.novelty:.3f}, "
+        f"hv_gain={rec.hv_gain:.6f} | DB summary={db.summary()}"
+    )
+    if args.require_pareto_or_novel and not rec.accepted:
+        print(
+            f"FAIL: {topo} rejected by Pareto/Novelty gate ({rec.reason}, "
+            f"novelty={rec.novelty:.3f} < {args.novelty_threshold:.3f}, hv_gain={rec.hv_gain:.6f}).",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     print(
         f"Surrogate: C_tot={surr.c_total_ff:.3f} fF, C/A={surr.density_ff_per_um2:.3f} fF/um2, "
         f"density/L={surr.density_per_layer_ff_per_um2:.3f} fF/um2/L "

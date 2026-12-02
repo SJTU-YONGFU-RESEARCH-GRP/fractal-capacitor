@@ -18,6 +18,7 @@ from momcap.drc import check_drc
 from momcap.export_gds import export_gds
 from momcap.geometry.base import CapacitorLayout, Port
 from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.declarative import compile_topology_spec
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
@@ -57,6 +58,100 @@ from momcap.stackup import StackupConfig, get_stackup_preset
 from momcap.surrogate import SurrogateResult, evaluate_surrogate
 
 TARGET_SIZES_UM = [10.0, 20.0, 35.0, 50.0, 100.0]
+
+TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
+    "fingers_aligned": (
+        "Classical parallel-plate interdigitated finger comb where all stacked metal layers share identical "
+        "horizontal polarity (`+`/`-` aligned vertically). Maximizes same-layer lateral sidewall coupling "
+        "$C_{\\text{lat}}$ (~81–87%) with zero vertical overlap $C_{\\text{area}}$."
+    ),
+    "fingers_alternating": (
+        "Interdigitated finger comb with opposite polarity on adjacent metal layers (`M1`+, `M2`-, `M3`+ per finger column), "
+        "bridged by outer vertical busbars. Harvests ~11% vertical $C_{\\text{area}}$ on top of $C_{\\text{lat}}$."
+    ),
+    "fingers_staggered": (
+        "Interdigitated fingers shifted laterally by half a pitch on odd metal layers (`M2`) relative to `M1`/`M3`, "
+        "trading direct vertical overlap for diagonal inter-layer fringing capacitance."
+    ),
+    "compact_comb": (
+        "Alternating 3L comb with horizontal busbars shrunk to `w_min` and vias moved onto side vertical rails; "
+        "outer fingers are polarity-flipped so the rail-to-finger gap actively contributes $C_{\\text{lat}}$."
+    ),
+    "via_tab_comb": (
+        "Alternating comb using `min_width` vertical rails with corner via-landing tabs and guaranteed even finger count, "
+        "reducing perimeter rail dead area while maintaining multi-layer via strapping."
+    ),
+    "multi_tab_comb": (
+        "Alternating comb with `min_width` vertical rails and periodic distributed via-landing tabs along the rail length "
+        "to lower series resistance $R_s$ relative to corner-only via tabs."
+    ),
+    "dense_tab_comb": (
+        "Alternating comb packing via-landing tabs along `min_width` vertical rails at the tightest DRC-legal tab pitch "
+        "(`pad_w + s_min`), achieving low $R_s$ (`0.15–0.22 Ω`) and high density/layer."
+    ),
+    "native_pitch_comb": (
+        "3D Vernier interweave comb that packs each metal layer at its own native BEOL minimum pitch "
+        "(`M1` at `0.065/0.065 µm`, `M2–M3` at `0.070/0.070 µm` on FreePDK45) with dense-tab vertical rails, "
+        "achieving the highest density/layer (`0.582 fF/µm²/L` at 100×100 µm)."
+    ),
+    "via_wall_comb": (
+        "3D cross-layer via-wall comb placing `M1–VIA1–M2–VIA2–M3` vertical electrode walls throughout the active core, "
+        "harvesting via-to-via lateral capacitance through the ILD at the cost of coarser core pitch."
+    ),
+    "dual_spiral": (
+        "180°-symmetric non-comb dual rectangular spiral using each layer's native minimum pitch with alternating "
+        "cross-layer polarity and dense-tab vertical rail strapping; matches `native_pitch_comb` density (`0.582 fF/µm²/L`) "
+        "with lower $R_s$ and structural symmetry."
+    ),
+    "kaust_woven": (
+        "3D over-under woven lattice (`M1`/`M3` horizontal weft, `M2` vertical warp) tied at staggered checkerboard "
+        "same-polarity via nodes; delivers ultra-low $R_s$ (`<0.01–0.05 Ω`) and peak RF quality factor $Q$."
+    ),
+    "kaust_fractal_tree": (
+        "Complementary interlocking Hilbert-tree with a central Signal spine and outer Ground frame connected via "
+        "`w_min`/`s_min` tree branches (`0` core vias) and alternating `M1–M3` polarity via dense-tab side rails."
+    ),
+    "hilbert_woven": (
+        "3-layer orthogonal interwoven Hilbert fractal (`M1` horizontal, `M2` vertical, `M3` woven cross-strapping) "
+        "achieving balanced $C_{\\text{lat}}$ (~78.5%) and vertical $C_{\\text{area}}$ (~7.1%) without comb rails."
+    ),
+    "hilbert_dense": (
+        "Stride-4 interleaved Hilbert space-filling curve packed at `w_min`/`s_min` pitch with alternating layer polarity, "
+        "increasing perimeter length and shifting ~25.6% of capacitance into $C_{\\text{fringe}}$."
+    ),
+    "hilbert_alternating": (
+        "Classical space-filling Hilbert fractal with opposite polarity on adjacent metal layers, yielding a tunable "
+        "coupling mix (~50% $C_{\\text{lat}}$, ~22% $C_{\\text{area}}$, ~28% $C_{\\text{fringe}}$) and ultra-low $R_s$."
+    ),
+    "peano_alternating": (
+        "Recursive Peano space-filling fractal with alternating vertical polarity, maximizing edge/corner fringing "
+        "(~31.2% $C_{\\text{fringe}}$) and achieving very high $Q$ due to parallel perimeter feeding."
+    ),
+    "cross_alternating": (
+        "Symmetric cross-fractal tree with alternating `M1–M3` polarity, shifting ~27–28% of total capacitance into "
+        "vertical parallel-plate $C_{\\text{area}}$ and ~28% into $C_{\\text{fringe}}$."
+    ),
+    "voxel_woven": (
+        "3D woven voxel-grid capacitor generated by discrete unit-cell alternation across `M1–M3` with checkerboard "
+        "via stitching, serving as the structured baseline for Simulated Annealing voxel search."
+    ),
+    "decl_meander_weave_3L": (
+        "Declarative-IR (`unit_cell_tiling`) 3D alternating meander-weave with `mirror_y` symmetry, `z_invert_odd=true`, "
+        "and core vias; discovered via the Pareto+Novelty gate (`Q@5GHz = 54527.0`, `novelty = 0.453`)."
+    ),
+    "decl_cross_lattice_3L": (
+        "Declarative-IR (`unit_cell_tiling`) 3D interlocking cross-lattice with `mirror_y` symmetry, `z_invert_odd=true`, "
+        "and core via strapping; expands the 3D Pareto hypervolume (`hv_gain = 0.000178`) in the ultra-high-$Q$ regime (`Q@5GHz = 102239.1`)."
+    ),
+}
+
+
+def _describe_topology(title: str) -> str:
+    """Return a concise technical description for a report image title."""
+    for key, desc in TOPOLOGY_DESCRIPTIONS.items():
+        if f"`{key}`" in title or key in title:
+            return desc
+    return "Parameterized 1–3 layer MOM capacitor layout verified by DRC and 3D net connectivity."
 
 
 @dataclass
@@ -289,6 +384,16 @@ def build_layout_for_size(
         unit = generate_cross_fractal_mom(stackup, depth=3, z_mode="alternating" if n_l > 1 else "aligned")
     elif topology == "voxel_woven":
         unit = generate_voxel_mom(stackup, size=15, pattern="woven")
+    elif topology == "decl_meander_weave_3L":
+        spec = json.loads(Path("outputs/specs/meander_weave_3L.json").read_text(encoding="utf-8"))
+        spec["nx"] = 1
+        spec["ny"] = 1
+        unit = compile_topology_spec(spec, stackup)
+    elif topology == "decl_cross_lattice_3L":
+        spec = json.loads(Path("outputs/specs/cross_lattice_3L.json").read_text(encoding="utf-8"))
+        spec["nx"] = 1
+        spec["ny"] = 1
+        unit = compile_topology_spec(spec, stackup)
     else:
         raise ValueError(f"Unknown topology: {topology}")
 
@@ -519,19 +624,38 @@ def write_report(
     for sz in TARGET_SIZES_UM:
         lines.append(f"### Target Footprint: {int(sz)}×{int(sz)} µm")
         lines.append("")
-        lines.append("| Layers | Topology | Actual Area (µm²) | $C_{\\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\\text{lat}}$ (%) | $C_{\\text{area}}$ (%) | $C_{\\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |")
-        lines.append("| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        lines.append("| Layers | Topology | Actual Area (µm²) | $C_{\\text{total}}$ (fF) | Density (fF/µm²) | Density/L (fF/µm²/L) | $C_{\\text{lat}}$ (%) | $C_{\\text{area}}$ (%) | $C_{\\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz | $C/C_{\\text{sub}}$ | Pareto |")
+        lines.append("| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |")
         sub = sorted(
             [r for r in rows if r.target_um == sz],
             key=lambda x: (-(x.surr.density_ff_per_um2 / x.num_layers), -x.surr.density_ff_per_um2),
         )
+        # Mark Pareto-optimal rows per footprint across (density/L, Q@5GHz, C/C_sub)
+        pareto_keys: set[tuple[int, str]] = set()
+        for i, a in enumerate(sub):
+            sa = a.surr
+            a_vec = (sa.density_ff_per_um2 / a.num_layers, sa.q_factor(5e9), sa.c_total_ff / max(sa.c_sub_ff, 1e-12))
+            dominated = False
+            for j, b in enumerate(sub):
+                if i == j:
+                    continue
+                sb = b.surr
+                b_vec = (sb.density_ff_per_um2 / b.num_layers, sb.q_factor(5e9), sb.c_total_ff / max(sb.c_sub_ff, 1e-12))
+                if all(bv >= av for bv, av in zip(b_vec, a_vec)) and any(bv > av for bv, av in zip(b_vec, a_vec)):
+                    dominated = True
+                    break
+            if not dominated:
+                pareto_keys.add((a.num_layers, a.topology))
+
         for r in sub:
             s = r.surr
             d_per_l = s.density_ff_per_um2 / r.num_layers
+            c_csub = s.c_total_ff / max(s.c_sub_ff, 1e-12)
+            p_mark = "★" if (r.num_layers, r.topology) in pareto_keys else ""
             lines.append(
                 f"| {r.num_layers}L | `{r.topology}` | {s.footprint_area_um2:.1f} | {s.c_total_ff:.2f} | "
                 f"**{s.density_ff_per_um2:.3f}** | {d_per_l:.3f} | {100*s.lat_frac:.1f}% | {100*s.area_frac:.1f}% | "
-                f"{100*s.fringe_frac:.1f}% | {s.r_series_ohm:.2f} | {s.q_factor(5e9):.1f} |"
+                f"{100*s.fringe_frac:.1f}% | {s.r_series_ohm:.2f} | {s.q_factor(5e9):.1f} | {c_csub:.1f} | {p_mark} |"
             )
         lines.append("")
 
@@ -548,6 +672,8 @@ def write_report(
 
     for title, img_path in images:
         lines.append(f"### {title}")
+        lines.append(_describe_topology(title))
+        lines.append("")
         lines.append(f"![{title}]({img_path.as_posix()})")
         lines.append("")
 
@@ -597,6 +723,8 @@ def main() -> None:
         (stk3, "peano_alternating"),
         (stk3, "hilbert_alternating"),
         (stk3, "voxel_woven"),
+        (stk3, "decl_meander_weave_3L"),
+        (stk3, "decl_cross_lattice_3L"),
     ]
 
     if args.replot and cache_json.exists():

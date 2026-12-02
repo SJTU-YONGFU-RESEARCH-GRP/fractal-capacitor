@@ -8,24 +8,24 @@ description: >-
 
 # Capacitor Design, Simulation & Regression Skill
 
-Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor topology, running parasitic extraction / simulation, or executing the regression and size-scaling workflow in `momcap`.
+Use this skill when exploring or creating 1–3 layer Metal-Oxide-Metal (MOM) capacitor topologies, running parasitic extraction / simulation, or executing the multi-objective search and scaling workflows in `momcap`.
 
-> **Primary Design Goal — Maximize $\text{density}/L$**: When developing new capacitor designs, the primary figure of merit is **capacitance density per layer** ($\text{density}/L = C_{\text{total}} / (\text{Area} \cdot N_{\text{layers}})$ in $\text{fF}/(\mu\text{m}^2 \cdot \text{layer})$, reported as `surr.density_per_layer_ff_per_um2`). Before designing a new structure, **always read `REPORT.md` and `outputs/scaling/scaling_results.json`** to inspect the current champion $\text{density}/L$ and apply the learnings from prior benchmarks:
+> **Design Philosophy — Multi-Objective Pareto & Structural Novelty (No Comb Lock-In)**:
+> Before proposing a new topology, inspect the cumulative database (`outputs/db/catalog.jsonl`, `REPORT.md`, and `outputs/search/pareto_search_results.json`) to see which **Pareto regimes** and **structural families** are already covered.
 >
-> ### Design Learnings from Prior Benchmarks (`freepdk45_m1_m3`)
-> 1. **Keep core pitch at `w_min + s_min` (`0.070 + 0.070 µm`)**: At 45nm BEOL (`t ≈ 0.14 µm`, `s_min = 0.070 µm`), lateral sidewall $C_{\text{lat}}$ accounts for ~73–87% of total capacitance. Coarsening the core pitch to fit via enclosures (`0.100 µm` in fractals/voxels) cuts $\text{density}/L$ by ~50%. Keep via enclosures strictly on busbars/rails, never in the active core.
-> 2. **Use opposite-polarity vertical alternation (`alternating`)**: `3L fingers_alternating` beats `3L fingers_aligned` (`0.573` vs. `0.523 fF/µm²/L` at $50\times 50\ \mu\text{m}$) by harvesting ~10.7% vertical $C_{\text{area}}$ between adjacent layers without losing $C_{\text{lat}}$.
-> 3. **Eliminate dead busbar/rail area and activate outer gaps**: `3L compact_comb` beats `3L fingers_alternating` (`0.578` vs. `0.577 fF/µm²/L` at $100\times 100\ \mu\text{m}$; `0.550` vs. `0.540` at $10\times 10\ \mu\text{m}$) by shrinking horizontal busbars to `w_min` (placing vias on vertical rails) and flipping outer-finger polarity so rail-to-finger gaps contribute $C_{\text{lat}}$.
-> 4. **Verify $R_s$ and $Q$ alongside $\text{density}/L$**: Ensure multi-layer via strapping keeps $R_s$ low and $Q@5\text{GHz}$ competitive.
+> **Do NOT copy existing `*_comb.py` templates** unless specifically targeting a perimeter-rail comb refinement. Explore genuinely distinct regimes using the **declarative topology IR** (`--spec <file.json>` via `momcap.geometry.declarative.compile_topology_spec`):
+> 1. **Unit-Cell Tiling + Symmetry Groups** (`mode: "unit_cell_tiling"` with `d4`, `c4`, `c2`, `mirror_x`/`y`): explores checkerboards, woven lattices, crosses, and isotropic meshes.
+> 2. **L-System Grammars** (`mode: "lsystem"` with custom `axiom` + `rules`): explores non-comb space-filling and branching fractals.
+> 3. **Manhattan Routing Graphs** (`mode: "routing_graph"`): explores spirals, differential coils, and 3D via-stitched trees.
+>
+> **Acceptance Gate (`--require-pareto-or-novel`)**: A new candidate is accepted into the cumulative database if it passes DRC/3D connectivity AND either **(a) expands the 3D Pareto hypervolume** across `(density/L, log10(Q@5GHz), C_total/C_sub)` OR **(b) achieves structural novelty** (`novelty >= 0.12` in the 7D coupling+geometry signature space). Only promote Pareto-winning specs into permanent `src/momcap/geometry/*.py` modules.
 
 ## Workflow
 
-### 1. Generate or Implement the Capacitor Structure
+### 1. Generate or Specify the Capacitor Structure
 - **Target stackup**: **Always stick to `freepdk45_m1_m3` (M1–M3)** from `momcap.stackup.get_stackup_preset("freepdk45_m1_m3", num_layers=...)` for `/capacitor` design, benchmarking, and `REPORT.md` updates. (`freepdk45_m2_m4` and `generic_3layer` remain available for unit tests only.)
-- Either invoke an existing generator or add a new generator in `src/momcap/geometry/` returning a `CapacitorLayout` with `Rect`, `Via`, and `Port` (`+`, `-`) primitives:
-  - Fingers: `generate_finger_mom(..., z_mode="aligned"|"alternating"|"staggered")`
-  - Fractals: `generate_hilbert_mom` (order 1–6), `generate_peano_mom` (order 1–4), `generate_cross_fractal_mom` (depth 1–5)
-  - 3D Voxels / Search: `generate_voxel_mom(..., pattern="woven"|"checkerboard")` or `optimize_voxel_sa(...)`
+- **Preferred for new exploration**: Write a compact declarative JSON spec (`unit_cell_tiling`, `lsystem`, or `routing_graph`) and pass `--spec path/to/spec.json` to `run_capacitor_pipeline.py` — no `.py` file edits needed during search.
+- Existing parameterized generators in `src/momcap/geometry/` include fingers, combs, `dual_spiral`, `kaust_woven`, `kaust_fractal_tree`, `hilbert_*`, `peano_*`, `cross_*`, and 3D voxels (`optimize_voxel_sa`).
 
 ### 2. Verify DRC & 3D Connectivity
 - Run `check_drc(layout, stackup)` from `momcap.drc`:
@@ -78,5 +78,9 @@ Use this skill when creating a new 1–3 layer Metal-Oxide-Metal (MOM) capacitor
   PYTHONPATH=src python3 .agents/skills/capacitor/scripts/run_topological_search.py --stackup freepdk45_m1_m3
   ```
 
-### 6. Update `README.md` & Check In Results
-- Whenever using `/capacitor` to add topologies, stackups, solver backends, scripts, or updated scaling/benchmark results, update `README.md` and `REPORT.md`, run `gds_chunks.py split outputs --untrack` for any `.gds` $\ge 25\ \text{MB}$, verify `pytest -q`, and commit & push the results.
+### 6. Always Run Full End-to-End Pipeline & Update `REPORT.md`
+Whenever `/capacitor` is invoked, **perform all steps end-to-end**:
+1. Run `run_capacitor_pipeline.py` (with `--spec` or `--topology`, `--require-pareto-or-novel`, DRC, surrogate, GDSII export, KLayout PNG rendering, and `openEMS`/`DeviceCAD` job generation).
+2. Add a concise architectural & coupling-physics description for the new design in `TOPOLOGY_DESCRIPTIONS` inside `examples/study_size_scaling.py`.
+3. Regenerate `REPORT.md` (`PYTHONPATH=src python3 examples/study_size_scaling.py --replot`) so `REPORT.md` includes the layout image, design description, cumulative DB table, and ablation summary.
+4. Run `gds_chunks.py split outputs --untrack` for any `.gds` $\ge 25\ \text{MB}$ and verify `pytest -q` passes.

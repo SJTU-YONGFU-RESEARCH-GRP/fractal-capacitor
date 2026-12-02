@@ -1,20 +1,20 @@
 {
-  "design_name": "kaust_fractal_tree_3L_S4",
-  "gds_file": "kaust_fractal_tree_3L_S4.gds",
+  "design_name": "trial_quad_spiral_3L",
+  "gds_file": "trial_quad_spiral_3L.gds",
   "units": "um",
   "terminals": {
     "P_plus": [
       {
         "layer": "M1",
-        "x": -0.12000000000000001,
-        "y": 1.995
+        "x": 0.0,
+        "y": 0.0
       }
     ],
     "P_minus": [
       {
         "layer": "M1",
-        "x": 4.670000000000001,
-        "y": 1.995
+        "x": 5.92,
+        "y": 0.0
       }
     ]
   },
@@ -86,21 +86,21 @@
   },
   "ablation_jobs": [
     {
-      "name": "kaust_fractal_tree_3L_S4_only_M1",
+      "name": "trial_quad_spiral_3L_only_M1",
       "active_layers": [
         "M1"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "kaust_fractal_tree_3L_S4_only_M2",
+      "name": "trial_quad_spiral_3L_only_M2",
       "active_layers": [
         "M2"
       ],
       "purpose": "Isolate single-layer C_lat + C_fringe"
     },
     {
-      "name": "kaust_fractal_tree_3L_S4_only_M3",
+      "name": "trial_quad_spiral_3L_only_M3",
       "active_layers": [
         "M3"
       ],

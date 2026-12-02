@@ -7,6 +7,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from momcap.ablation import run_ablation_experiment
 from momcap.export_gds import export_gds
 from momcap.optimize import (
     SAObjective,
@@ -32,11 +33,29 @@ def main() -> int:
         default="outputs/search",
         help="Output directory for JSON, Pareto SVGs, and SA GDS/PNGs",
     )
+    parser.add_argument(
+        "--ablation",
+        action="store_true",
+        help="Run 3-regime ICAS ablation (unguided_sa vs density_locked vs pareto_novelty_db)",
+    )
+    parser.add_argument("--budget", type=int, default=12, help="Evaluation budget per regime for --ablation")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     stk = get_stackup_preset(args.stackup, num_layers=3)
+
+    if args.ablation:
+        traces = run_ablation_experiment(stk, budget=args.budget, seed=args.seed, out_dir=out_dir)
+        print(f"Ablation Summary (budget={args.budget} per regime on {args.stackup}):")
+        print(f"{'Regime':20s} | {'DRC':>5s} | {'Acc':>5s} | {'HV_3D':>8s} | {'Div':>6s} | {'Max D/L':>7s} | {'Max Q':>8s}")
+        print("-" * 74)
+        for t in traces:
+            print(
+                f"{t.regime:20s} | {t.drc_passed:5d} | {t.accepted:5d} | {t.final_hypervolume:8.5f} | "
+                f"{t.final_diversity:6.4f} | {t.best_density_per_layer:7.4f} | {t.best_q_5ghz:8.1f}"
+            )
+        return 0
 
     candidates = sweep_topologies(stk, layers_list=(1, 2, 3), include_extended=True)
     sa_objectives: tuple[SAObjective, ...] = ("density", "q_factor", "c_sub_ratio", "fom_rf", "c_area")

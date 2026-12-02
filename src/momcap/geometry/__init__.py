@@ -2,6 +2,7 @@
 
 from momcap.geometry.base import CapacitorLayout, Port, Rect, Via
 from momcap.geometry.compact_comb import generate_compact_comb_mom
+from momcap.geometry.declarative import compile_topology_spec
 from momcap.geometry.dense_tab_comb import generate_dense_tab_comb_mom
 from momcap.geometry.dual_spiral import generate_dual_spiral_mom
 from momcap.geometry.fingers import generate_finger_mom
@@ -32,6 +33,7 @@ __all__ = [
     "Port",
     "Rect",
     "Via",
+    "compile_topology_spec",
     "generate_compact_comb_mom",
     "generate_dense_tab_comb_mom",
     "generate_dual_spiral_mom",
