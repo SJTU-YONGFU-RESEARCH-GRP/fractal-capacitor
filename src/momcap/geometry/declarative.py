@@ -380,11 +380,13 @@ def _compile_mortise_tenon(spec: dict[str, Any], stackup: StackupConfig) -> Capa
             spine_y0 = _snap(s_max + recess_um, grid)
             layout.add_rect(l_idx, sx0, spine_y0, sx1, top_bar_y0 + 1e-5, "+")
 
-            y = _snap(s_max + recess_um + 0.035, grid)
+            y_start = _snap(s_max + recess_um + 0.005, grid)
             idx = 0
-            while y + 0.5 * w <= total_h - s_max - 0.01:
-                fy0 = _snap(y - 0.5 * w, grid)
+            while True:
+                fy0 = _snap(y_start + idx * pitch, grid)
                 fy1 = _snap(fy0 + w, grid)
+                if fy1 > total_h - s_max - 0.01:
+                    break
                 term: Terminal = "+" if ((idx + l_idx) % 2 == 0) else "-"
                 if term == "+":
                     lx0 = _snap(cav_x0 + s + 0.005, grid)
@@ -400,7 +402,6 @@ def _compile_mortise_tenon(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                         layout.add_rect(l_idx, cav_x0 - 1e-5, fy0, lx1, fy1, "-")
                     if rx0 < cav_x1:
                         layout.add_rect(l_idx, rx0, fy0, cav_x1 + 1e-5, fy1, "-")
-                y = _snap(y + pitch, grid)
                 idx += 1
 
     if add_vias and n_layers > 1:
@@ -460,10 +461,20 @@ def _compile_tiled_spiral(spec: dict[str, Any], stackup: StackupConfig) -> Capac
     r_min = 0.45
 
     def _add_seg(l_idx: int, x0: float, y0: float, x1: float, y1: float, w: float, term: Terminal) -> None:
-        rx0 = _snap(min(x0, x1) - 0.5 * w, grid)
-        ry0 = _snap(min(y0, y1) - 0.5 * w, grid)
-        rx1 = _snap(max(x0, x1) + 0.5 * w, grid)
-        ry1 = _snap(max(y0, y1) + 0.5 * w, grid)
+        # Use deterministic floor-half-up snapping so opposite signs never shift gap by 0.005 um
+        def _det_snap(val: float) -> float:
+            return round(math.floor(val / grid + 0.5 + 1e-9) * grid, 4)
+
+        if abs(x1 - x0) >= abs(y1 - y0):
+            rx0 = _det_snap(min(x0, x1) - 0.5 * w)
+            rx1 = _det_snap(max(x0, x1) + 0.5 * w)
+            ry0 = _det_snap(y0 - 0.5 * w)
+            ry1 = round(ry0 + w, 4)
+        else:
+            rx0 = _det_snap(x0 - 0.5 * w)
+            rx1 = round(rx0 + w, 4)
+            ry0 = _det_snap(min(y0, y1) - 0.5 * w)
+            ry1 = _det_snap(max(y0, y1) + 0.5 * w)
         layout.add_rect(l_idx, rx0, ry0, rx1, ry1, term)
 
     def _rot90(pts: list[tuple[float, float]], times: int) -> list[tuple[float, float]]:
@@ -623,24 +634,30 @@ def _compile_chord_fractal(spec: dict[str, Any], stackup: StackupConfig) -> Capa
         for k in range(n_steps):
             offset = _snap(k * p, grid)
             term: Terminal = "+" if ((k + l_idx) % 2 == 0) else "-"
+            # Interleaved L-chords: both '+' and '-' step inward by k*p from top-left / bottom-right
+            # Horizontal leg from left ('+') or right ('-') + vertical leg from top ('+') or bottom ('-')
             if term == "+":
-                hx0 = _snap(offset, grid)
                 hy1 = _snap(core_h - offset, grid)
-                hy0 = _snap(hy1 - w, grid)
-                vx1 = _snap(offset + w, grid)
-                if hx0 < core_w - offset - s - w:
-                    layout.add_rect(l_idx, left_x0 + rail_w, hy0, _snap(core_w - offset - s - 0.005, grid), hy1, "+")
-                if hy0 > offset + s + w:
-                    layout.add_rect(l_idx, hx0, _snap(offset + s + 0.005, grid), vx1, top_y0, "+")
+                hy0 = round(hy1 - w, 4)
+                hx1 = _snap(core_w - offset - s - 0.005, grid)
+                vx0 = _snap(offset, grid)
+                vx1 = round(vx0 + w, 4)
+                vy0 = _snap(offset + s + 0.005, grid)
+                if hx1 > left_x0 + rail_w + w:
+                    layout.add_rect(l_idx, left_x0 + rail_w, hy0, hx1, hy1, "+")
+                if top_y0 > vy0 + w:
+                    layout.add_rect(l_idx, vx0, vy0, vx1, top_y0, "+")
             else:
                 hy0 = _snap(offset, grid)
-                hy1 = _snap(hy0 + w, grid)
+                hy1 = round(hy0 + w, 4)
+                hx0 = _snap(offset + s + 0.005, grid)
                 vx1 = _snap(core_w - offset, grid)
-                vx0 = _snap(vx1 - w, grid)
-                if offset + s + w < vx1:
-                    layout.add_rect(l_idx, _snap(offset + s + 0.005, grid), hy0, right_x0, hy1, "-")
-                if hy1 < core_h - offset - s - w:
-                    layout.add_rect(l_idx, vx0, bot_y0 + rail_w, vx1, _snap(core_h - offset - s - 0.005, grid), "-")
+                vx0 = round(vx1 - w, 4)
+                vy1 = _snap(core_h - offset - s - 0.005, grid)
+                if right_x0 > hx0 + w:
+                    layout.add_rect(l_idx, hx0, hy0, right_x0, hy1, "-")
+                if vy1 > bot_y0 + rail_w + w:
+                    layout.add_rect(l_idx, vx0, bot_y0 + rail_w, vx1, vy1, "-")
 
     if add_vias and n_layers > 1:
         for l_idx in range(n_layers - 1):
