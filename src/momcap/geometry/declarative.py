@@ -1131,11 +1131,15 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
                 return math.sin(4.0 * math.pi * px_n) * math.cos(4.0 * math.pi * py_n) + 0.5 * math.cos(8.0 * r)
             if fmode == "harmonic":
                 return math.cos(6.0 * math.pi * px_n + 1.5 * py_n) + math.sin(6.0 * math.pi * py_n - 1.5 * px_n)
+            if fmode == "archimedean":
+                return math.cos(14.0 * r + 2.0 * theta)
             return math.sin(8.0 * r)
 
+        jitter = float(spec.get("jitter", 0.05))
+
         def _edge_weight(u: tuple[int, int], v: tuple[int, int]) -> float:
-            # Follow equipotential contours (minimal |phi(u) - phi(v)|) + small jitter for organic branching
-            return abs(_phi(u) - _phi(v)) + 0.05 * rng.random()
+            # Follow equipotential contours (minimal |phi(u) - phi(v)|) + configurable jitter
+            return abs(_phi(u) - _phi(v)) + jitter * rng.random()
 
         # Prim's MST from top-left (0, ny-1)
         start = (0, ny - 1)

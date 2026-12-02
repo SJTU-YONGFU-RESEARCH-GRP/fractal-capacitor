@@ -180,6 +180,11 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "(`moire`, `vortex`, `dipole`) with via-strapped internal (`-`, `+`) busbar spines; pushes `Q@5GHz` to `2939.1` at "
         "`1.679 fF/µm²` (`0.560 fF/µm²/L`, `hv_gain = 0.000698`)."
     ),
+    "decl_archimedean_spiral_mst_3L": (
+        "Declarative-IR (`field_mst`, `archimedean` spiral equipotential field `cos(14r + 2θ)`, `jitter=0.005`, `z_invert_odd=true`) "
+        "smooth spiral-contour MST paired with its planar-dual counter-electrode; sets a new peak density of `2.323 fF/µm²` "
+        "(`0.774 fF/µm²/L`, +38.2% over `fingers_alternating`) with `8.0% C_area`, `Q@5GHz = 718.0`, and `hv_gain = 0.069195`."
+    ),
 }
 
 
@@ -437,13 +442,14 @@ def build_layout_for_size(
     elif topology == "decl_hilbert_dual_3L":
         spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
         unit = compile_topology_spec(spec, stackup)
-    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L"):
+    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L"):
         spec_map = {
             "decl_field_mst_3L": "outputs/specs/field_mst_3L.json",
             "decl_field_mst_zinv_3L": "outputs/specs/field_mst_zinv_3L.json",
             "decl_multigrid_mst_3L": "outputs/specs/multigrid_mst_3L.json",
             "decl_moire_5col_3L": "outputs/specs/moire_5col_3L.json",
             "decl_moire_8col_3L": "outputs/specs/moire_8col_3L.json",
+            "decl_archimedean_spiral_mst_3L": "outputs/specs/archimedean_spiral_mst_3L.json",
         }
         spec = json.loads(Path(spec_map[topology]).read_text(encoding="utf-8"))
         spec["size_um"] = float(target_um)
@@ -790,6 +796,7 @@ def main() -> None:
         (stk3, "decl_multigrid_mst_3L"),
         (stk3, "decl_moire_5col_3L"),
         (stk3, "decl_moire_8col_3L"),
+        (stk3, "decl_archimedean_spiral_mst_3L"),
     ]
 
     if args.replot and cache_json.exists():

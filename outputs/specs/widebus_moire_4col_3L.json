@@ -1,0 +1,12 @@
+{
+  "name": "decl_widebus_moire_4col_3L",
+  "mode": "multigrid_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.45,
+  "gx": 4,
+  "z_invert_odd": true,
+  "field_modes": ["moire", "vortex", "dipole"],
+  "add_vias": true,
+  "seed": 144
+}

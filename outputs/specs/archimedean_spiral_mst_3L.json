@@ -1,0 +1,12 @@
+{
+  "name": "decl_archimedean_spiral_mst_3L",
+  "mode": "field_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "field_modes": ["archimedean", "archimedean", "archimedean"],
+  "jitter": 0.005,
+  "z_invert_odd": true,
+  "add_vias": true,
+  "seed": 123
+}
