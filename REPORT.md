@@ -54,6 +54,7 @@
   - [3L `decl_chebyshev_4col_3L` (20×20 µm)](#3l-decl_chebyshev_4col_3l-2020-µm)
   - [3L `decl_chebyshev_5col_3L` (20×20 µm)](#3l-decl_chebyshev_5col_3l-2020-µm)
   - [3L `decl_chebyshev_zero_jitter_3L` (20×20 µm)](#3l-decl_chebyshev_zero_jitter_3l-2020-µm)
+  - [3L `decl_chebyshev_7col_3L` (20×20 µm)](#3l-decl_chebyshev_7col_3l-2020-µm)
 
 ---
 
@@ -425,3 +426,8 @@ Declarative-IR (`multigrid_mst`, `gx=5`, `chebyshev` $L_\infty$ spiral field, `j
 Declarative-IR (`field_mst`, `chebyshev` $L_\infty$ spiral field, `jitter=0.0`, `z_invert_odd=true`) deterministic zero-jitter concentric spiral MST paired with its planar-dual counter-electrode; sets the highest recorded density of `2.410 fF/µm²` (`0.803 fF/µm²/L`, +43.4% over `fingers_alternating`) with `Q@5GHz = 692.1` (`hv_gain = 0.000155`).
 
 ![3L `decl_chebyshev_zero_jitter_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_zero_jitter_3L_20um.png)
+
+### 3L `decl_chebyshev_7col_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=7`, `rail_width_um=0.22`, `chebyshev` $L_\infty$ spiral field, `jitter=0.001`, `z_invert_odd=true`) 7-column parallel-fed Chebyshev spiral MST with via-strapped internal (`-`, `+`) busbar spines; pushes `Q@5GHz` to `3181.0` at `1.647 fF/µm²` (`0.549 fF/µm²/L`, `hv_gain = 0.000415`).
+
+![3L `decl_chebyshev_7col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_7col_3L_20um.png)
