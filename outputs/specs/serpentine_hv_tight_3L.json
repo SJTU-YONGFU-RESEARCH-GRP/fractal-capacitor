@@ -1,0 +1,12 @@
+{
+  "name": "decl_serpentine_hv_tight_3L",
+  "mode": "field_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.14,
+  "jitter": 0.001,
+  "z_invert_odd": true,
+  "field_modes": ["serpentine_h", "serpentine_v", "serpentine_h"],
+  "add_vias": true,
+  "seed": 801
+}

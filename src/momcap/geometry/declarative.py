@@ -1141,6 +1141,16 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
                 return math.cos(24.0 * max(0.75 * abs(px_n), 1.15 * abs(py_n)) + 0.5 * theta)
             if fmode == "diamond":
                 return math.cos(20.0 * (abs(px_n) + abs(py_n)))
+            if fmode == "serpentine_h":
+                return py_n + 0.01 * abs(px_n)
+            if fmode == "serpentine_v":
+                return px_n + 0.01 * abs(py_n)
+            if fmode == "squircle_l4":
+                return math.cos(22.0 * ((px_n ** 4 + py_n ** 4) ** 0.25) + 0.5 * theta)
+            if fmode == "hyperbolic_cross":
+                return math.cos(26.0 * math.sqrt(abs(px_n * py_n) + 1e-6) + 0.3 * theta)
+            if fmode == "fermat_spiral":
+                return math.cos(18.0 * math.sqrt(r + 1e-6) + 2.0 * theta)
             return math.sin(8.0 * r)
 
         jitter = float(spec.get("jitter", 0.05))
@@ -1433,6 +1443,16 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                         rx_m = px_n * math.cos(ang) - py_n * math.sin(ang)
                         ry_m = px_n * math.sin(ang) + py_n * math.cos(ang)
                         return math.cos(5.0 * math.pi * px_n) + math.cos(5.0 * math.pi * rx_m) + 0.5 * math.sin(4.0 * math.pi * ry_m)
+                    if fmode == "serpentine_h":
+                        return py_n + 0.01 * abs(px_n)
+                    if fmode == "serpentine_v":
+                        return px_n + 0.01 * abs(py_n)
+                    if fmode == "squircle_l4":
+                        return math.cos(22.0 * ((px_n ** 4 + py_n ** 4) ** 0.25) + 0.5 * theta)
+                    if fmode == "hyperbolic_cross":
+                        return math.cos(26.0 * math.sqrt(abs(px_n * py_n) + 1e-6) + 0.3 * theta)
+                    if fmode == "fermat_spiral":
+                        return math.cos(18.0 * math.sqrt(r + 1e-6) + 2.0 * theta)
                     return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
 
                 jitter_mg = float(spec.get("jitter", 0.04))

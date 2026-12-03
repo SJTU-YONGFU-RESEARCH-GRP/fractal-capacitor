@@ -161,6 +161,20 @@ function setupDatabaseControls() {
 function renderDatabase() {
   const q = document.getElementById('db-search').value.trim().toLowerCase();
   let rows = DATA.scaling.filter(r => r.target_um === dbSize && r.num_layers === 3);
+  if (dbSize === 20 && Array.isArray(DATA.ai_gallery)) {
+    const seen = new Set(rows.map(r => r.topology));
+    for (const g of DATA.ai_gallery) {
+      if (!seen.has(g.topology)) {
+        rows.push({
+          ...g,
+          num_layers: 3,
+          target_um: 20,
+          is_ai: g.topology.startsWith('decl_'),
+        });
+        seen.add(g.topology);
+      }
+    }
+  }
   if (q) rows = rows.filter(r => r.topology.toLowerCase().includes(q));
 
   rows.sort((a, b) => {
@@ -655,7 +669,8 @@ function openCompareModal() {
   } else {
     const items = compareList.map(k => {
       const [topo, nl, sz] = k.split('|');
-      return DATA.scaling.find(r => r.topology === topo && r.num_layers === Number(nl) && r.target_um === Number(sz));
+      return DATA.scaling.find(r => r.topology === topo && r.num_layers === Number(nl) && r.target_um === Number(sz))
+        || (Number(nl) === 3 && Number(sz) === 20 && Array.isArray(DATA.ai_gallery) ? DATA.ai_gallery.find(g => g.topology === topo) : null);
     }).filter(Boolean);
     body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Metric</th>${items.map(i => `<th class="mono">${i.topology}</th>`).join('')}</tr></thead><tbody>
       <tr><td>C_total (fF)</td>${items.map(i => `<td class="mono">${i.c_total_ff}</td>`).join('')}</tr>
@@ -680,7 +695,7 @@ const PANEL_COORDS = [
 
 window.openImageModal = function (title, src) {
   modalImgState = { title, src, panel: -1, imgObj: null };
-  document.getElementById('img-modal-title').textContent = title + ' (20×20 µm)';
+  document.getElementById('img-modal-title').textContent = title;
   document.getElementById('img-modal').style.display = 'flex';
   document.querySelectorAll('.subplot-btn').forEach(b => {
     b.classList.toggle('active', Number(b.dataset.panel) === -1);
