@@ -1,4 +1,4 @@
-"""Auto-generated openEMS FDTD simulation for decl_chebyshev_zero_jitter_3L."""
+"""Auto-generated openEMS FDTD simulation for decl_chebyshev_7col_3L."""
 import json
 from pathlib import Path
 import numpy as np
