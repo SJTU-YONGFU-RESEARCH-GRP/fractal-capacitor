@@ -33,7 +33,8 @@ const FAMILY_COLORS = {
 };
 
 const SCALING_PALETTE = [
-  '#151b20', '#22bfd7', '#f38469', '#8275e8', '#0d9488', '#ffc83e', '#b7df69', '#d946ef'
+  '#151b20', '#22bfd7', '#f38469', '#8275e8', '#0d9488', '#ffc83e', '#b7df69', '#d946ef',
+  '#ef4444', '#3b82f6', '#10b981', '#f97316', '#6366f1', '#14b8a6', '#eab308', '#ec4899'
 ];
 
 async function init() {
@@ -521,13 +522,19 @@ window.showParetoDetail = function (idx) {
 function renderScaling() {
   const focusTopos = [
     'native_pitch_comb', 'dual_spiral', 'kaust_fractal_tree', 'kaust_woven',
-    'fingers_aligned', 'peano_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L'
+    'fingers_aligned', 'peano_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L',
+    'decl_chebyshev_zero_jitter_3L', 'decl_chebyshev_4col_tight_3L',
+    'decl_moire_6col_tight_3L', 'decl_saddle_7col_tight_3L'
   ];
   let rows = DATA.scaling.filter(r => r.num_layers === 3);
   if (scaleSet === 'key') rows = rows.filter(r => focusTopos.includes(r.topology));
   const byTopo = {};
   rows.forEach(r => { (byTopo[r.topology] = byTopo[r.topology] || []).push(r); });
-  Object.values(byTopo).forEach(arr => arr.sort((a, b) => a.target_um - b.target_um));
+  Object.keys(byTopo).forEach(k => {
+    if (byTopo[k].length < 2) delete byTopo[k];
+    else byTopo[k].sort((a, b) => a.target_um - b.target_um);
+  });
+  rows = Object.values(byTopo).flat();
 
   const topoKeys = Object.keys(byTopo).sort((a, b) => {
     const va = byTopo[a][byTopo[a].length - 1][scaleMetric];
@@ -605,8 +612,12 @@ function renderScaling() {
 function renderBreakdown() {
   const keyTopos = [
     'fingers_aligned', 'native_pitch_comb', 'dense_tab_comb', 'dual_spiral',
-    'kaust_fractal_tree', 'kaust_woven', 'voxel_woven', 'hilbert_alternating',
-    'peano_alternating', 'cross_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L'
+    'kaust_fractal_tree', 'kaust_woven', 'voxel_woven', 'voxel_checkerboard',
+    'hilbert_aligned', 'hilbert_alternating', 'peano_aligned', 'peano_alternating',
+    'cross_aligned', 'cross_alternating',
+    'decl_cross_lattice_3L', 'decl_meander_weave_3L', 'decl_hilbert_dual_3L', 'decl_mortise_tenon_3L',
+    'decl_chebyshev_zero_jitter_3L', 'decl_chebyshev_4col_tight_3L',
+    'decl_moire_6col_tight_3L', 'decl_saddle_7col_tight_3L'
   ];
   let rows = DATA.scaling.filter(r => r.num_layers === 3 && r.target_um === brkSize);
   if (brkSet === 'key') rows = rows.filter(r => keyTopos.includes(r.topology));
