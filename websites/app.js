@@ -88,7 +88,7 @@ function getDisplayName(topology) {
 function getLayoutImage(topology) {
   const fname = `3L_${topology}_20um.png`;
   if (DATA && DATA.available_images && DATA.available_images.includes(fname)) {
-    return `assets/images/${fname}`;
+    return `assets/images/${fname}?v=3`;
   }
   return null;
 }
@@ -272,7 +272,8 @@ function renderGallery() {
   }).sort((a, b) => b.score - a.score);
 
   document.getElementById('ai-gallery-grid').innerHTML = scored.map((item, idx) => {
-    const imgSrc = item.image.startsWith('assets/images/') ? item.image : `assets/images/${item.image}`;
+    const rawImg = item.image.startsWith('assets/images/') ? item.image : `assets/images/${item.image}`;
+    const imgSrc = `${rawImg}?v=3`;
     const dname = getDisplayName(item.topology);
     return `
     <div class="gallery-card">
