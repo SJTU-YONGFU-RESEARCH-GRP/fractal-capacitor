@@ -641,7 +641,7 @@ window.downloadModalPng = function (dpi) {
   const img = modalImgState.imgObj;
   if (!img) return;
   const pIdx = modalImgState.panel;
-  const targetPx = dpi >= 1200 ? 3200 : 2400;
+  const targetPx = dpi >= 1200 ? 3200 : (dpi >= 600 ? 2400 : 1600);
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
 
