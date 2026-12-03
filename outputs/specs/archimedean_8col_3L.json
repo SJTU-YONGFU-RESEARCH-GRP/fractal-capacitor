@@ -1,0 +1,13 @@
+{
+  "name": "decl_archimedean_8col_3L",
+  "mode": "multigrid_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.35,
+  "gx": 8,
+  "jitter": 0.002,
+  "z_invert_odd": true,
+  "field_modes": ["archimedean", "archimedean", "archimedean"],
+  "add_vias": true,
+  "seed": 502
+}

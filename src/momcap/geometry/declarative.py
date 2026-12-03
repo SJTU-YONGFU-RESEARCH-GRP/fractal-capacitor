@@ -1334,7 +1334,7 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
     n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
     size_um = float(spec.get("size_um", 20.0))
     rail_w = float(spec.get("rail_width_um", 0.24))
-    gx = max(2, min(6, int(spec.get("gx", 3))))
+    gx = max(2, min(10, int(spec.get("gx", 3))))
     z_invert_odd = bool(spec.get("z_invert_odd", True))
     field_modes: list[str] = list(spec.get("field_modes", ["vortex", "dipole", "harmonic"]))
     seed = int(spec.get("seed", 42))
