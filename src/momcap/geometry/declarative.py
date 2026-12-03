@@ -1135,6 +1135,10 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
                 return math.cos(14.0 * r + 2.0 * theta)
             if fmode == "chirped_spiral":
                 return math.cos(24.0 * r * r + 2.0 * theta)
+            if fmode == "chebyshev":
+                return math.cos(22.0 * max(abs(px_n), abs(py_n)) + 0.5 * theta)
+            if fmode == "diamond":
+                return math.cos(20.0 * (abs(px_n) + abs(py_n)))
             return math.sin(8.0 * r)
 
         jitter = float(spec.get("jitter", 0.05))

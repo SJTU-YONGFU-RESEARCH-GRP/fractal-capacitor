@@ -48,6 +48,7 @@
   - [3L `decl_archimedean_spiral_mst_3L` (20×20 µm)](#3l-decl_archimedean_spiral_mst_3l-2020-µm)
   - [3L `decl_archimedean_4col_3L` (20×20 µm)](#3l-decl_archimedean_4col_3l-2020-µm)
   - [3L `decl_archimedean_2col_3L` (20×20 µm)](#3l-decl_archimedean_2col_3l-2020-µm)
+  - [3L `decl_chebyshev_spiral_3L` (20×20 µm)](#3l-decl_chebyshev_spiral_3l-2020-µm)
 
 ---
 
@@ -389,3 +390,8 @@ Declarative-IR (`multigrid_mst`, `gx=4`, `archimedean` spiral field, `jitter=0.0
 Declarative-IR (`multigrid_mst`, `gx=2`, `archimedean` spiral field, `jitter=0.002`, `z_invert_odd=true`) 2-column parallel-fed Archimedean spiral MST with central via-strapped (`-`, `+`) busbar spines; achieves `2.176 fF/µm²` (`0.725 fF/µm²/L`, +29.5% over `fingers_alternating`) with `8.1% C_area`, `Q@5GHz = 1317.0`, and `hv_gain = 0.003744`.
 
 ![3L `decl_archimedean_2col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_archimedean_2col_3L_20um.png)
+
+### 3L `decl_chebyshev_spiral_3L` (20×20 µm)
+Declarative-IR (`field_mst`, `chebyshev` $L_\infty$ spiral equipotential field `cos(22 max(|x|,|y|) + 0.5θ)`, `jitter=0.001`, `z_invert_odd=true`) Manhattan-aligned concentric spiral MST paired with its planar-dual counter-electrode; sets a new peak density of `2.409 fF/µm²` (`0.803 fF/µm²/L`, +43.3% over `fingers_alternating`) with `Q@5GHz = 692.4` and `hv_gain = 0.030470`.
+
+![3L `decl_chebyshev_spiral_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_spiral_3L_20um.png)

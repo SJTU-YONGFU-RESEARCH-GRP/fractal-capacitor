@@ -9,7 +9,9 @@
 
 ## 1. Core Thesis & Key Claims
 
-Conventional on-chip MOM capacitor studies optimize a single geometry family (e.g., interdigitated combs, Hilbert/Moore/Chord fractals, or spirals) for a single metric (capacitance density or matching) at a fixed footprint. This work establishes a **unified, DRC-clean declarative topology framework** (`unit_cell_tiling`, `lsystem`, `routing_graph`, and parameterized generators) coupled with an analytical/semi-empirical surrogate and 3D EM verification (`openEMS` / `DeviceCAD`) to systematically map the **3D Pareto frontier** across:
+Conventional on-chip MOM capacitor studies optimize a single geometry family (e.g., interdigitated combs, Hilbert/Moore/Chord fractals, or spirals) for a single metric (capacitance density or matching) at a fixed footprint. In practice, circuit requirements diverge sharply by domain: **mixed-signal circuits** (e.g., SAR-ADC capacitive DACs, calibration arrays, and decoupling) prioritize area density, symmetry/matching, and substrate noise isolation ($C_{\text{total}}/C_{\text{sub}}$), whereas **RF circuits** (e.g., resonators, matching networks, and VCO tanks) are dominated by multi-GHz quality factor ($Q$). Moreover, because multiple distinct 3D geometries can achieve nearly identical ("iso-Pareto") electrical performance (e.g., 3L `native_pitch_comb` at `1.747 fF/µm²` vs. 3L `dual_spiral` at `1.746 fF/µm²`), **unique capacitor patterns also serve as a practical form of IP protection**—enabling foundries and design houses to differentiate proprietary PDK cells, embed layout watermarks, and raise the bar against physical cloning/reverse engineering without sacrificing electrical performance.
+
+This work establishes an **agentic, DRC-clean declarative topology framework** (`unit_cell_tiling`, `lsystem`, `routing_graph`, and parameterized generators) coupled with an analytical/semi-empirical surrogate, 3D EM verification (`openEMS` / `DeviceCAD`), and a strict Pareto/novelty gate (`--require-pareto-or-novel`) to systematically map the **3D Pareto frontier** and discover **novel, iso-Pareto topologies** across:
 1. **Per-layer capacitance density** ($\text{density}/L$ in $\text{fF}/\mu\text{m}^2/\text{layer}$),
 2. **RF quality factor** ($\log_{10} Q @ 5\ \text{GHz}$, governed by $R_s$ and bus/via strapping), and
 3. **Substrate isolation ratio** ($C_{\text{total}} / C_{\text{sub}}$),
@@ -39,14 +41,15 @@ across footprints from $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}
 ## 3. Section-by-Section Manuscript Outline
 
 1. **Title & Abstract** (~200 words)
-   - Problem: lack of unified, DRC-verified, multi-objective comparison across fractal, woven, spiral, and comb MOM topologies in nanometer BEOL.
-   - Approach: declarative topology IR + analytical/EM surrogate + 3D Pareto hypervolume search across 1–3 layers and $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$.
-   - Headline numbers: peak $1.747\ \text{fF}/\mu\text{m}^2$ (`0.582 fF/µm²/L`), $1\text{L}\to 2\text{L}\to 3\text{L}$ scaling, Pareto-optimal families across density/$Q$/$C_{\text{sub}}$, and EM validation error.
+   - Problem: lack of unified, DRC-verified, multi-objective comparison across fractal, woven, spiral, and comb MOM topologies in nanometer BEOL, despite diverging needs in mixed-signal (density, matching, $C_{\text{total}}/C_{\text{sub}}$) vs. RF ($Q$) circuits and growing interest in proprietary layout diversity for IP protection.
+   - Approach: agentic exploration over a declarative topology IR + analytical/EM surrogate + 3D Pareto hypervolume search across 1–3 layers and $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}$.
+   - Headline numbers: peak $1.747\ \text{fF}/\mu\text{m}^2$ (`0.582 fF/µm²/L`), $1\text{L}\to 2\text{L}\to 3\text{L}$ scaling, iso-Pareto diversity across density/$Q$/$C_{\text{sub}}$ families, and EM validation error.
 
 2. **Section I — Introduction**
    - Motivation: BEOL lateral-flux MOM capacitors in FinFET/nanometer CMOS (no extra MIM masks, improved density with pitch scaling).
-   - Tension between capacitance density, series resistance $R_s$ / RF $Q$, and substrate parasitic $C_{\text{sub}}$.
-   - Summary of 4 concrete contributions (Declarative IR, Surrogate + EM Ablation, 1–3L Size-Scaling Benchmark, Pareto-Gated Topology Discovery).
+   - Application-driven trade-offs: **mixed-signal** (SAR-ADC capacitive DACs, calibration, decoupling — favoring density, symmetry, and substrate isolation) vs. **RF** (resonators, matching, VCOs — favoring low $R_s$ and high $Q$).
+   - **Iso-Pareto IP Protection Motivation:** Multiple distinct geometries occupy the same SOTA Pareto frontier; foundries and design houses can leverage agentic exploration to synthesize unique, DRC-clean capacitor patterns (PDK differentiation, layout watermarking, anti-cloning) without performance degradation.
+   - Summary of 4 concrete contributions (Declarative IR, Surrogate + EM Ablation, 1–3L Size-Scaling Benchmark, Agentic Pareto-Gated Topology Discovery for Performance & IP Diversity).
 
 3. **Section II — Prior Art & Taxonomy of Fractal/Algorithmic MOM Topologies**
    - Concise synthesis of the 12 analyzed papers in [PAPERS.md](publications/docs/PAPERS.md) grouped by coupling mechanism:
@@ -66,7 +69,7 @@ across footprints from $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}
    - **Footprint Scaling ($10\times 10 \to 100\times 100\ \mu\text{m}$):** Busbar overhead decay and asymptotic density convergence.
    - **Layer Scaling ($1\text{L} \to 2\text{L} \to 3\text{L}$):** Near-linear $1\times \to 2\times \to 3\times$ scaling (`0.540` $\to$ `1.025` $\to$ `1.579 fF/µm²` at $100\times 100\ \mu\text{m}$ for `fingers_aligned`, up to `1.747 fF/µm²` for `native_pitch_comb`).
    - **Coupling Breakdown ($C_{\text{lat}}$ vs. $C_{\text{area}}$ vs. $C_{\text{fringe}}$):** Why `native_pitch_comb` / `dual_spiral` win on density while `kaust_woven` / `peano_alternating` / `decl_cross_lattice_3L` win on $Q$.
-   - **3D Pareto Frontier Analysis:** Trade-off surface across $(\text{density}/L, \log_{10} Q @ 5\ \text{GHz}, C_{\text{total}}/C_{\text{sub}})$.
+   - **3D Pareto Frontier & Iso-Pareto Diversity Analysis:** Trade-off surface across $(\text{density}/L, \log_{10} Q @ 5\ \text{GHz}, C_{\text{total}}/C_{\text{sub}})$, highlighting how distinct topological families (`native_pitch_comb` vs. `dual_spiral`; `voxel_woven` vs. `decl_cross_lattice_3L` / `decl_meander_weave_3L`) achieve iso-Pareto performance—enabling layout differentiation for IP protection without sacrificing SOTA metrics.
 
 6. **Section V — Full-Wave EM Validation & Layer Ablation**
    - Surrogate vs. `openEMS` FDTD / `DeviceCAD` correlation across representative Pareto-optimal topologies (`native_pitch_comb`, `dual_spiral`, `kaust_fractal_tree`, `kaust_woven`, `hilbert_woven`, `peano_alternating`, `voxel_woven`).
@@ -74,7 +77,8 @@ across footprints from $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}
    - Discussion of limitations (surrogate assumptions at mm-wave, skin/proximity effects, process variation / mismatch).
 
 7. **Section VI — Conclusion**
-   - Design guidelines for analog/RF/SAR-ADC engineers choosing a 1–3L MOM topology by target $(\text{density}/L, Q, C/C_{\text{sub}})$.
+   - Design guidelines for **mixed-signal** (data converters, calibration, decoupling) and **RF** engineers choosing a 1–3L MOM topology by target $(\text{density}/L, Q, C/C_{\text{sub}})$.
+   - Implications for foundries and design houses: how agentic Pareto exploration enables systematic synthesis of unique, proprietary capacitor patterns for IP protection while staying on the SOTA Pareto frontier.
 
 ---
 
