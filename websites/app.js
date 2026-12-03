@@ -1,0 +1,494 @@
+// MOMCAP Interactive Benchmark & Discovery Platform
+
+let DATA = null;
+let dbSize = 20;
+let dbLayer = '3';
+let dbSort = { key: 'density', dir: -1 };
+let compareList = [];
+
+let paretoDs = 'all';
+let paretoY = 'q_5ghz';
+let paretoYScale = 'log';
+let paretoOnly = false;
+
+let scaleMetric = 'density';
+let scaleLayer = 3;
+let brkSize = 10;
+
+const PRESETS = {
+  balanced:     { dens: 35, q: 30, csub: 20, nov: 15 },
+  mixed_signal: { dens: 50, q: 10, csub: 30, nov: 10 },
+  rf:           { dens: 15, q: 60, csub: 15, nov: 10 },
+  ip_unique:    { dens: 25, q: 20, csub: 15, nov: 40 },
+};
+
+const FAMILY_COLORS = {
+  'AI Declarative IR': '#22bfd7',
+  'Parallel & Vernier Combs': '#8275e8',
+  'Woven & 3D Lattices': '#b7df69',
+  'Space-Filling Curves & Trees': '#f38469',
+  'Symmetric Spirals': '#f38469',
+};
+
+const SCALING_PALETTE = [
+  '#151b20', '#22bfd7', '#f38469', '#8275e8', '#0d9488', '#ffc83e', '#b7df69', '#d946ef'
+];
+
+async function init() {
+  const res = await fetch('data/momcap_data.json');
+  DATA = await res.json();
+  setupTabs();
+  setupDatabaseControls();
+  setupGalleryControls();
+  setupBenchmarkControls();
+  setupModals();
+
+  renderDatabase();
+  renderGallery();
+  renderPareto();
+  renderScaling();
+  renderBreakdown();
+  renderLiterature();
+}
+
+function setupTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+}
+
+function setupDatabaseControls() {
+  document.getElementById('db-search').addEventListener('input', renderDatabase);
+  document.querySelectorAll('.db-size-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.db-size-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      dbSize = Number(b.dataset.size);
+      renderDatabase();
+    });
+  });
+  document.querySelectorAll('.db-layer-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.db-layer-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      dbLayer = b.dataset.layer;
+      renderDatabase();
+    });
+  });
+  document.querySelectorAll('#db-table th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      if (dbSort.key === key) dbSort.dir *= -1;
+      else { dbSort.key = key; dbSort.dir = key === 'topology' ? 1 : -1; }
+      renderDatabase();
+    });
+  });
+}
+
+function renderDatabase() {
+  const q = document.getElementById('db-search').value.trim().toLowerCase();
+  let rows = DATA.scaling.filter(r => r.target_um === dbSize);
+  if (dbLayer !== 'all') rows = rows.filter(r => r.num_layers === Number(dbLayer));
+  if (q) rows = rows.filter(r => r.topology.toLowerCase().includes(q));
+
+  rows.sort((a, b) => {
+    const va = a[dbSort.key], vb = b[dbSort.key];
+    if (typeof va === 'string') return va.localeCompare(vb) * dbSort.dir;
+    return (va - vb) * dbSort.dir;
+  });
+
+  const tbody = document.querySelector('#db-table tbody');
+  tbody.innerHTML = rows.map(r => {
+    const key = `${r.topology}|${r.num_layers}|${r.target_um}`;
+    const checked = compareList.includes(key) ? 'checked' : '';
+    const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">AI IR</span>` : '';
+    return `<tr>
+      <td><span class="mono" style="font-weight:700;">${r.topology}</span>${aiBadge}</td>
+      <td class="mono">${r.num_layers}L</td>
+      <td class="mono">${r.c_total_ff.toFixed(1)}</td>
+      <td class="mono" style="font-weight:700;">${r.density.toFixed(3)}</td>
+      <td class="mono">${r.density_per_layer.toFixed(3)}</td>
+      <td class="mono">${r.r_series_ohm.toFixed(3)}</td>
+      <td class="mono">${r.q_5ghz.toLocaleString()}</td>
+      <td class="mono">${r.c_csub_ratio.toFixed(1)}</td>
+      <td><input type="checkbox" ${checked} onchange="toggleCompare('${key}', this)"></td>
+    </tr>`;
+  }).join('');
+}
+
+window.toggleCompare = function(key, cb) {
+  if (cb.checked) {
+    if (compareList.length >= 3) {
+      cb.checked = false;
+      alert('You can compare up to 3 topologies at a time.');
+      return;
+    }
+    compareList.push(key);
+  } else {
+    compareList = compareList.filter(k => k !== key);
+  }
+  document.getElementById('compare-count-badge').textContent = compareList.length;
+};
+
+function setupGalleryControls() {
+  document.querySelectorAll('.preset-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const p = PRESETS[b.dataset.preset];
+      document.getElementById('w-dens').value = p.dens;
+      document.getElementById('w-q').value = p.q;
+      document.getElementById('w-csub').value = p.csub;
+      document.getElementById('w-nov').value = p.nov;
+      syncWeightLabels();
+      renderGallery();
+    });
+  });
+  ['w-dens', 'w-q', 'w-csub', 'w-nov'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
+      syncWeightLabels();
+      renderGallery();
+    });
+  });
+  syncWeightLabels();
+}
+
+function syncWeightLabels() {
+  const wd = Number(document.getElementById('w-dens').value);
+  const wq = Number(document.getElementById('w-q').value);
+  const wc = Number(document.getElementById('w-csub').value);
+  const wn = Number(document.getElementById('w-nov').value);
+  const tot = Math.max(1, wd + wq + wc + wn);
+  document.getElementById('w-dens-val').textContent = (wd / tot).toFixed(2);
+  document.getElementById('w-q-val').textContent = (wq / tot).toFixed(2);
+  document.getElementById('w-csub-val').textContent = (wc / tot).toFixed(2);
+  document.getElementById('w-nov-val').textContent = (wn / tot).toFixed(2);
+}
+
+function renderGallery() {
+  const wd = Number(document.getElementById('w-dens').value);
+  const wq = Number(document.getElementById('w-q').value);
+  const wc = Number(document.getElementById('w-csub').value);
+  const wn = Number(document.getElementById('w-nov').value);
+  const tot = Math.max(1, wd + wq + wc + wn);
+
+  const items = DATA.ai_gallery;
+  const maxD = Math.max(...items.map(x => x.density_per_layer), 1e-6);
+  const maxQ = Math.max(...items.map(x => Math.log10(Math.max(1, x.q_5ghz))), 1e-6);
+  const maxC = Math.max(...items.map(x => x.c_csub_ratio), 1e-6);
+  const maxN = Math.max(...items.map(x => x.novelty), 1e-6);
+
+  const scored = items.map(x => {
+    const sD = x.density_per_layer / maxD;
+    const sQ = Math.log10(Math.max(1, x.q_5ghz)) / maxQ;
+    const sC = x.c_csub_ratio / maxC;
+    const sN = x.novelty / maxN;
+    const score = (wd * sD + wq * sQ + wc * sC + wn * sN) / tot;
+    return { ...x, score };
+  }).sort((a, b) => b.score - a.score);
+
+  document.getElementById('ai-gallery-grid').innerHTML = scored.map((item, idx) => `
+    <div class="gallery-card">
+      <div class="gallery-thumb" onclick="openImageModal('${item.topology}', '${item.image}')">
+        <img src="${item.image}" alt="${item.topology} 20um 3L layout" loading="lazy">
+      </div>
+      <div class="gallery-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span class="tag tag-yellow">#${idx + 1} &middot; ${(item.score * 100).toFixed(1)}</span>
+          ${item.is_pareto ? '<span class="tag tag-lime">&#9733; Pareto</span>' : '<span class="tag tag-cyan">IP Pattern</span>'}
+        </div>
+        <div class="gallery-title mono">${item.topology}</div>
+        <div class="gallery-metrics">
+          <div class="metric-pill"><span>Dens/L</span><strong class="mono">${item.density_per_layer.toFixed(3)}</strong></div>
+          <div class="metric-pill"><span>Q@5G</span><strong class="mono">${Math.round(item.q_5ghz).toLocaleString()}</strong></div>
+          <div class="metric-pill"><span>C/Csub</span><strong class="mono">${item.c_csub_ratio.toFixed(1)}</strong></div>
+          <div class="metric-pill"><span>Novelty</span><strong class="mono">${item.novelty.toFixed(2)}</strong></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setupBenchmarkControls() {
+  document.querySelectorAll('.pareto-ds-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pareto-ds-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    paretoDs = b.dataset.ds;
+    renderPareto();
+  }));
+  document.querySelectorAll('.pareto-y-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pareto-y-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    paretoY = b.dataset.y;
+    renderPareto();
+  }));
+  document.querySelectorAll('.pareto-yscale-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pareto-yscale-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    paretoYScale = b.dataset.scale;
+    renderPareto();
+  }));
+  document.getElementById('pareto-only-btn').addEventListener('click', e => {
+    paretoOnly = !paretoOnly;
+    e.currentTarget.classList.toggle('active', paretoOnly);
+    renderPareto();
+  });
+
+  document.querySelectorAll('.scale-metric-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.scale-metric-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    scaleMetric = b.dataset.metric;
+    renderScaling();
+  }));
+  document.querySelectorAll('.scale-layer-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.scale-layer-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    scaleLayer = Number(b.dataset.layer);
+    renderScaling();
+  }));
+  document.querySelectorAll('.brk-size-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.brk-size-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    brkSize = Number(b.dataset.size);
+    renderBreakdown();
+  }));
+}
+
+function renderPareto() {
+  let pts = DATA.pareto.filter(p => p.drc_passed);
+  if (paretoDs === 'ai') pts = pts.filter(p => p.is_ai);
+  else if (paretoDs === 'baseline') pts = pts.filter(p => !p.is_ai);
+  if (paretoOnly) pts = pts.filter(p => p.is_pareto);
+
+  const W = 820, H = 430, pad = { l: 74, r: 28, t: 24, b: 52 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  const xs = pts.map(p => p.density_per_layer);
+  const ysRaw = pts.map(p => p[paretoY]);
+  const ys = paretoYScale === 'log' ? ysRaw.map(v => Math.log10(Math.max(1e-3, v))) : ysRaw;
+
+  const xMin = Math.max(0, Math.min(...xs) * 0.92);
+  const xMax = Math.max(...xs) * 1.05;
+  const yMin = Math.min(...ys) * 0.95;
+  const yMax = Math.max(...ys) * 1.05;
+
+  const sx = x => pad.l + ((x - xMin) / Math.max(1e-6, xMax - xMin)) * pw;
+  const sy = y => pad.t + ph - ((y - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+
+  let grid = '';
+  for (let i = 0; i <= 5; i++) {
+    const xv = xMin + (i / 5) * (xMax - xMin);
+    const gx = sx(xv);
+    grid += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + ph}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">${xv.toFixed(2)}</text>`;
+
+    const yv = yMin + (i / 5) * (yMax - yMin);
+    const gy = sy(yv);
+    const yLabel = paretoYScale === 'log' ? Math.pow(10, yv).toExponential(1) : yv.toFixed(1);
+    grid += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + pw}" y2="${gy}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yLabel}</text>`;
+  }
+
+  const circles = pts.map((p, i) => {
+    const cx = sx(p.density_per_layer);
+    const cy = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
+    const fill = p.is_pareto ? '#ffc83e' : (FAMILY_COLORS[p.family] || '#22bfd7');
+    const r = p.is_pareto ? 7.5 : 5.5;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6" style="cursor:pointer" onclick="showParetoDetail(${DATA.pareto.indexOf(p)})"><title>${p.topology} (${p.num_layers}L): ${p.density_per_layer} fF/um2/L, Q=${p.q_5ghz}</title></circle>`;
+  }).join('');
+
+  const yTitle = paretoY === 'q_5ghz' ? 'Q @ 5 GHz' : 'C_total / C_sub';
+  document.getElementById('pareto-chart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
+      ${grid}
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
+      ${circles}
+      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Per-Layer Capacitance Density (fF / µm² / layer)</text>
+      <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t + ph / 2})" font-size="12" font-weight="800" font-family="Inter, sans-serif">${yTitle} (${paretoYScale})</text>
+    </svg>
+  `;
+}
+
+window.showParetoDetail = function(idx) {
+  const p = DATA.pareto[idx];
+  const box = document.getElementById('bubble-detail');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <strong class="mono" style="font-size:1.05rem;">${p.topology}</strong>
+        <span class="tag tag-cyan" style="margin-left:8px;">${p.num_layers}L &middot; ${p.family}</span>
+        ${p.is_pareto ? '<span class="tag tag-yellow" style="margin-left:6px;">&#9733; Pareto Optimal</span>' : ''}
+      </div>
+      <div class="mono" style="font-size:0.86rem;">
+        Density/L: <strong>${p.density_per_layer}</strong> &nbsp;|&nbsp;
+        Q@5G: <strong>${p.q_5ghz.toLocaleString()}</strong> &nbsp;|&nbsp;
+        C/Csub: <strong>${p.c_csub_ratio}</strong> &nbsp;|&nbsp;
+        R_s: <strong>${p.r_series_ohm} &Omega;</strong>
+      </div>
+    </div>
+  `;
+};
+
+function renderScaling() {
+  const focusTopos = [
+    'native_pitch_comb', 'dual_spiral', 'kaust_fractal_tree', 'kaust_woven',
+    'fingers_aligned', 'peano_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L'
+  ];
+  const rows = DATA.scaling.filter(r => r.num_layers === scaleLayer && focusTopos.includes(r.topology));
+  const byTopo = {};
+  rows.forEach(r => { (byTopo[r.topology] = byTopo[r.topology] || []).push(r); });
+  Object.values(byTopo).forEach(arr => arr.sort((a, b) => a.target_um - b.target_um));
+
+  const W = 820, H = 380, pad = { l: 74, r: 190, t: 24, b: 48 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const sizes = [10, 20, 50, 100];
+  const vals = rows.map(r => r[scaleMetric]);
+  const yMin = 0, yMax = Math.max(...vals, 1) * 1.1;
+
+  const sx = s => pad.l + (sizes.indexOf(s) / (sizes.length - 1)) * pw;
+  const sy = v => pad.t + ph - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+
+  let grid = '';
+  sizes.forEach(s => {
+    const gx = sx(s);
+    grid += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + ph}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">${s}µm</text>`;
+  });
+  for (let i = 0; i <= 5; i++) {
+    const yv = (i / 5) * yMax;
+    const gy = sy(yv);
+    grid += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + pw}" y2="${gy}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yv >= 100 ? Math.round(yv) : yv.toFixed(2)}</text>`;
+  }
+
+  let paths = '', legend = '';
+  Object.keys(byTopo).forEach((topo, idx) => {
+    const col = SCALING_PALETTE[idx % SCALING_PALETTE.length];
+    const pts = byTopo[topo].map(r => `${sx(r.target_um)},${sy(r[scaleMetric])}`).join(' ');
+    paths += `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts}"/>`;
+    byTopo[topo].forEach(r => {
+      paths += `<circle cx="${sx(r.target_um)}" cy="${sy(r[scaleMetric])}" r="4" fill="${col}" stroke="#151b20" stroke-width="1"><title>${topo} @ ${r.target_um}µm: ${r[scaleMetric]}</title></circle>`;
+    });
+    const ly = pad.t + 16 + idx * 20;
+    legend += `<line x1="${pad.l + pw + 12}" y1="${ly}" x2="${pad.l + pw + 30}" y2="${ly}" stroke="${col}" stroke-width="3"/>`;
+    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.5" font-family="JetBrains Mono, monospace">${topo}</text>`;
+  });
+
+  document.getElementById('scaling-chart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
+      ${grid}
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
+      ${paths}
+      ${legend}
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm) — ${scaleLayer}L</text>
+    </svg>
+  `;
+}
+
+function renderBreakdown() {
+  const rows = DATA.scaling
+    .filter(r => r.num_layers === 3 && r.target_um === brkSize)
+    .sort((a, b) => b.pct_lat - a.pct_lat)
+    .slice(0, 12);
+
+  const rowH = 26, pad = { l: 195, r: 30, t: 24, b: 38 };
+  const W = 820, H = pad.t + pad.b + rows.length * rowH;
+  const pw = W - pad.l - pad.r;
+
+  const bars = rows.map((r, i) => {
+    const y = pad.t + i * rowH + 4;
+    const h = rowH - 8;
+    const wLat = (r.pct_lat / 100) * pw;
+    const wArea = (r.pct_area / 100) * pw;
+    const wFringe = (r.pct_fringe / 100) * pw;
+    return `
+      <text x="${pad.l - 8}" y="${y + h - 3}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace">${r.topology}</text>
+      <rect x="${pad.l}" y="${y}" width="${wLat}" height="${h}" fill="#22bfd7" stroke="#151b20" stroke-width="1"><title>C_lat: ${r.pct_lat}%</title></rect>
+      <rect x="${pad.l + wLat}" y="${y}" width="${wArea}" height="${h}" fill="#ffc83e" stroke="#151b20" stroke-width="1"><title>C_area: ${r.pct_area}%</title></rect>
+      <rect x="${pad.l + wLat + wArea}" y="${y}" width="${wFringe}" height="${h}" fill="#f38469" stroke="#151b20" stroke-width="1"><title>C_fringe: ${r.pct_fringe}%</title></rect>
+    `;
+  }).join('');
+
+  document.getElementById('breakdown-chart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
+      ${bars}
+      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Flux Component Share (%) at ${brkSize}×${brkSize} µm (3L) — Cyan: C_lat | Yellow: C_area | Coral: C_fringe</text>
+    </svg>
+  `;
+}
+
+function renderLiterature() {
+  document.querySelector('#lit-table tbody').innerHTML = DATA.literature.map(p => {
+    const isOurs = p.authors === 'This Work';
+    return `<tr style="${isOurs ? 'background:var(--yellow-soft);font-weight:700;' : ''}">
+      <td>${p.authors}</td>
+      <td class="mono">${p.year}</td>
+      <td>${p.venue}</td>
+      <td>${p.title}</td>
+      <td><span class="tag ${isOurs ? 'tag-yellow' : 'tag-cyan'}">${p.family}</span></td>
+      <td>${p.focus}</td>
+    </tr>`;
+  }).join('');
+}
+
+function setupModals() {
+  document.getElementById('open-compare-btn').addEventListener('click', openCompareModal);
+  document.getElementById('close-compare-btn').addEventListener('click', () => {
+    document.getElementById('compare-modal').style.display = 'none';
+  });
+  document.getElementById('close-img-btn').addEventListener('click', () => {
+    document.getElementById('img-modal').style.display = 'none';
+  });
+}
+
+function openCompareModal() {
+  const modal = document.getElementById('compare-modal');
+  const body = document.getElementById('compare-body');
+  if (compareList.length === 0) {
+    body.innerHTML = '<p>Select up to 3 topologies from the Benchmark Table using the checkboxes.</p>';
+  } else {
+    const items = compareList.map(k => {
+      const [topo, nl, sz] = k.split('|');
+      return DATA.scaling.find(r => r.topology === topo && r.num_layers === Number(nl) && r.target_um === Number(sz));
+    }).filter(Boolean);
+    body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Metric</th>${items.map(i => `<th class="mono">${i.topology} (${i.num_layers}L)</th>`).join('')}</tr></thead><tbody>
+      <tr><td>C_total (fF)</td>${items.map(i => `<td class="mono">${i.c_total_ff}</td>`).join('')}</tr>
+      <tr><td>Density (fF/µm²)</td>${items.map(i => `<td class="mono"><strong>${i.density}</strong></td>`).join('')}</tr>
+      <tr><td>Density/L</td>${items.map(i => `<td class="mono">${i.density_per_layer}</td>`).join('')}</tr>
+      <tr><td>R_s (Ω)</td>${items.map(i => `<td class="mono">${i.r_series_ohm}</td>`).join('')}</tr>
+      <tr><td>Q @ 5 GHz</td>${items.map(i => `<td class="mono">${i.q_5ghz.toLocaleString()}</td>`).join('')}</tr>
+      <tr><td>C / C_sub</td>${items.map(i => `<td class="mono">${i.c_csub_ratio}</td>`).join('')}</tr>
+      <tr><td>C_lat / C_area / C_fringe (%)</td>${items.map(i => `<td class="mono">${i.pct_lat}% / ${i.pct_area}% / ${i.pct_fringe}%</td>`).join('')}</tr>
+    </tbody></table></div>`;
+  }
+  modal.style.display = 'flex';
+}
+
+window.openImageModal = function(title, src) {
+  document.getElementById('img-modal-title').textContent = title + ' (20×20 µm, 3L)';
+  document.getElementById('img-modal-body').innerHTML = `<img src="${src}" alt="${title}" style="max-width:100%; max-height:70vh; border:2px solid #151b20;">`;
+  document.getElementById('img-modal').style.display = 'flex';
+};
+
+window.exportChartSvg = function(selector, filename) {
+  const svg = document.querySelector(selector);
+  if (!svg) return;
+  const serializer = new XMLSerializer();
+  const source = '<?xml version="1.0" standalone="no"?>\r\n' + serializer.serializeToString(svg);
+  const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+init();

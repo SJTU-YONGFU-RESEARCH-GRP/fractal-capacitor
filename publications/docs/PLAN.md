@@ -87,12 +87,11 @@ across footprints from $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}
 | Asset | Source / Generation | Purpose in Paper |
 | :--- | :--- | :--- |
 | **Fig. 1:** Framework & IR flow diagram | Custom TikZ / SVG | Illustrate Declarative IR $\to$ DRC/Connectivity $\to$ Surrogate + EM $\to$ Pareto Gate |
-| **Fig. 2:** KLayout GDSII gallery ($20\times 20\ \mu\text{m}$) | `outputs/scaling/images/3L_*_20um.png` | Visual comparison of `native_pitch_comb`, `dual_spiral`, `kaust_fractal_tree`, `kaust_woven`, `peano_alternating`, `decl_cross_lattice_3L` |
+| **Fig. 2:** AI-Generated KLayout GDSII Gallery ($20\times 20\ \mu\text{m}$) | `outputs/scaling/images/3L_decl_*_20um.png` | Visual showcase of the AI-discovered declarative-IR topologies (`decl_cross_lattice_3L`, `decl_meander_weave_3L`, `decl_archimedean_*`, `decl_chebyshev_spiral_3L`, `decl_field_mst_*`, `decl_hilbert_dual_3L`, `decl_moire_*`, `decl_mortise_tenon_3L`, `decl_multigrid_mst_3L`) demonstrating geometric diversity for IP protection |
 | **Fig. 3:** Density vs. Footprint Size | `outputs/scaling/scaling_density_vs_size.svg` | Asymptotic convergence from $10\times 10$ to $100\times 100\ \mu\text{m}$ |
 | **Fig. 4:** Per-Layer Density & Total $C$ Scaling | `outputs/scaling/scaling_density_per_layer_vs_size.svg`, `scaling_ctotal_vs_size.svg` | $1\text{L}\to 2\text{L}\to 3\text{L}$ scaling efficiency |
 | **Fig. 5:** Coupling Component Breakdown ($10\ \mu\text{m}$ & $100\ \mu\text{m}$) | `outputs/scaling/scaling_breakdown_10um.svg`, `scaling_breakdown_100um.svg` | $C_{\text{lat}} / C_{\text{area}} / C_{\text{fringe}}$ split across topologies |
 | **Fig. 6:** 3D / 2D Pareto Frontier ($\text{density}/L$ vs. $Q$ vs. $C/C_{\text{sub}}$) | Plot from `outputs/search/pareto_search_results.json` | Highlight Pareto `★` winners across regimes |
-| **Fig. 7:** Surrogate vs. EM (`openEMS` / `DeviceCAD`) Correlation | Generate after running solver suite | Validate surrogate accuracy ($C_{\text{total}}$, $Q(f)$, SRF) |
 | **Table I:** Literature Comparison | Synthesized from `publications/docs/PAPERS.md` | Position work vs. 12 prior-art papers |
 | **Table II:** $20\times 20\ \mu\text{m}$ & $100\times 100\ \mu\text{m}$ Benchmark Summary | Extracted from `REPORT.md` | Quantitative comparison of Pareto `★` & baseline topologies |
 | **Table III:** Surrogate vs. EM Ablation Table | From `openEMS` / `DeviceCAD` runs | $C_{\text{total}}$, $C_{\text{lat}}/C_{\text{area}}/C_{\text{fringe}}$, and $Q @ 5\ \text{GHz}$ error (%) |
@@ -103,6 +102,6 @@ across footprints from $10\times 10\ \mu\text{m}$ to $100\times 100\ \mu\text{m}
 
 - [ ] **Unpack ICAS LaTeX template:** Extract `publications/icas/20260210152435.zip` into `publications/icas/manuscript/` and verify `pdflatex`/`bibtex` build.
 - [ ] **Run EM Verification (`openEMS` / `DeviceCAD`):** Execute `PYTHONPATH=src python3 examples/study_size_scaling.py --replot --prepare-solvers` and run full-wave EM checks on the Pareto-optimal subset (`native_pitch_comb`, `dual_spiral`, `kaust_fractal_tree`, `kaust_woven`, `peano_alternating`, `voxel_woven`, `decl_cross_lattice_3L`).
-- [ ] **Generate Publication-Quality Plots:** Export clean IEEE/ICAS-styled figures (e.g., Pareto frontier + EM correlation) matching `ICAS_Template` column widths.
+- [ ] **Generate Publication-Quality Plots:** Export clean IEEE/ICAS-styled figures (e.g., Pareto frontier and scaling plots) matching `ICAS_Template` column widths.
 - [ ] **Build BibTeX (`references.bib`):** Export DOIs and bibliographic metadata from the 12 `publications/papers/*/references_enriched.json` & `analysis.md` files.
 - [ ] **Draft Sections I–VI & Compile PDF:** Write manuscript iteratively, verify all numbers against `REPORT.md` and EM logs, and check page limits against `ICAS template-Word-2026.pdf`.

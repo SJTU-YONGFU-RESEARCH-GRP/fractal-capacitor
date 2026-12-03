@@ -49,6 +49,8 @@
   - [3L `decl_archimedean_4col_3L` (20×20 µm)](#3l-decl_archimedean_4col_3l-2020-µm)
   - [3L `decl_archimedean_2col_3L` (20×20 µm)](#3l-decl_archimedean_2col_3l-2020-µm)
   - [3L `decl_chebyshev_spiral_3L` (20×20 µm)](#3l-decl_chebyshev_spiral_3l-2020-µm)
+  - [3L `decl_chebyshev_2col_3L` (20×20 µm)](#3l-decl_chebyshev_2col_3l-2020-µm)
+  - [3L `decl_chebyshev_3col_3L` (20×20 µm)](#3l-decl_chebyshev_3col_3l-2020-µm)
 
 ---
 
@@ -395,3 +397,13 @@ Declarative-IR (`multigrid_mst`, `gx=2`, `archimedean` spiral field, `jitter=0.0
 Declarative-IR (`field_mst`, `chebyshev` $L_\infty$ spiral equipotential field `cos(22 max(|x|,|y|) + 0.5θ)`, `jitter=0.001`, `z_invert_odd=true`) Manhattan-aligned concentric spiral MST paired with its planar-dual counter-electrode; sets a new peak density of `2.409 fF/µm²` (`0.803 fF/µm²/L`, +43.3% over `fingers_alternating`) with `Q@5GHz = 692.4` and `hv_gain = 0.030470`.
 
 ![3L `decl_chebyshev_spiral_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_spiral_3L_20um.png)
+
+### 3L `decl_chebyshev_2col_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=2`, `chebyshev` $L_\infty$ spiral field, `jitter=0.001`, `z_invert_odd=true`) 2-column parallel-fed Chebyshev spiral MST with central via-strapped (`-`, `+`) busbar spines; achieves `2.260 fF/µm²` (`0.753 fF/µm²/L`, +34.5% over `fingers_alternating`) with `Q@5GHz = 1268.4` and `hv_gain = 0.002573`.
+
+![3L `decl_chebyshev_2col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_2col_3L_20um.png)
+
+### 3L `decl_chebyshev_3col_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=3`, `chebyshev` $L_\infty$ spiral field, `jitter=0.001`, `z_invert_odd=true`) 3-column parallel-fed Chebyshev spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `2.102 fF/µm²` (`0.701 fF/µm²/L`, +25.0% over `fingers_alternating`) while raising `Q@5GHz` to `1770.6` (`hv_gain = 0.001122`).
+
+![3L `decl_chebyshev_3col_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_3col_3L_20um.png)

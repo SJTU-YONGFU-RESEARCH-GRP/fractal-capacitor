@@ -1416,6 +1416,8 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                     return math.sin(3.0 * math.pi * px_n) * math.cos(3.0 * math.pi * py_n) + 0.4 * math.cos(6.0 * r)
                 if fmode == "archimedean":
                     return math.cos(14.0 * r + 2.0 * theta)
+                if fmode == "chebyshev":
+                    return math.cos(22.0 * max(abs(px_n), abs(py_n)) + 0.5 * theta)
                 if fmode == "saddle":
                     return math.cos(10.0 * (px_n * px_n - py_n * py_n)) + 0.5 * math.sin(8.0 * r)
                 if fmode == "moire":
