@@ -475,35 +475,58 @@ function renderPareto() {
     grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yLabel}</text>`;
   }
 
-  // Dynamic smooth 2-D upper-hull Pareto envelope over currently eligible points
+  // Dynamic smooth 2-D upper-hull Pareto envelope (monotone PCHIP, never overshoots)
   const eligiblePts = pts.filter(p => p._dyn_eligible);
   const envSorted = [...eligiblePts].sort((a, b) => (a.density_per_layer - b.density_per_layer) || (b[paretoY] - a[paretoY]));
-  const hullRaw = [];
+  // Keep only the best (smallest SVG py) point per distinct x
+  const byX = [];
   for (const p of envSorted) {
     const px = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
     const py = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
-    // In SVG y-coords (smaller py = larger value), upper hull pops counter-clockwise / downward dips (cross <= 0)
+    if (byX.length && Math.abs(px - byX[byX.length - 1].px) < 0.5) {
+      if (py < byX[byX.length - 1].py) byX[byX.length - 1] = { px, py };
+    } else {
+      byX.push({ px, py });
+    }
+  }
+  const hullRaw = [];
+  for (const pt of byX) {
     while (hullRaw.length >= 2) {
       const a = hullRaw[hullRaw.length - 2];
       const b = hullRaw[hullRaw.length - 1];
-      const cross = (b.px - a.px) * (py - a.py) - (b.py - a.py) * (px - a.px);
+      const cross = (b.px - a.px) * (pt.py - a.py) - (b.py - a.py) * (pt.px - a.px);
       if (cross <= 0) hullRaw.pop();
       else break;
     }
-    hullRaw.push({ px, py });
+    hullRaw.push(pt);
   }
   let envelopeLine = '';
   if (hullRaw.length >= 2) {
+    const nH = hullRaw.length;
+    const slopes = [];
+    for (let i = 0; i < nH - 1; i++) {
+      const dx = Math.max(1e-6, hullRaw[i + 1].px - hullRaw[i].px);
+      slopes.push((hullRaw[i + 1].py - hullRaw[i].py) / dx);
+    }
+    const tangents = new Array(nH).fill(0);
+    tangents[0] = slopes[0];
+    tangents[nH - 1] = slopes[nH - 2];
+    for (let i = 1; i < nH - 1; i++) {
+      if (slopes[i - 1] * slopes[i] > 0) {
+        tangents[i] = (2 * slopes[i - 1] * slopes[i]) / (slopes[i - 1] + slopes[i]);
+      } else {
+        tangents[i] = 0;
+      }
+    }
     let dPath = `M ${hullRaw[0].px.toFixed(1)},${hullRaw[0].py.toFixed(1)}`;
-    for (let i = 0; i < hullRaw.length - 1; i++) {
-      const p0 = hullRaw[Math.max(0, i - 1)];
+    for (let i = 0; i < nH - 1; i++) {
       const p1 = hullRaw[i];
       const p2 = hullRaw[i + 1];
-      const p3 = hullRaw[Math.min(hullRaw.length - 1, i + 2)];
-      const cp1x = p1.px + (p2.px - p0.px) / 6;
-      const cp1y = p1.py + (p2.py - p0.py) / 6;
-      const cp2x = p2.px - (p3.px - p1.px) / 6;
-      const cp2y = p2.py - (p3.py - p1.py) / 6;
+      const dx = (p2.px - p1.px) / 3;
+      const cp1x = p1.px + dx;
+      const cp1y = p1.py + tangents[i] * dx;
+      const cp2x = p2.px - dx;
+      const cp2y = p2.py - tangents[i + 1] * dx;
       dPath += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.px.toFixed(1)},${p2.py.toFixed(1)}`;
     }
     envelopeLine = `<path d="${dPath}" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4" stroke-opacity="0.82"/>`;
