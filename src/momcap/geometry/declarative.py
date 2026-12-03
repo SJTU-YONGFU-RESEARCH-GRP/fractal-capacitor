@@ -1529,6 +1529,94 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
     return layout
 
 
+def _compile_multigrid_comb(spec: dict[str, Any], stackup: StackupConfig) -> CapacitorLayout:
+    """Compile a parallel-fed multi-column native-pitch comb/woven array with via-strapped spines."""
+    n_layers = min(int(spec.get("num_layers", stackup.num_layers)), stackup.num_layers)
+    size_um = float(spec.get("size_um", 20.0))
+    rail_w = float(spec.get("rail_width_um", 0.24))
+    gx = max(1, min(12, int(spec.get("gx", 3))))
+    z_invert_odd = bool(spec.get("z_invert_odd", True))
+    m2_orthogonal = bool(spec.get("m2_orthogonal", False))
+    add_vias = bool(spec.get("add_vias", True))
+    grid = 0.005
+
+    layout = CapacitorLayout(
+        name=str(spec.get("name", f"decl_multigrid_comb_{n_layers}L")),
+        num_layers=n_layers,
+        metadata={"topology": str(spec.get("name", "multigrid_comb")), "ir_mode": "multigrid_comb"},
+    )
+    core_w, core_h, _, _, _, _, rail_w_eff, s_max, _ = _add_l_rails_and_vias(
+        layout, stackup, n_layers, size_um, rail_w, add_vias=add_vias, grid=grid
+    )
+
+    spine_w = max(
+        max(l.min_width_um for l in stackup.layers[:n_layers]),
+        _snap(0.7 * rail_w_eff, grid),
+    )
+    if add_vias and n_layers > 1 and stackup.vias:
+        min_pad = max(v.size_um + 2.0 * v.min_enclosure_um for v in stackup.vias[: n_layers - 1])
+        spine_w = max(spine_w, _snap(min_pad, grid))
+
+    gap_total = (gx - 1) * (2.0 * spine_w + 3.0 * s_max)
+    col_w = _snap((core_w - gap_total) / gx, grid)
+
+    for col in range(gx):
+        cx0 = _snap(col * (col_w + 2.0 * spine_w + 3.0 * s_max), grid)
+        cx1 = _snap(core_w if col == gx - 1 else cx0 + col_w, grid)
+
+        if col < gx - 1:
+            mx0 = _snap(cx1 + s_max, grid)
+            mx1 = _snap(mx0 + spine_w, grid)
+            px0 = _snap(mx1 + s_max, grid)
+            px1 = _snap(px0 + spine_w, grid)
+            for l_idx in range(n_layers):
+                layout.add_rect(l_idx, mx0, _snap(-s_max, grid), mx1, core_h, "-")
+                layout.add_rect(l_idx, px0, 0.0, px1, _snap(core_h + s_max, grid), "+")
+            if add_vias and n_layers > 1:
+                for l_idx in range(n_layers - 1):
+                    vr = stackup.via_between(l_idx)
+                    if vr is None:
+                        continue
+                    step_v = _snap(vr.size_um + vr.min_spacing_um + 0.02, grid)
+                    pos = 0.25
+                    while pos <= core_h - 0.25:
+                        layout.add_via(l_idx, _snap(mx0 + 0.5 * spine_w, grid), _snap(pos, grid), vr.size_um, "-")
+                        layout.add_via(l_idx, _snap(px0 + 0.5 * spine_w, grid), _snap(pos, grid), vr.size_um, "+")
+                        pos += step_v
+
+        for l_idx in range(n_layers):
+            layer = stackup.layers[l_idx]
+            w = layer.min_width_um
+            s = layer.min_spacing_um
+            p = _snap(w + s, grid)
+            inv = z_invert_odd and (l_idx % 2 == 1)
+
+            if m2_orthogonal and l_idx == 1:
+                x_pos = _snap(cx0 + s, grid)
+                k = 0
+                while x_pos + w <= _snap(cx1 - s, grid) + 1e-9:
+                    is_plus = (k % 2 == 0) ^ inv
+                    if is_plus:
+                        layout.add_rect(l_idx, x_pos, _snap(s, grid), _snap(x_pos + w, grid), _snap(core_h + s_max, grid), "+")
+                    else:
+                        layout.add_rect(l_idx, x_pos, _snap(-s_max, grid), _snap(x_pos + w, grid), _snap(core_h - s, grid), "-")
+                    x_pos = _snap(x_pos + p, grid)
+                    k += 1
+            else:
+                y_pos = _snap(s, grid)
+                k = 0
+                while y_pos + w <= _snap(core_h - s, grid) + 1e-9:
+                    is_plus = (k % 2 == 0) ^ inv
+                    if is_plus:
+                        layout.add_rect(l_idx, _snap(cx0 - s_max, grid), y_pos, _snap(cx1 - s, grid), _snap(y_pos + w, grid), "+")
+                    else:
+                        layout.add_rect(l_idx, _snap(cx0 + s, grid), y_pos, _snap(cx1 + s_max, grid), _snap(y_pos + w, grid), "-")
+                    y_pos = _snap(y_pos + p, grid)
+                    k += 1
+
+    return layout
+
+
 def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupConfig) -> CapacitorLayout:
     """Compile a declarative topology spec (dict or JSON path) into ``CapacitorLayout``."""
     if isinstance(spec, (str, Path)):
@@ -1561,4 +1649,6 @@ def compile_topology_spec(spec: dict[str, Any] | str | Path, stackup: StackupCon
         return _compile_geodesic_forest(spec_dict, stackup)
     if mode == "multigrid_mst":
         return _compile_multigrid_mst(spec_dict, stackup)
+    if mode == "multigrid_comb":
+        return _compile_multigrid_comb(spec_dict, stackup)
     raise ValueError(f"Unsupported declarative topology mode: {mode!r}")
