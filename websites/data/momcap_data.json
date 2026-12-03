@@ -4201,6 +4201,36 @@
       "c_total_ff": 870.76,
       "r_series_ohm": 0.02107,
       "footprint_um2": 400.0
+    },
+    {
+      "topology": "decl_chebyshev_5col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Chebyshev / Algorithmic MST",
+      "density_per_layer": 0.63339,
+      "density": 1.9002,
+      "q_5ghz": 2541.19,
+      "c_csub_ratio": 41.518,
+      "c_total_ff": 760.07,
+      "r_series_ohm": 0.01648,
+      "footprint_um2": 400.0
+    },
+    {
+      "topology": "decl_chebyshev_4col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Chebyshev / Algorithmic MST",
+      "density_per_layer": 0.69627,
+      "density": 2.0888,
+      "q_5ghz": 2121.87,
+      "c_csub_ratio": 44.223,
+      "c_total_ff": 835.52,
+      "r_series_ohm": 0.01795,
+      "footprint_um2": 400.0
     }
   ],
   "catalog": [
@@ -5377,6 +5407,56 @@
       "failure_rules": [],
       "timestamp": "2026-12-03T09:22:47.476214+00:00",
       "is_ai": true
+    },
+    {
+      "topology": "decl_chebyshev_5col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.63339,
+      "q_5ghz": 2541.19,
+      "c_csub_ratio": 41.518,
+      "r_series_ohm": 0.01648,
+      "novelty": 0.0036,
+      "hv_gain": 0.000456,
+      "signature": [
+        0.7337,
+        0.0828,
+        0.1835,
+        0.6707,
+        0.6068,
+        1.0,
+        0.5675
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T09:35:18.048683+00:00",
+      "is_ai": true
+    },
+    {
+      "topology": "decl_chebyshev_4col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.69627,
+      "q_5ghz": 2121.87,
+      "c_csub_ratio": 44.223,
+      "r_series_ohm": 0.01795,
+      "novelty": 0.0045,
+      "hv_gain": 0.001192,
+      "signature": [
+        0.7316,
+        0.0855,
+        0.1829,
+        0.6285,
+        0.6195,
+        1.0,
+        0.5545
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T09:35:35.735703+00:00",
+      "is_ai": true
     }
   ],
   "ai_gallery": [
@@ -5838,6 +5918,40 @@
       "hv_gain": 0.001526,
       "is_pareto": true,
       "drc_ok": true
+    },
+    {
+      "topology": "decl_chebyshev_5col_tight_3L",
+      "image": "3L_decl_chebyshev_5col_tight_3L_20um.png",
+      "density": 1.9002,
+      "density_per_layer": 0.63339,
+      "q_5ghz": 2541.19,
+      "c_csub_ratio": 41.518,
+      "r_series_ohm": 0.01648,
+      "c_total_ff": 760.07,
+      "pct_lat": 73.4,
+      "pct_area": 8.3,
+      "pct_fringe": 18.4,
+      "novelty": 0.0036,
+      "hv_gain": 0.000456,
+      "is_pareto": true,
+      "drc_ok": true
+    },
+    {
+      "topology": "decl_chebyshev_4col_tight_3L",
+      "image": "3L_decl_chebyshev_4col_tight_3L_20um.png",
+      "density": 2.0888,
+      "density_per_layer": 0.69627,
+      "q_5ghz": 2121.87,
+      "c_csub_ratio": 44.223,
+      "r_series_ohm": 0.01795,
+      "c_total_ff": 835.52,
+      "pct_lat": 73.2,
+      "pct_area": 8.6,
+      "pct_fringe": 18.3,
+      "novelty": 0.0045,
+      "hv_gain": 0.001192,
+      "is_pareto": true,
+      "drc_ok": true
     }
   ],
   "literature": [
@@ -5960,7 +6074,9 @@
     "3L_decl_chebyshev_3col_3L_20um.png",
     "3L_decl_chebyshev_3col_tight_3L_20um.png",
     "3L_decl_chebyshev_4col_3L_20um.png",
+    "3L_decl_chebyshev_4col_tight_3L_20um.png",
     "3L_decl_chebyshev_5col_3L_20um.png",
+    "3L_decl_chebyshev_5col_tight_3L_20um.png",
     "3L_decl_chebyshev_7col_3L_20um.png",
     "3L_decl_chebyshev_8col_tight_3L_20um.png",
     "3L_decl_chebyshev_9col_tight_3L_20um.png",
