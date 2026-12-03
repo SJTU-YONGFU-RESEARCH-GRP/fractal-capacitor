@@ -81,6 +81,10 @@ function applyZoomStyle(key, baseW) {
   return `width:${Math.round(baseW * z)}px; max-width:none;`;
 }
 
+function getDisplayName(topology) {
+  return (DATA && DATA.display_names && DATA.display_names[topology]) || topology;
+}
+
 function getLayoutImage(topology) {
   const fname = `3L_${topology}_20um.png`;
   if (DATA && DATA.available_images && DATA.available_images.includes(fname)) {
@@ -96,10 +100,11 @@ window.showHoverPreview = function (topology, ev, subtitle) {
     box.style.display = 'none';
     return;
   }
+  const dname = getDisplayName(topology);
   box.innerHTML = `
-    <img src="${img}" alt="${topology} 4-panel layout">
+    <img src="${img}" alt="${dname} 4-panel layout">
     <div class="hover-preview-meta">
-      <div class="hover-preview-title">${topology}</div>
+      <div class="hover-preview-title">${dname}</div>
       ${subtitle ? `<div class="mono" style="opacity:0.85;">${subtitle}</div>` : ''}
     </div>
   `;
@@ -175,9 +180,12 @@ function renderDatabase() {
       }
     }
   }
-  if (q) rows = rows.filter(r => r.topology.toLowerCase().includes(q));
+  if (q) rows = rows.filter(r => r.topology.toLowerCase().includes(q) || getDisplayName(r.topology).toLowerCase().includes(q));
 
   rows.sort((a, b) => {
+    if (dbSort.key === 'topology') {
+      return getDisplayName(a.topology).localeCompare(getDisplayName(b.topology)) * dbSort.dir;
+    }
     const va = a[dbSort.key], vb = b[dbSort.key];
     if (typeof va === 'string') return va.localeCompare(vb) * dbSort.dir;
     return (va - vb) * dbSort.dir;
@@ -187,12 +195,13 @@ function renderDatabase() {
   tbody.innerHTML = rows.map(r => {
     const key = `${r.topology}|${r.num_layers}|${r.target_um}`;
     const checked = compareList.includes(key) ? 'checked' : '';
+    const dname = getDisplayName(r.topology);
     const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">Agentic</span>` : '';
     const sub = `${r.density.toFixed(3)} fF/µm² · Q=${r.q_5ghz.toLocaleString()}`;
     const imgSrc = getLayoutImage(r.topology);
     const rowClick = imgSrc ? `onclick="openImageModal('${r.topology}', '${imgSrc}')"` : '';
     return `<tr style="${imgSrc ? 'cursor:pointer;' : ''}" ${rowClick} onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
-      <td><span class="mono" style="font-weight:700;">${r.topology}</span>${aiBadge}</td>
+      <td><span style="font-weight:700;">${dname}</span>${aiBadge}</td>
       <td class="mono">${r.c_total_ff.toFixed(1)}</td>
       <td class="mono" style="font-weight:700;">${r.density.toFixed(3)}</td>
       <td class="mono">${r.density_per_layer.toFixed(3)}</td>
@@ -264,17 +273,18 @@ function renderGallery() {
 
   document.getElementById('ai-gallery-grid').innerHTML = scored.map((item, idx) => {
     const imgSrc = item.image.startsWith('assets/images/') ? item.image : `assets/images/${item.image}`;
+    const dname = getDisplayName(item.topology);
     return `
     <div class="gallery-card">
       <div class="gallery-thumb" onclick="openImageModal('${item.topology}', '${imgSrc}')">
-        <img src="${imgSrc}" alt="${item.topology} 20um layout" loading="lazy">
+        <img src="${imgSrc}" alt="${dname} layout" loading="lazy">
       </div>
       <div class="gallery-body">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <span class="tag tag-yellow">#${idx + 1} &middot; ${(item.score * 100).toFixed(1)}</span>
           ${item.is_pareto ? '<span class="tag tag-lime">&#9733; Pareto</span>' : '<span class="tag tag-cyan">IP Pattern</span>'}
         </div>
-        <div class="gallery-title mono">${item.topology}</div>
+        <div class="gallery-title">${dname}</div>
         <div class="gallery-metrics">
           <div class="metric-pill"><span>Dens/L</span><strong class="mono">${item.density_per_layer.toFixed(3)}</strong></div>
           <div class="metric-pill"><span>Q@5G</span><strong class="mono">${Math.round(item.q_5ghz).toLocaleString()}</strong></div>
@@ -493,7 +503,7 @@ window.showParetoDetail = function (idx) {
   box.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div>
-        <strong class="mono" style="font-size:1.05rem;">${p.topology}</strong>
+        <strong style="font-size:1.05rem;">${getDisplayName(p.topology)}</strong>
         <span class="tag tag-cyan" style="margin-left:8px;">${p.is_ai ? 'Agentic Design' : p.family}</span>
         ${p._dyn_pareto ? `<span class="tag ${p.is_ai ? 'tag-yellow' : 'tag-lime'}" style="margin-left:6px;">&#9733; Pareto (${p.is_ai ? 'Agentic' : 'Baseline'})</span>` : ''}
       </div>
@@ -672,7 +682,7 @@ function openCompareModal() {
       return DATA.scaling.find(r => r.topology === topo && r.num_layers === Number(nl) && r.target_um === Number(sz))
         || (Number(nl) === 3 && Number(sz) === 20 && Array.isArray(DATA.ai_gallery) ? DATA.ai_gallery.find(g => g.topology === topo) : null);
     }).filter(Boolean);
-    body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Metric</th>${items.map(i => `<th class="mono">${i.topology}</th>`).join('')}</tr></thead><tbody>
+    body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Metric</th>${items.map(i => `<th>${getDisplayName(i.topology)}</th>`).join('')}</tr></thead><tbody>
       <tr><td>C_total (fF)</td>${items.map(i => `<td class="mono">${i.c_total_ff}</td>`).join('')}</tr>
       <tr><td>Density (fF/µm²)</td>${items.map(i => `<td class="mono"><strong>${i.density}</strong></td>`).join('')}</tr>
       <tr><td>Density / Layer</td>${items.map(i => `<td class="mono">${i.density_per_layer}</td>`).join('')}</tr>
@@ -694,8 +704,9 @@ const PANEL_COORDS = [
 ];
 
 window.openImageModal = function (title, src) {
-  modalImgState = { title, src, panel: -1, imgObj: null };
-  document.getElementById('img-modal-title').textContent = title;
+  const dname = getDisplayName(title);
+  modalImgState = { title: dname, src, panel: -1, imgObj: null };
+  document.getElementById('img-modal-title').textContent = dname;
   document.getElementById('img-modal').style.display = 'flex';
   document.querySelectorAll('.subplot-btn').forEach(b => {
     b.classList.toggle('active', Number(b.dataset.panel) === -1);
