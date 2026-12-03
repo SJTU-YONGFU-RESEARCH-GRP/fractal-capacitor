@@ -475,22 +475,39 @@ function renderPareto() {
     grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yLabel}</text>`;
   }
 
-  // Dynamic 2-D Pareto envelope over currently eligible points
+  // Dynamic smooth 2-D upper-hull Pareto envelope over currently eligible points
   const eligiblePts = pts.filter(p => p._dyn_eligible);
-  const envSorted = [...eligiblePts].sort((a, b) => (b.density_per_layer - a.density_per_layer) || (b[paretoY] - a[paretoY]));
-  let bestY = -Infinity;
-  const envCoords = [];
+  const envSorted = [...eligiblePts].sort((a, b) => (a.density_per_layer - b.density_per_layer) || (b[paretoY] - a[paretoY]));
+  const hullRaw = [];
   for (const p of envSorted) {
-    if (p[paretoY] > bestY) {
-      bestY = p[paretoY];
-      const ex = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
-      const ey = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
-      envCoords.push(`${ex.toFixed(1)},${ey.toFixed(1)}`);
+    const px = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
+    const py = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
+    // In SVG y-coords (smaller py = larger value), upper hull keeps clockwise turns (cross <= 0)
+    while (hullRaw.length >= 2) {
+      const a = hullRaw[hullRaw.length - 2];
+      const b = hullRaw[hullRaw.length - 1];
+      const cross = (b.px - a.px) * (py - a.py) - (b.py - a.py) * (px - a.px);
+      if (cross >= 0) hullRaw.pop();
+      else break;
     }
+    hullRaw.push({ px, py });
   }
-  const envelopeLine = envCoords.length >= 2
-    ? `<polyline fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4" stroke-opacity="0.8" points="${envCoords.join(' ')}"/>`
-    : '';
+  let envelopeLine = '';
+  if (hullRaw.length >= 2) {
+    let dPath = `M ${hullRaw[0].px.toFixed(1)},${hullRaw[0].py.toFixed(1)}`;
+    for (let i = 0; i < hullRaw.length - 1; i++) {
+      const p0 = hullRaw[Math.max(0, i - 1)];
+      const p1 = hullRaw[i];
+      const p2 = hullRaw[i + 1];
+      const p3 = hullRaw[Math.min(hullRaw.length - 1, i + 2)];
+      const cp1x = p1.px + (p2.px - p0.px) / 6;
+      const cp1y = p1.py + (p2.py - p0.py) / 6;
+      const cp2x = p2.px - (p3.px - p1.px) / 6;
+      const cp2y = p2.py - (p3.py - p1.py) / 6;
+      dPath += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.px.toFixed(1)},${p2.py.toFixed(1)}`;
+    }
+    envelopeLine = `<path d="${dPath}" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4" stroke-opacity="0.82"/>`;
+  }
 
   const circles = pts.map(p => {
     const cx = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
@@ -639,18 +656,22 @@ function renderBreakdown() {
   ];
   let rows = DATA.scaling.filter(r => r.num_layers === 3 && r.target_um === brkSize);
   if (brkSet === 'key') rows = rows.filter(r => keyTopos.includes(r.topology));
-  rows.sort((a, b) => b.pct_lat - a.pct_lat);
+  rows.sort((a, b) => b.density_per_layer - a.density_per_layer);
 
   const rowH = 26, pad = { l: 205, r: 28, t: 38, b: 48 };
   const W = 860, H = pad.t + pad.b + rows.length * rowH;
   const pw = W - pad.l - pad.r;
+  const maxDpl = Math.max(...rows.map(r => r.density_per_layer), 0.1);
+  const xMax = Math.ceil((maxDpl + 0.08) * 10) / 10;
 
   let grid = '';
-  [0, 25, 50, 75, 100].forEach(pct => {
-    const gx = pad.l + (pct / 100) * pw;
+  const nTicks = Math.round(xMax * 10);
+  for (let t = 0; t <= nTicks; t++) {
+    const val = t / 10;
+    const gx = pad.l + (val / xMax) * pw;
     grid += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + rows.length * rowH}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
-    grid += `<text x="${gx}" y="${pad.t + rows.length * rowH + 16}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">${pct}%</text>`;
-  });
+    grid += `<text x="${gx}" y="${pad.t + rows.length * rowH + 16}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">${val.toFixed(1)}</text>`;
+  }
 
   const topLegend = `
     <rect x="${pad.l}" y="8" width="14" height="14" fill="#22bfd7" stroke="#151b20" stroke-width="1"/>
@@ -664,19 +685,26 @@ function renderBreakdown() {
   const bars = rows.map((r, i) => {
     const y = pad.t + i * rowH + 4;
     const h = rowH - 8;
-    const wLat = (r.pct_lat / 100) * pw;
-    const wArea = (r.pct_area / 100) * pw;
-    const wFringe = (r.pct_fringe / 100) * pw;
-    const sub = `Lat ${r.pct_lat}% · Area ${r.pct_area}% · Fringe ${r.pct_fringe}%`;
+    const dpl = r.density_per_layer;
+    const cSum = r.c_lat_ff + r.c_area_ff + r.c_fringe_ff;
+    const fracLat = cSum > 0 ? r.c_lat_ff / cSum : r.pct_lat / 100;
+    const fracArea = cSum > 0 ? r.c_area_ff / cSum : r.pct_area / 100;
+    const fracFringe = cSum > 0 ? r.c_fringe_ff / cSum : r.pct_fringe / 100;
+    const wLat = ((dpl * fracLat) / xMax) * pw;
+    const wArea = ((dpl * fracArea) / xMax) * pw;
+    const wFringe = ((dpl * fracFringe) / xMax) * pw;
+    const wTotal = wLat + wArea + wFringe;
+    const sub = `${dpl.toFixed(3)} fF/µm²/L · Lat ${r.pct_lat}% · Area ${r.pct_area}% · Fringe ${r.pct_fringe}%`;
     return `
       <g style="cursor:pointer" onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
         <text x="${pad.l - 8}" y="${y + h - 4}" text-anchor="end" font-size="10.5" font-family="Inter, sans-serif" font-weight="600">${getDisplayName(r.topology)}</text>
         <rect x="${pad.l}" y="${y}" width="${wLat}" height="${h}" fill="#22bfd7" stroke="#151b20" stroke-width="1"/>
-        ${r.pct_lat >= 12 ? `<text x="${pad.l + wLat / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_lat.toFixed(0)}%</text>` : ''}
+        ${wLat >= 26 ? `<text x="${pad.l + wLat / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_lat.toFixed(0)}%</text>` : ''}
         <rect x="${pad.l + wLat}" y="${y}" width="${wArea}" height="${h}" fill="#ffc83e" stroke="#151b20" stroke-width="1"/>
-        ${r.pct_area >= 12 ? `<text x="${pad.l + wLat + wArea / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_area.toFixed(0)}%</text>` : ''}
+        ${wArea >= 26 ? `<text x="${pad.l + wLat + wArea / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_area.toFixed(0)}%</text>` : ''}
         <rect x="${pad.l + wLat + wArea}" y="${y}" width="${wFringe}" height="${h}" fill="#f38469" stroke="#151b20" stroke-width="1"/>
-        ${r.pct_fringe >= 12 ? `<text x="${pad.l + wLat + wArea + wFringe / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_fringe.toFixed(0)}%</text>` : ''}
+        ${wFringe >= 26 ? `<text x="${pad.l + wLat + wArea + wFringe / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_fringe.toFixed(0)}%</text>` : ''}
+        <text x="${pad.l + wTotal + 5}" y="${y + h - 4}" text-anchor="start" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#151b20">${dpl.toFixed(3)}</text>
       </g>
     `;
   }).join('');
@@ -686,7 +714,7 @@ function renderBreakdown() {
       ${topLegend}
       ${grid}
       ${bars}
-      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Coupling Component Share (%) at ${brkSize}×${brkSize} µm</text>
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Capacitance Density per Layer (fF / µm² / L) at ${brkSize}×${brkSize} µm</text>
     </svg>
   `;
 }
