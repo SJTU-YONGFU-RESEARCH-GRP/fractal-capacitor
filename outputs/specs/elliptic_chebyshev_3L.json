@@ -1,0 +1,12 @@
+{
+  "name": "decl_elliptic_chebyshev_3L",
+  "mode": "field_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "field_modes": ["elliptic_chebyshev", "elliptic_chebyshev", "elliptic_chebyshev"],
+  "jitter": 0.001,
+  "z_invert_odd": true,
+  "add_vias": true,
+  "seed": 902
+}
