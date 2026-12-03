@@ -4231,6 +4231,36 @@
       "c_total_ff": 835.52,
       "r_series_ohm": 0.01795,
       "footprint_um2": 400.0
+    },
+    {
+      "topology": "decl_moire_6col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Moire / Algorithmic MST",
+      "density_per_layer": 0.63594,
+      "density": 1.9078,
+      "q_5ghz": 2752.57,
+      "c_csub_ratio": 40.722,
+      "c_total_ff": 763.13,
+      "r_series_ohm": 0.01515,
+      "footprint_um2": 400.0
+    },
+    {
+      "topology": "decl_saddle_7col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Saddle / Algorithmic MST",
+      "density_per_layer": 0.5858,
+      "density": 1.7574,
+      "q_5ghz": 3054.21,
+      "c_csub_ratio": 38.723,
+      "c_total_ff": 702.96,
+      "r_series_ohm": 0.01483,
+      "footprint_um2": 400.0
     }
   ],
   "catalog": [
@@ -5457,6 +5487,56 @@
       "failure_rules": [],
       "timestamp": "2026-12-03T09:35:35.735703+00:00",
       "is_ai": true
+    },
+    {
+      "topology": "decl_moire_6col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.63594,
+      "q_5ghz": 2752.57,
+      "c_csub_ratio": 40.722,
+      "r_series_ohm": 0.01515,
+      "novelty": 0.008,
+      "hv_gain": 0.000683,
+      "signature": [
+        0.7406,
+        0.0707,
+        0.1887,
+        0.6988,
+        0.2831,
+        1.0,
+        0.5733
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T10:47:58.694851+00:00",
+      "is_ai": true
+    },
+    {
+      "topology": "decl_saddle_7col_tight_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.5858,
+      "q_5ghz": 3054.21,
+      "c_csub_ratio": 38.723,
+      "r_series_ohm": 0.01483,
+      "novelty": 0.0315,
+      "hv_gain": 0.000359,
+      "signature": [
+        0.7415,
+        0.0732,
+        0.1853,
+        0.719,
+        0.3057,
+        1.0,
+        0.5808
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T10:54:51.455723+00:00",
+      "is_ai": true
     }
   ],
   "ai_gallery": [
@@ -5952,6 +6032,40 @@
       "hv_gain": 0.001192,
       "is_pareto": true,
       "drc_ok": true
+    },
+    {
+      "topology": "decl_moire_6col_tight_3L",
+      "image": "assets/images/3L_decl_moire_6col_tight_3L_20um.png",
+      "density": 1.9078,
+      "density_per_layer": 0.63594,
+      "q_5ghz": 2752.57,
+      "c_csub_ratio": 40.722,
+      "r_series_ohm": 0.01515,
+      "c_total_ff": 763.13,
+      "pct_lat": 74.1,
+      "pct_area": 7.1,
+      "pct_fringe": 18.9,
+      "novelty": 0.008,
+      "hv_gain": 0.000683,
+      "is_pareto": true,
+      "drc_ok": true
+    },
+    {
+      "topology": "decl_saddle_7col_tight_3L",
+      "image": "assets/images/3L_decl_saddle_7col_tight_3L_20um.png",
+      "density": 1.7574,
+      "density_per_layer": 0.5858,
+      "q_5ghz": 3054.21,
+      "c_csub_ratio": 38.723,
+      "r_series_ohm": 0.01483,
+      "c_total_ff": 702.96,
+      "pct_lat": 74.2,
+      "pct_area": 7.3,
+      "pct_fringe": 18.5,
+      "novelty": 0.0315,
+      "hv_gain": 0.000359,
+      "is_pareto": true,
+      "drc_ok": true
     }
   ],
   "literature": [
@@ -6089,9 +6203,11 @@
     "3L_decl_hilbert_dual_3L_20um.png",
     "3L_decl_meander_weave_3L_20um.png",
     "3L_decl_moire_5col_3L_20um.png",
+    "3L_decl_moire_6col_tight_3L_20um.png",
     "3L_decl_moire_8col_3L_20um.png",
     "3L_decl_mortise_tenon_3L_20um.png",
     "3L_decl_multigrid_mst_3L_20um.png",
+    "3L_decl_saddle_7col_tight_3L_20um.png",
     "3L_dense_tab_comb_20um.png",
     "3L_dual_spiral_20um.png",
     "3L_fingers_aligned_20um.png",

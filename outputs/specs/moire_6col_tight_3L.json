@@ -1,0 +1,13 @@
+{
+  "name": "decl_moire_6col_tight_3L",
+  "mode": "multigrid_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.18,
+  "gx": 6,
+  "jitter": 0.0,
+  "z_invert_odd": true,
+  "field_modes": ["moire", "vortex", "dipole"],
+  "add_vias": true,
+  "seed": 1411
+}
