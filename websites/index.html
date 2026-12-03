@@ -44,7 +44,7 @@
   <nav class="tabs-bar" aria-label="Primary Navigation">
     <div class="tabs-inner">
       <button class="tab-btn active" data-tab="database">Benchmark</button>
-      <button class="tab-btn" data-tab="ideas">AI-Discovered &amp; IP Gallery</button>
+      <button class="tab-btn" data-tab="ideas">Agentic &amp; IP Gallery</button>
       <button class="tab-btn" data-tab="benchmarking">Pareto &amp; Scaling</button>
     </div>
   </nav>
@@ -93,7 +93,7 @@
     <!-- TAB 2: AI DISCOVERED & IP GALLERY -->
     <section id="tab-ideas" class="tab-panel">
       <div class="section-card">
-        <h2>AI-Generated Capacitor Gallery (20&times;20 &micro;m)</h2>
+        <h2>Agentic Capacitor Gallery (20&times;20 &micro;m)</h2>
         <p class="section-sub">
           Unique DRC-clean topologies discovered by our agentic exploration framework. Demonstrates <strong>iso-Pareto geometric diversity</strong> for IP protection, PDK differentiation, and layout watermarking without sacrificing SOTA density or <i>Q</i>. Click any layout to enlarge.
         </p>
@@ -149,7 +149,7 @@
             <span style="font-weight:800; font-size:0.84rem;">Dataset:</span>
             <button class="filter-btn pareto-ds-btn active" data-ds="all">All</button>
             <button class="filter-btn pareto-ds-btn" data-ds="baseline">Baseline / Literature</button>
-            <button class="filter-btn pareto-ds-btn" data-ds="ai">AI-Generated</button>
+            <button class="filter-btn pareto-ds-btn" data-ds="ai">Agentic Design</button>
             <span style="font-weight:800; font-size:0.84rem; margin-left:8px;">Y-Axis:</span>
             <button class="filter-btn pareto-y-btn active" data-y="q_5ghz"><i>Q</i> @ 5 GHz</button>
             <button class="filter-btn pareto-y-btn" data-y="c_csub_ratio"><i>C</i><sub>total</sub> /
@@ -191,10 +191,11 @@
 
         <div id="pareto-chart" class="chart-box" style="overflow:auto;"></div>
         <div class="chart-legend">
-          <span><span class="legend-dot" style="background: var(--yellow);"></span>Pareto-Optimal (&#9733;)</span>
-          <span><span class="legend-dot" style="background: var(--cyan);"></span>AI-Generated</span>
+          <span><span class="legend-dot" style="background: var(--yellow);"></span>Pareto-Optimal (Agentic Design)</span>
+          <span><span class="legend-dot" style="background: var(--lime);"></span>Pareto-Optimal (Baseline)</span>
+          <span><span class="legend-dot" style="background: var(--cyan);"></span>Agentic Design</span>
           <span><span class="legend-dot" style="background: var(--purple);"></span>Parallel / Vernier Combs</span>
-          <span><span class="legend-dot" style="background: var(--lime);"></span>Woven &amp; 3D Lattices</span>
+          <span><span class="legend-dot" style="background: var(--teal);"></span>Woven &amp; 3D Lattices</span>
           <span><span class="legend-dot" style="background: var(--coral);"></span>Space-Filling &amp; Spirals</span>
         </div>
         <div id="bubble-detail" class="champ-card" style="margin-top:14px; display:none;"></div>

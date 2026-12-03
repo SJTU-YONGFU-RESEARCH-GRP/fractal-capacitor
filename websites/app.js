@@ -27,7 +27,7 @@ const chartZoom = { pareto: 1.0, scaling: 1.0, breakdown: 1.0 };
 const FAMILY_COLORS = {
   'AI Declarative IR': '#22bfd7',
   'Parallel & Vernier Combs': '#8275e8',
-  'Woven & 3D Lattices': '#b7df69',
+  'Woven & 3D Lattices': '#0d9488',
   'Space-Filling Curves & Trees': '#f38469',
   'Symmetric Spirals': '#f38469',
 };
@@ -173,7 +173,7 @@ function renderDatabase() {
   tbody.innerHTML = rows.map(r => {
     const key = `${r.topology}|${r.num_layers}|${r.target_um}`;
     const checked = compareList.includes(key) ? 'checked' : '';
-    const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">AI</span>` : '';
+    const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">Agentic</span>` : '';
     const sub = `${r.density.toFixed(3)} fF/µm² · Q=${r.q_5ghz.toLocaleString()}`;
     const imgSrc = getLayoutImage(r.topology);
     const rowClick = imgSrc ? `onclick="openImageModal('${r.topology}', '${imgSrc}')"` : '';
@@ -453,7 +453,7 @@ function renderPareto() {
     const cx = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
     const cy = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
     const isPar = p._dyn_pareto;
-    const fill = isPar ? '#ffc83e' : (FAMILY_COLORS[p.family] || '#22bfd7');
+    const fill = isPar ? (p.is_ai ? '#ffc83e' : '#b7df69') : (FAMILY_COLORS[p.family] || '#22bfd7');
     const opacity = p._dyn_eligible ? '1.0' : '0.22';
     const r = isPar ? 7.8 : 5.5;
     const sub = `${p.density_per_layer} fF/µm²/L · Q=${p.q_5ghz.toLocaleString()}`;
@@ -480,8 +480,8 @@ window.showParetoDetail = function (idx) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div>
         <strong class="mono" style="font-size:1.05rem;">${p.topology}</strong>
-        <span class="tag tag-cyan" style="margin-left:8px;">${p.is_ai ? 'AI-Generated' : p.family}</span>
-        ${p._dyn_pareto ? '<span class="tag tag-yellow" style="margin-left:6px;">&#9733; Pareto Optimal</span>' : ''}
+        <span class="tag tag-cyan" style="margin-left:8px;">${p.is_ai ? 'Agentic Design' : p.family}</span>
+        ${p._dyn_pareto ? `<span class="tag ${p.is_ai ? 'tag-yellow' : 'tag-lime'}" style="margin-left:6px;">&#9733; Pareto (${p.is_ai ? 'Agentic' : 'Baseline'})</span>` : ''}
       </div>
       <div class="mono" style="font-size:0.86rem;">
         Density/L: <strong>${p.density_per_layer}</strong> &nbsp;|&nbsp;
