@@ -301,3 +301,123 @@ def render_gds_4panel(
 
     canvas.save(out)
     return out
+
+
+_TERMINAL_PLUS_FILL = (23, 190, 207)    # #17becf (cyan)
+_TERMINAL_PLUS_EDGE = (9, 38, 41)       # #092629
+_TERMINAL_MINUS_FILL = (242, 116, 87)   # #f27457 (coral)
+_TERMINAL_MINUS_EDGE = (74, 54, 48)     # #4a3630
+_TERMINAL_VIA_FILL = (255, 200, 62)     # #ffc83e (yellow)
+_TERMINAL_MUTED_RGB = (140, 135, 125)
+
+
+def render_layout_4panel_terminal(
+    layout: CapacitorLayout,
+    stackup: StackupConfig,
+    out_png: str | Path,
+    panel_size: int = 800,
+) -> Path:
+    """Render a 2x2 composite PNG colored by Terminal (+ cyan, - coral) in website style."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    rects = layout.rects
+    vias = layout.vias
+    xs = [r.x0 for r in rects] + [r.x1 for r in rects]
+    ys = [r.y0 for r in rects] + [r.y1 for r in rects]
+    min_x, max_x = min(xs), max(xs)
+    min_y, max_y = min(ys), max(ys)
+    span = max(max_x - min_x, max_y - min_y, 1e-6)
+    margin = 0.025 * span
+    x_off = min_x - margin - (span - (max_x - min_x)) / 2.0
+    y_off = min_y - margin - (span - (max_y - min_y)) / 2.0
+    full_span = span + 2 * margin
+
+    ss = 2
+    sp = panel_size * ss
+
+    def _to_px(x: float, y: float) -> tuple[float, float]:
+        return (x - x_off) / full_span * sp, sp - (y - y_off) / full_span * sp
+
+    def _draw_panel(layers_set: set[int] | None, vias_set: set[int] | None) -> Image.Image:
+        im = Image.new("RGB", (sp, sp), _WEBSITE_BG_RGB)
+        dr = ImageDraw.Draw(im)
+        for r in rects:
+            if layers_set is not None and r.layer_idx not in layers_set:
+                continue
+            x0, y1 = _to_px(r.x0, r.y0)
+            x1, y0 = _to_px(r.x1, r.y1)
+            is_plus = r.terminal == "+"
+            fill = _TERMINAL_PLUS_FILL if is_plus else _TERMINAL_MINUS_FILL
+            edge = _TERMINAL_PLUS_EDGE if is_plus else _TERMINAL_MINUS_EDGE
+            use_edge = edge if min(abs(x1 - x0), abs(y1 - y0)) >= 6 else None
+            dr.rectangle([x0, y0, x1, y1], fill=fill, outline=use_edge, width=1)
+        for v in vias:
+            if vias_set is not None and v.lower_idx not in vias_set:
+                continue
+            x0, y1 = _to_px(v.x0, v.y0)
+            x1, y0 = _to_px(v.x1, v.y1)
+            use_edge = _WEBSITE_INK_RGB if abs(x1 - x0) >= 6 else None
+            dr.rectangle([x0, y0, x1, y1], fill=_TERMINAL_VIA_FILL, outline=use_edge, width=1)
+        return im.resize((panel_size, panel_size), Image.Resampling.LANCZOS)
+
+    nl = stackup.num_layers
+    layers = stackup.layers
+    vias_cfg = stackup.vias
+    panels: list[tuple[str, set[int] | None, set[int] | None]] = [
+        ("Combined (All Layers + Vias)", None, None),
+        (
+            f"{layers[0].name} + {vias_cfg[0].name}" if len(vias_cfg) >= 1 else layers[0].name,
+            {0},
+            {0} if len(vias_cfg) >= 1 else set(),
+        ),
+    ]
+    if nl >= 2:
+        panels.append((
+            f"{layers[1].name} + {vias_cfg[1].name}" if len(vias_cfg) >= 2 else layers[1].name,
+            {1},
+            {1} if len(vias_cfg) >= 2 else set(),
+        ))
+    else:
+        panels.append(("M2 (N/A in 1L)", set(), set()))
+    if nl >= 3:
+        panels.append((layers[2].name, {2}, set()))
+    else:
+        panels.append((f"M3 (N/A in {nl}L)", set(), set()))
+
+    out = Path(out_png).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    header_h, pad = 44, 16
+    cw = 2 * panel_size + 3 * pad
+    ch = 2 * (panel_size + header_h) + 3 * pad
+    canvas = Image.new("RGB", (cw, ch), _WEBSITE_BG_RGB)
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf", 24)
+    except OSError:
+        font = ImageFont.load_default()
+
+    for idx, (title, lset, vset) in enumerate(panels):
+        col, row = idx % 2, idx // 2
+        x0 = pad + col * (panel_size + pad)
+        y0 = pad + row * (panel_size + header_h + pad)
+        draw.text((x0 + 8, y0 + 8), title, fill=_WEBSITE_INK_RGB, font=font)
+        if lset is not None and len(lset) == 0:
+            msg = "Not in stackup"
+            bbox = draw.textbbox((0, 0), msg, font=font)
+            tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+            draw.text(
+                (x0 + (panel_size - tw) // 2, y0 + header_h + (panel_size - th) // 2),
+                msg,
+                fill=_TERMINAL_MUTED_RGB,
+                font=font,
+            )
+        else:
+            canvas.paste(_draw_panel(lset, vset), (x0, y0 + header_h))
+        draw.rectangle(
+            [x0, y0 + header_h, x0 + panel_size - 1, y0 + header_h + panel_size - 1],
+            outline=_WEBSITE_INK_RGB,
+            width=2,
+        )
+
+    canvas.save(out)
+    return out
