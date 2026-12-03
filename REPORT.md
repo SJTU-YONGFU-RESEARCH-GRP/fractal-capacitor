@@ -64,6 +64,8 @@
   - [3L `decl_chebyshev_5col_tight_3L` (20×20 µm)](#3l-decl_chebyshev_5col_tight_3l-2020-µm)
   - [3L `decl_moire_6col_tight_3L` (20×20 µm)](#3l-decl_moire_6col_tight_3l-2020-µm)
   - [3L `decl_saddle_7col_tight_3L` (20×20 µm)](#3l-decl_saddle_7col_tight_3l-2020-µm)
+  - [3L `decl_uct_comb_mir_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_mir_zalign_3l-2020-µm)
+  - [3L `decl_uct_comb_8x8_2x2_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_8x8_2x2_zalign_3l-2020-µm)
 
 ---
 
@@ -485,3 +487,13 @@ Declarative-IR (`multigrid_mst`, `gx=6`, `rail_width_um=0.18`, `moire`/`vortex`/
 Declarative-IR (`multigrid_mst`, `gx=7`, `rail_width_um=0.18`, `saddle`/`harmonic`/`vortex` fields, `jitter=0.0`, `z_invert_odd=true`) tight-rail 7-column parallel-fed saddle-harmonic-vortex MST; achieves `1.757 fF/µm²` (`0.586 fF/µm²/L`, +4.6% over `fingers_alternating`) with `Q@5GHz = 3054.2` (`hv_gain = 0.000359`).
 
 ![3L `decl_saddle_7col_tight_3L` (20×20 µm)](outputs/scaling/images/3L_decl_saddle_7col_tight_3L_20um.png)
+
+### 3L `decl_uct_comb_mir_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `6x6` interdigitated comb, `nx=1`, `ny=2`, `mirror_y`, `z_invert_odd=false`, `replicate_layers=true`) aligned-Z dense-via high-Q comb; achieves `0.679 fF/µm²` (`0.226 fF/µm²/L`) with `Q@5GHz = 131936.7`, `novelty = 0.400`, and `hv_gain = 0.005175`.
+
+![3L `decl_uct_comb_mir_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_mir_zalign_3L_20um.png)
+
+### 3L `decl_uct_comb_8x8_2x2_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `8x8` interdigitated comb, `nx=2`, `ny=2`, `z_invert_odd=false`, `replicate_layers=true`) aligned-Z 2x2-tiled high-Q comb; achieves `0.691 fF/µm²` (`0.230 fF/µm²/L`) with `Q@5GHz = 89579.8`, `C/Csub = 16.9`, and `hv_gain = 0.002672`.
+
+![3L `decl_uct_comb_8x8_2x2_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_8x8_2x2_zalign_3L_20um.png)

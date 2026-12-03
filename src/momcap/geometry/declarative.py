@@ -1341,6 +1341,7 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
     size_um = float(spec.get("size_um", 20.0))
     rail_w = float(spec.get("rail_width_um", 0.24))
     gx = max(2, min(10, int(spec.get("gx", 3))))
+    gy = max(1, min(10, int(spec.get("gy", 1))))
     z_invert_odd = bool(spec.get("z_invert_odd", True))
     field_modes: list[str] = list(spec.get("field_modes", ["vortex", "dipole", "harmonic"]))
     seed = int(spec.get("seed", 42))
@@ -1395,130 +1396,135 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                         pos += step_v
 
         bw = cx1 - cx0
-        bh = core_h
-        for l_idx in range(n_layers):
-            layer = stackup.layers[l_idx]
-            w = layer.min_width_um
-            s = layer.min_spacing_um
-            p = _snap(w + s, grid)
-            origin = p
-            nx = max(2, int((bw - 2.0 * origin) // (2.0 * p)))
-            ny = max(2, int((bh - 2.0 * origin) // (2.0 * p)))
-            fmode = field_modes[(l_idx + col) % len(field_modes)]
-            inv = z_invert_odd and (l_idx % 2 == 1)
+        gap_y = _snap(2.0 * s_max, grid) if gy > 1 else 0.0
+        row_h = _snap((core_h - (gy - 1) * gap_y) / gy, grid)
+        for row in range(gy):
+            cy0 = _snap(row * (row_h + gap_y), grid)
+            cy1 = _snap(core_h if row == gy - 1 else cy0 + row_h, grid)
+            bh = cy1 - cy0
+            for l_idx in range(n_layers):
+                layer = stackup.layers[l_idx]
+                w = layer.min_width_um
+                s = layer.min_spacing_um
+                p = _snap(w + s, grid)
+                origin = p
+                nx = max(2, int((bw - 2.0 * origin) // (2.0 * p)))
+                ny = max(2, int((bh - 2.0 * origin) // (2.0 * p)))
+                fmode = field_modes[(l_idx + col + row) % len(field_modes)]
+                inv = z_invert_odd and (l_idx % 2 == 1)
 
-            def _phi(pt: tuple[int, int]) -> float:
-                px_n = pt[0] / max(1, nx - 1) - 0.5
-                py_n = pt[1] / max(1, ny - 1) - 0.5
-                r = math.hypot(px_n, py_n)
-                theta = math.atan2(py_n, px_n)
-                if fmode == "vortex":
-                    return math.sin(8.0 * r + 2.0 * theta)
-                if fmode == "dipole":
-                    return math.sin(3.0 * math.pi * px_n) * math.cos(3.0 * math.pi * py_n) + 0.4 * math.cos(6.0 * r)
-                if fmode == "archimedean":
-                    return math.cos(14.0 * r + 2.0 * theta)
-                if fmode == "chebyshev":
-                    return math.cos(22.0 * max(abs(px_n), abs(py_n)) + 0.5 * theta)
-                if fmode == "saddle":
-                    return math.cos(10.0 * (px_n * px_n - py_n * py_n)) + 0.5 * math.sin(8.0 * r)
-                if fmode == "moire":
-                    ang = 0.35 * (l_idx + 1)
-                    rx_m = px_n * math.cos(ang) - py_n * math.sin(ang)
-                    ry_m = px_n * math.sin(ang) + py_n * math.cos(ang)
-                    return math.cos(5.0 * math.pi * px_n) + math.cos(5.0 * math.pi * rx_m) + 0.5 * math.sin(4.0 * math.pi * ry_m)
-                return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
+                def _phi(pt: tuple[int, int]) -> float:
+                    px_n = pt[0] / max(1, nx - 1) - 0.5
+                    py_n = pt[1] / max(1, ny - 1) - 0.5
+                    r = math.hypot(px_n, py_n)
+                    theta = math.atan2(py_n, px_n)
+                    if fmode == "vortex":
+                        return math.sin(8.0 * r + 2.0 * theta)
+                    if fmode == "dipole":
+                        return math.sin(3.0 * math.pi * px_n) * math.cos(3.0 * math.pi * py_n) + 0.4 * math.cos(6.0 * r)
+                    if fmode == "archimedean":
+                        return math.cos(14.0 * r + 2.0 * theta)
+                    if fmode == "chebyshev":
+                        return math.cos(22.0 * max(abs(px_n), abs(py_n)) + 0.5 * theta)
+                    if fmode == "saddle":
+                        return math.cos(10.0 * (px_n * px_n - py_n * py_n)) + 0.5 * math.sin(8.0 * r)
+                    if fmode == "moire":
+                        ang = 0.35 * (l_idx + 1)
+                        rx_m = px_n * math.cos(ang) - py_n * math.sin(ang)
+                        ry_m = px_n * math.sin(ang) + py_n * math.cos(ang)
+                        return math.cos(5.0 * math.pi * px_n) + math.cos(5.0 * math.pi * rx_m) + 0.5 * math.sin(4.0 * math.pi * ry_m)
+                    return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
 
-            jitter_mg = float(spec.get("jitter", 0.04))
+                jitter_mg = float(spec.get("jitter", 0.04))
 
-            start = (nx - 1, 0) if inv else (0, ny - 1)
-            in_mst = {start}
-            pq: list[tuple[float, tuple[int, int], tuple[int, int]]] = []
-            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                vx, vy = start[0] + ox, start[1] + oy
-                if 0 <= vx < nx and 0 <= vy < ny:
-                    w_e = abs(_phi(start) - _phi((vx, vy))) + jitter_mg * rng.random()
-                    heapq.heappush(pq, (w_e, start, (vx, vy)))
-
-            primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
-            while pq and len(in_mst) < nx * ny:
-                _, u, v = heapq.heappop(pq)
-                if v in in_mst:
-                    continue
-                in_mst.add(v)
-                primal_edges.add((min(u, v), max(u, v)))
+                start = (nx - 1, 0) if inv else (0, ny - 1)
+                in_mst = {start}
+                pq: list[tuple[float, tuple[int, int], tuple[int, int]]] = []
                 for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    wx, wy = v[0] + ox, v[1] + oy
-                    if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
-                        w_e = abs(_phi(v) - _phi((wx, wy))) + jitter_mg * rng.random()
-                        heapq.heappush(pq, (w_e, v, (wx, wy)))
+                    vx, vy = start[0] + ox, start[1] + oy
+                    if 0 <= vx < nx and 0 <= vy < ny:
+                        w_e = abs(_phi(start) - _phi((vx, vy))) + jitter_mg * rng.random()
+                        heapq.heappush(pq, (w_e, start, (vx, vy)))
 
-            # Emit primal-dual trees shifted by cx0 into column [cx0, cx1]
-            p_term: Terminal = "-" if inv else "+"
-            d_term: Terminal = "+" if inv else "-"
-
-            def _px(i: int) -> float:
-                return _snap(cx0 + origin + (2 * i + 1) * p, grid)
-
-            def _py(j: int) -> float:
-                return _snap(origin + (2 * j + 1) * p, grid)
-
-            def _dx(i: int) -> float:
-                return _snap(cx0 + origin + 2 * i * p, grid)
-
-            def _dy(j: int) -> float:
-                return _snap(origin + 2 * j * p, grid)
-
-            for (i0, j0), (i1, j1) in primal_edges:
-                x0, y0 = _px(i0), _py(j0)
-                x1, y1 = _px(i1), _py(j1)
-                layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, p_term)
-
-            if not inv:
-                rx, ry = _px(0), _py(ny - 1)
-                layout.add_rect(l_idx, _snap(cx0 - s_max, grid), ry - 0.5 * w, rx + 0.5 * w, ry + 0.5 * w, "+")
-                omit_dual, dual_root = (0, ny), (nx, 0)
-            else:
-                rx, ry = _px(nx - 1), _py(0)
-                layout.add_rect(l_idx, rx - 0.5 * w, ry - 0.5 * w, _snap(cx1 + s_max, grid), ry + 0.5 * w, "-")
-                omit_dual, dual_root = (nx, 0), (0, ny)
-
-            dual_adj: dict[tuple[int, int], list[tuple[int, int]]] = {}
-            for i in range(nx):
-                for j in range(ny + 1):
-                    if (i, j) == omit_dual or (i + 1, j) == omit_dual:
+                primal_edges: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+                while pq and len(in_mst) < nx * ny:
+                    _, u, v = heapq.heappop(pq)
+                    if v in in_mst:
                         continue
-                    if 0 < j < ny and (((i, j - 1), (i, j)) in primal_edges or ((i, j), (i, j - 1)) in primal_edges):
-                        continue
-                    dual_adj.setdefault((i, j), []).append((i + 1, j))
-                    dual_adj.setdefault((i + 1, j), []).append((i, j))
-            for i in range(nx + 1):
-                for j in range(ny):
-                    if (i, j) == omit_dual or (i, j + 1) == omit_dual:
-                        continue
-                    if 0 < i < nx and (((i - 1, j), (i, j)) in primal_edges or ((i, j), (i - 1, j)) in primal_edges):
-                        continue
-                    dual_adj.setdefault((i, j), []).append((i, j + 1))
-                    dual_adj.setdefault((i, j + 1), []).append((i, j))
+                    in_mst.add(v)
+                    primal_edges.add((min(u, v), max(u, v)))
+                    for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        wx, wy = v[0] + ox, v[1] + oy
+                        if 0 <= wx < nx and 0 <= wy < ny and (wx, wy) not in in_mst:
+                            w_e = abs(_phi(v) - _phi((wx, wy))) + jitter_mg * rng.random()
+                            heapq.heappush(pq, (w_e, v, (wx, wy)))
 
-            visited = {dual_root}
-            q = deque([dual_root])
-            while q:
-                u = q.popleft()
-                for v in dual_adj.get(u, []):
-                    x0, y0 = _dx(u[0]), _dy(u[1])
-                    x1, y1 = _dx(v[0]), _dy(v[1])
-                    if u < v:
-                        layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, d_term)
-                    if v not in visited:
-                        visited.add(v)
-                        q.append(v)
+                # Emit primal-dual trees shifted by (cx0, cy0) into sub-cell [cx0, cx1] x [cy0, cy1]
+                p_term: Terminal = "-" if inv else "+"
+                d_term: Terminal = "+" if inv else "-"
 
-            bx, by = _dx(dual_root[0]), _dy(dual_root[1])
-            if not inv:
-                layout.add_rect(l_idx, bx - 0.5 * w, by - 0.5 * w, _snap(cx1 + s_max, grid), by + 0.5 * w, "-")
-            else:
-                layout.add_rect(l_idx, _snap(cx0 - s_max, grid), by - 0.5 * w, bx + 0.5 * w, by + 0.5 * w, "+")
+                def _px(i: int) -> float:
+                    return _snap(cx0 + origin + (2 * i + 1) * p, grid)
+
+                def _py(j: int) -> float:
+                    return _snap(cy0 + origin + (2 * j + 1) * p, grid)
+
+                def _dx(i: int) -> float:
+                    return _snap(cx0 + origin + 2 * i * p, grid)
+
+                def _dy(j: int) -> float:
+                    return _snap(cy0 + origin + 2 * j * p, grid)
+
+                for (i0, j0), (i1, j1) in primal_edges:
+                    x0, y0 = _px(i0), _py(j0)
+                    x1, y1 = _px(i1), _py(j1)
+                    layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, p_term)
+
+                if not inv:
+                    rx, ry = _px(0), _py(ny - 1)
+                    layout.add_rect(l_idx, _snap(cx0 - s_max, grid), ry - 0.5 * w, rx + 0.5 * w, ry + 0.5 * w, "+")
+                    omit_dual, dual_root = (0, ny), (nx, 0)
+                else:
+                    rx, ry = _px(nx - 1), _py(0)
+                    layout.add_rect(l_idx, rx - 0.5 * w, ry - 0.5 * w, _snap(cx1 + s_max, grid), ry + 0.5 * w, "-")
+                    omit_dual, dual_root = (nx, 0), (0, ny)
+
+                dual_adj: dict[tuple[int, int], list[tuple[int, int]]] = {}
+                for i in range(nx):
+                    for j in range(ny + 1):
+                        if (i, j) == omit_dual or (i + 1, j) == omit_dual:
+                            continue
+                        if 0 < j < ny and (((i, j - 1), (i, j)) in primal_edges or ((i, j), (i, j - 1)) in primal_edges):
+                            continue
+                        dual_adj.setdefault((i, j), []).append((i + 1, j))
+                        dual_adj.setdefault((i + 1, j), []).append((i, j))
+                for i in range(nx + 1):
+                    for j in range(ny):
+                        if (i, j) == omit_dual or (i, j + 1) == omit_dual:
+                            continue
+                        if 0 < i < nx and (((i - 1, j), (i, j)) in primal_edges or ((i, j), (i - 1, j)) in primal_edges):
+                            continue
+                        dual_adj.setdefault((i, j), []).append((i, j + 1))
+                        dual_adj.setdefault((i, j + 1), []).append((i, j))
+
+                visited = {dual_root}
+                q = deque([dual_root])
+                while q:
+                    u = q.popleft()
+                    for v in dual_adj.get(u, []):
+                        x0, y0 = _dx(u[0]), _dy(u[1])
+                        x1, y1 = _dx(v[0]), _dy(v[1])
+                        if u < v:
+                            layout.add_rect(l_idx, min(x0, x1) - 0.5 * w, min(y0, y1) - 0.5 * w, max(x0, x1) + 0.5 * w, max(y0, y1) + 0.5 * w, d_term)
+                        if v not in visited:
+                            visited.add(v)
+                            q.append(v)
+
+                bx, by = _dx(dual_root[0]), _dy(dual_root[1])
+                if not inv:
+                    layout.add_rect(l_idx, bx - 0.5 * w, by - 0.5 * w, _snap(cx1 + s_max, grid), by + 0.5 * w, "-")
+                else:
+                    layout.add_rect(l_idx, _snap(cx0 - s_max, grid), by - 0.5 * w, bx + 0.5 * w, by + 0.5 * w, "+")
 
     return layout
 

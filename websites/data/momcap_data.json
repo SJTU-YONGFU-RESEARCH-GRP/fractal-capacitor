@@ -4261,6 +4261,36 @@
       "c_total_ff": 702.96,
       "r_series_ohm": 0.01483,
       "footprint_um2": 400.0
+    },
+    {
+      "topology": "decl_uct_comb_mir_zalign_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Unit-Cell Tiling / Aligned-Z High-Q",
+      "density_per_layer": 0.22645,
+      "density": 0.6794,
+      "q_5ghz": 131936.67,
+      "c_csub_ratio": 10.454,
+      "c_total_ff": 1.73,
+      "r_series_ohm": 0.13974,
+      "footprint_um2": 2.54
+    },
+    {
+      "topology": "decl_uct_comb_8x8_2x2_zalign_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Unit-Cell Tiling / Aligned-Z High-Q",
+      "density_per_layer": 0.2302,
+      "density": 0.6906,
+      "q_5ghz": 89579.77,
+      "c_csub_ratio": 16.896,
+      "c_total_ff": 5.47,
+      "r_series_ohm": 0.06494,
+      "footprint_um2": 7.92
     }
   ],
   "catalog": [
@@ -5537,6 +5567,56 @@
       "failure_rules": [],
       "timestamp": "2026-12-03T10:54:51.455723+00:00",
       "is_ai": true
+    },
+    {
+      "topology": "decl_uct_comb_mir_zalign_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.22645,
+      "q_5ghz": 131936.67,
+      "c_csub_ratio": 10.454,
+      "r_series_ohm": 0.13974,
+      "novelty": 0.3995,
+      "hv_gain": 0.005175,
+      "signature": [
+        0.7138,
+        0.0,
+        0.2862,
+        0.7143,
+        0.9973,
+        0.6548,
+        0.8534
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T11:41:53.719326+00:00",
+      "is_ai": true
+    },
+    {
+      "topology": "decl_uct_comb_8x8_2x2_zalign_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.2302,
+      "q_5ghz": 89579.77,
+      "c_csub_ratio": 16.896,
+      "r_series_ohm": 0.06494,
+      "novelty": 0.1565,
+      "hv_gain": 0.002672,
+      "signature": [
+        0.7012,
+        0.0,
+        0.2988,
+        0.5762,
+        0.864,
+        0.8863,
+        0.8254
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T11:42:08.732444+00:00",
+      "is_ai": true
     }
   ],
   "ai_gallery": [
@@ -6066,6 +6146,40 @@
       "hv_gain": 0.000359,
       "is_pareto": true,
       "drc_ok": true
+    },
+    {
+      "topology": "decl_uct_comb_mir_zalign_3L",
+      "image": "assets/images/3L_decl_uct_comb_mir_zalign_3L_20um.png",
+      "density": 0.6794,
+      "density_per_layer": 0.22645,
+      "q_5ghz": 131936.67,
+      "c_csub_ratio": 10.454,
+      "r_series_ohm": 0.13974,
+      "c_total_ff": 1.73,
+      "pct_lat": 71.4,
+      "pct_area": 0.0,
+      "pct_fringe": 28.6,
+      "novelty": 0.3995,
+      "hv_gain": 0.005175,
+      "is_pareto": true,
+      "drc_ok": true
+    },
+    {
+      "topology": "decl_uct_comb_8x8_2x2_zalign_3L",
+      "image": "assets/images/3L_decl_uct_comb_8x8_2x2_zalign_3L_20um.png",
+      "density": 0.6906,
+      "density_per_layer": 0.2302,
+      "q_5ghz": 89579.77,
+      "c_csub_ratio": 16.896,
+      "r_series_ohm": 0.06494,
+      "c_total_ff": 5.47,
+      "pct_lat": 70.1,
+      "pct_area": 0.0,
+      "pct_fringe": 29.9,
+      "novelty": 0.1565,
+      "hv_gain": 0.002672,
+      "is_pareto": true,
+      "drc_ok": true
     }
   ],
   "literature": [
@@ -6208,6 +6322,8 @@
     "3L_decl_mortise_tenon_3L_20um.png",
     "3L_decl_multigrid_mst_3L_20um.png",
     "3L_decl_saddle_7col_tight_3L_20um.png",
+    "3L_decl_uct_comb_8x8_2x2_zalign_3L_20um.png",
+    "3L_decl_uct_comb_mir_zalign_3L_20um.png",
     "3L_dense_tab_comb_20um.png",
     "3L_dual_spiral_20um.png",
     "3L_fingers_aligned_20um.png",
