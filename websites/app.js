@@ -10,6 +10,10 @@ let paretoY = 'q_5ghz';
 let paretoXScale = 'linear';
 let paretoYScale = 'log';
 let paretoOnly = false;
+let paretoMode = '3d';
+let paretoMinDens = 0.0;
+let paretoMinQ = 0;
+let paretoMinCsub = 0;
 
 let scaleMetric = 'density';
 let scaleXScale = 'linear';
@@ -294,6 +298,23 @@ function setupBenchmarkControls() {
     e.currentTarget.classList.toggle('active', paretoOnly);
     renderPareto();
   });
+  document.querySelectorAll('.pareto-mode-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pareto-mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    paretoMode = b.dataset.mode;
+    renderPareto();
+  }));
+  ['p-min-dens', 'p-min-q', 'p-min-csub'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      paretoMinDens = Number(document.getElementById('p-min-dens').value) / 100.0;
+      const qSlider = Number(document.getElementById('p-min-q').value);
+      paretoMinQ = qSlider === 0 ? 0 : Math.round(Math.pow(10, 2.5 + (qSlider / 100) * 3.0));
+      paretoMinCsub = Number(document.getElementById('p-min-csub').value);
+      syncParetoSliderLabels();
+      renderPareto();
+    });
+  });
+  syncParetoSliderLabels();
 
   document.querySelectorAll('.scale-metric-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.scale-metric-btn').forEach(x => x.classList.remove('active'));
@@ -321,11 +342,59 @@ function setupBenchmarkControls() {
   }));
 }
 
+function syncParetoSliderLabels() {
+  document.getElementById('p-min-dens-val').textContent = `${paretoMinDens.toFixed(2)} fF/µm²/L`;
+  document.getElementById('p-min-q-val').textContent = paretoMinQ.toLocaleString();
+  document.getElementById('p-min-csub-val').textContent = paretoMinCsub.toFixed(1);
+}
+
+window.resetParetoSliders = function () {
+  document.getElementById('p-min-dens').value = 0;
+  document.getElementById('p-min-q').value = 0;
+  document.getElementById('p-min-csub').value = 0;
+  paretoMinDens = 0; paretoMinQ = 0; paretoMinCsub = 0;
+  syncParetoSliderLabels();
+  renderPareto();
+};
+
+function computeDynamicParetoSet(pts) {
+  const eligible = pts.filter(p =>
+    p.density_per_layer >= paretoMinDens &&
+    p.q_5ghz >= paretoMinQ &&
+    p.c_csub_ratio >= paretoMinCsub
+  );
+  const paretoSet = new Set();
+  for (let i = 0; i < eligible.length; i++) {
+    const a = eligible[i];
+    let dominated = false;
+    for (let j = 0; j < eligible.length; j++) {
+      if (i === j) continue;
+      const b = eligible[j];
+      if (paretoMode === '3d') {
+        const ge = b.density_per_layer >= a.density_per_layer && b.q_5ghz >= a.q_5ghz && b.c_csub_ratio >= a.c_csub_ratio;
+        const gt = b.density_per_layer > a.density_per_layer || b.q_5ghz > a.q_5ghz || b.c_csub_ratio > a.c_csub_ratio;
+        if (ge && gt) { dominated = true; break; }
+      } else {
+        const ge = b.density_per_layer >= a.density_per_layer && b[paretoY] >= a[paretoY];
+        const gt = b.density_per_layer > a.density_per_layer || b[paretoY] > a[paretoY];
+        if (ge && gt) { dominated = true; break; }
+      }
+    }
+    if (!dominated) paretoSet.add(a);
+  }
+  return { eligibleSet: new Set(eligible), paretoSet };
+}
+
 function renderPareto() {
   let pts = DATA.pareto.filter(p => p.drc_passed && p.num_layers === 3);
   if (paretoDs === 'ai') pts = pts.filter(p => p.is_ai);
   else if (paretoDs === 'baseline') pts = pts.filter(p => !p.is_ai);
-  if (paretoOnly) pts = pts.filter(p => p.is_pareto);
+
+  const { eligibleSet, paretoSet } = computeDynamicParetoSet(pts);
+  pts.forEach(p => { p._dyn_pareto = paretoSet.has(p); p._dyn_eligible = eligibleSet.has(p); });
+  document.getElementById('pareto-count-lbl').textContent = `${paretoSet.size} / ${pts.length} ★`;
+
+  if (paretoOnly) pts = pts.filter(p => p._dyn_pareto);
 
   if (pts.length === 0) {
     document.getElementById('pareto-chart').innerHTML = '<p style="padding:24px; text-align:center; font-weight:700;">No designs match the selected filter.</p>';
@@ -366,10 +435,12 @@ function renderPareto() {
   const circles = pts.map(p => {
     const cx = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
     const cy = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
-    const fill = p.is_pareto ? '#ffc83e' : (FAMILY_COLORS[p.family] || '#22bfd7');
-    const r = p.is_pareto ? 7.5 : 5.5;
+    const isPar = p._dyn_pareto;
+    const fill = isPar ? '#ffc83e' : (FAMILY_COLORS[p.family] || '#22bfd7');
+    const opacity = p._dyn_eligible ? '1.0' : '0.22';
+    const r = isPar ? 7.8 : 5.5;
     const sub = `${p.density_per_layer} fF/µm²/L · Q=${p.q_5ghz.toLocaleString()}`;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6" style="cursor:pointer" onmouseenter="showHoverPreview('${p.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()" onclick="showParetoDetail(${DATA.pareto.indexOf(p)})"></circle>`;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="${opacity}" stroke="#151b20" stroke-opacity="${opacity}" stroke-width="1.6" style="cursor:pointer" onmouseenter="showHoverPreview('${p.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()" onclick="showParetoDetail(${DATA.pareto.indexOf(p)})"></circle>`;
   }).join('');
 
   const yTitle = paretoY === 'q_5ghz' ? 'Q @ 5 GHz' : 'C_total / C_sub';
@@ -393,7 +464,7 @@ window.showParetoDetail = function (idx) {
       <div>
         <strong class="mono" style="font-size:1.05rem;">${p.topology}</strong>
         <span class="tag tag-cyan" style="margin-left:8px;">${p.family}</span>
-        ${p.is_pareto ? '<span class="tag tag-yellow" style="margin-left:6px;">&#9733; Pareto Optimal</span>' : ''}
+        ${p._dyn_pareto ? '<span class="tag tag-yellow" style="margin-left:6px;">&#9733; Pareto Optimal</span>' : ''}
       </div>
       <div class="mono" style="font-size:0.86rem;">
         Density/L: <strong>${p.density_per_layer}</strong> &nbsp;|&nbsp;

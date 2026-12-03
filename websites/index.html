@@ -169,6 +169,29 @@
           </div>
         </div>
 
+        <div class="weights-grid" style="margin-top:8px;">
+          <div class="weight-item">
+            <label><span>Min Density / Layer</span><span id="p-min-dens-val" class="mono">0.00 fF/&micro;m&sup2;/L</span></label>
+            <input id="p-min-dens" type="range" min="0" max="75" value="0">
+          </div>
+          <div class="weight-item">
+            <label><span>Min <i>Q</i> @ 5 GHz</span><span id="p-min-q-val" class="mono">0</span></label>
+            <input id="p-min-q" type="range" min="0" max="100" value="0">
+          </div>
+          <div class="weight-item">
+            <label><span>Min <i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub></span><span id="p-min-csub-val" class="mono">0.0</span></label>
+            <input id="p-min-csub" type="range" min="0" max="45" value="0">
+          </div>
+          <div class="weight-item" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <label><span>Pareto Frontier Mode</span><span id="pareto-count-lbl" class="tag tag-yellow">0 / 0</span></label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="filter-btn pareto-mode-btn active" data-mode="3d">3D (All 3)</button>
+              <button class="filter-btn pareto-mode-btn" data-mode="2d">2D (Axes)</button>
+              <button class="btn-mini" onclick="resetParetoSliders()">Reset</button>
+            </div>
+          </div>
+        </div>
+
         <div id="pareto-chart" class="chart-box" style="overflow:auto;"></div>
         <div class="chart-legend">
           <span><span class="legend-dot" style="background: var(--yellow);"></span>Pareto-Optimal (&#9733;)</span>
