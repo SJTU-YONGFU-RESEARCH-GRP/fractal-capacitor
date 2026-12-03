@@ -218,10 +218,12 @@
         <div class="toolbar" style="justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <span style="font-weight:800; font-size:0.84rem;">Metric:</span>
-            <button class="filter-btn scale-metric-btn active" data-metric="density">Total Density
-              (fF/&micro;m&sup2;)</button>
+            <button class="filter-btn scale-metric-btn active" data-metric="density">Total Density (fF/&micro;m&sup2;)</button>
             <button class="filter-btn scale-metric-btn" data-metric="density_per_layer">Density / Layer</button>
             <button class="filter-btn scale-metric-btn" data-metric="c_total_ff">Total Capacitance (fF)</button>
+            <span style="font-weight:800; font-size:0.84rem; margin-left:6px;">Set:</span>
+            <button class="filter-btn scale-set-btn active" data-set="key">Key Pareto &amp; Baselines</button>
+            <button class="filter-btn scale-set-btn" data-set="all">All (22)</button>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <span style="font-weight:800; font-size:0.82rem;">X:</span>
@@ -252,11 +254,18 @@
         <p class="section-sub">Aligned combs derive 81–87% from lateral flux (<i>C</i><sub>lat</sub>), whereas
           alternating fractals shift 21–28% into vertical <i>C</i><sub>area</sub> and 28–31% into
           <i>C</i><sub>fringe</sub>. Hover any row to preview its 4-panel layout.</p>
-        <div class="toolbar">
-          <span style="font-weight:800; font-size:0.84rem;">Footprint:</span>
-          <button class="filter-btn brk-size-btn active" data-size="10">10&times;10 &micro;m</button>
-          <button class="filter-btn brk-size-btn" data-size="20">20&times;20 &micro;m</button>
-          <button class="filter-btn brk-size-btn" data-size="100">100&times;100 &micro;m</button>
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-weight:800; font-size:0.84rem;">Footprint:</span>
+            <button class="filter-btn brk-size-btn active" data-size="10">10&times;10 &micro;m</button>
+            <button class="filter-btn brk-size-btn" data-size="20">20&times;20 &micro;m</button>
+            <button class="filter-btn brk-size-btn" data-size="100">100&times;100 &micro;m</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-weight:800; font-size:0.84rem;">Show:</span>
+            <button class="filter-btn brk-set-btn active" data-set="key">Key Regimes (12)</button>
+            <button class="filter-btn brk-set-btn" data-set="all">All (22)</button>
+          </div>
         </div>
         <div id="breakdown-chart" class="chart-box" style="overflow:auto;"></div>
       </div>

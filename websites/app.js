@@ -16,9 +16,11 @@ let paretoMinQ = 0;
 let paretoMinCsub = 0;
 
 let scaleMetric = 'density';
+let scaleSet = 'key';
 let scaleXScale = 'linear';
 let scaleYScale = 'linear';
 let brkSize = 10;
+let brkSet = 'key';
 
 const chartZoom = { pareto: 1.0, scaling: 1.0, breakdown: 1.0 };
 
@@ -325,6 +327,12 @@ function setupBenchmarkControls() {
     scaleMetric = b.dataset.metric;
     renderScaling();
   }));
+  document.querySelectorAll('.scale-set-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.scale-set-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    scaleSet = b.dataset.set;
+    renderScaling();
+  }));
   document.querySelectorAll('.scale-xscale-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.scale-xscale-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
@@ -341,6 +349,12 @@ function setupBenchmarkControls() {
     document.querySelectorAll('.brk-size-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     brkSize = Number(b.dataset.size);
+    renderBreakdown();
+  }));
+  document.querySelectorAll('.brk-set-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.brk-set-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    brkSet = b.dataset.set;
     renderBreakdown();
   }));
 }
@@ -484,12 +498,18 @@ function renderScaling() {
     'native_pitch_comb', 'dual_spiral', 'kaust_fractal_tree', 'kaust_woven',
     'fingers_aligned', 'peano_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L'
   ];
-  const rows = DATA.scaling.filter(r => r.num_layers === 3 && focusTopos.includes(r.topology));
+  let rows = DATA.scaling.filter(r => r.num_layers === 3);
+  if (scaleSet === 'key') rows = rows.filter(r => focusTopos.includes(r.topology));
   const byTopo = {};
   rows.forEach(r => { (byTopo[r.topology] = byTopo[r.topology] || []).push(r); });
   Object.values(byTopo).forEach(arr => arr.sort((a, b) => a.target_um - b.target_um));
 
-  const W = 820, H = 380, pad = { l: 74, r: 190, t: 24, b: 48 };
+  const topoKeys = Object.keys(byTopo).sort((a, b) => {
+    const va = byTopo[a][byTopo[a].length - 1][scaleMetric];
+    const vb = byTopo[b][byTopo[b].length - 1][scaleMetric];
+    return vb - va;
+  });
+  const W = 860, H = Math.max(390, 64 + topoKeys.length * 19), pad = { l: 78, r: 210, t: 24, b: 50 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
   const sizes = [10, 20, 50, 100];
 
@@ -525,39 +545,67 @@ function renderScaling() {
   }
 
   let paths = '', legend = '';
-  Object.keys(byTopo).forEach((topo, idx) => {
+  topoKeys.forEach((topo, idx) => {
     const col = SCALING_PALETTE[idx % SCALING_PALETTE.length];
+    const isAi = topo.startsWith('decl_');
+    const dash = isAi ? 'stroke-dasharray="5,3"' : '';
     const pts = byTopo[topo].map(r => `${sx(r.target_um)},${sy(r[scaleMetric])}`).join(' ');
-    paths += `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts}"/>`;
+    paths += `<polyline fill="none" stroke="${col}" stroke-width="2.4" ${dash} points="${pts}"/>`;
     byTopo[topo].forEach(r => {
       const sub = `${r.target_um}µm · ${r[scaleMetric]}`;
       paths += `<circle cx="${sx(r.target_um)}" cy="${sy(r[scaleMetric])}" r="4.5" fill="${col}" stroke="#151b20" stroke-width="1" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()"></circle>`;
     });
-    const ly = pad.t + 16 + idx * 20;
-    legend += `<line x1="${pad.l + pw + 12}" y1="${ly}" x2="${pad.l + pw + 30}" y2="${ly}" stroke="${col}" stroke-width="3"/>`;
-    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.5" font-family="JetBrains Mono, monospace" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '20µm layout')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">${topo}</text>`;
+    const ly = pad.t + 14 + idx * 18;
+    legend += `<line x1="${pad.l + pw + 12}" y1="${ly}" x2="${pad.l + pw + 30}" y2="${ly}" stroke="${col}" stroke-width="2.8" ${dash}/>`;
+    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.2" font-family="JetBrains Mono, monospace" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '20µm layout')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">${topo}</text>`;
   });
 
+  const yTitleMap = {
+    density: 'Total Density (fF / µm²)',
+    density_per_layer: 'Per-Layer Density (fF / µm² / layer)',
+    c_total_ff: 'Total Capacitance (fF)',
+  };
   document.getElementById('scaling-chart').innerHTML = `
     <svg data-base-w="${W}" viewBox="0 0 ${W} ${H}" style="${applyZoomStyle('scaling', W)} background:#fffaf0;">
       ${grid}
       <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
       ${paths}
       ${legend}
-      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm, X: ${scaleXScale}, Y: ${scaleYScale})</text>
+      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm, X: ${scaleXScale}, Y: ${scaleYScale})</text>
+      <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t + ph / 2})" font-size="12" font-weight="800" font-family="Inter, sans-serif">${yTitleMap[scaleMetric]} (${scaleYScale})</text>
     </svg>
   `;
 }
 
 function renderBreakdown() {
-  const rows = DATA.scaling
-    .filter(r => r.num_layers === 3 && r.target_um === brkSize)
-    .sort((a, b) => b.pct_lat - a.pct_lat)
-    .slice(0, 12);
+  const keyTopos = [
+    'fingers_aligned', 'native_pitch_comb', 'dense_tab_comb', 'dual_spiral',
+    'kaust_fractal_tree', 'kaust_woven', 'voxel_woven', 'hilbert_alternating',
+    'peano_alternating', 'cross_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L'
+  ];
+  let rows = DATA.scaling.filter(r => r.num_layers === 3 && r.target_um === brkSize);
+  if (brkSet === 'key') rows = rows.filter(r => keyTopos.includes(r.topology));
+  rows.sort((a, b) => b.pct_lat - a.pct_lat);
 
-  const rowH = 26, pad = { l: 195, r: 30, t: 24, b: 38 };
-  const W = 820, H = pad.t + pad.b + rows.length * rowH;
+  const rowH = 26, pad = { l: 205, r: 28, t: 38, b: 48 };
+  const W = 860, H = pad.t + pad.b + rows.length * rowH;
   const pw = W - pad.l - pad.r;
+
+  let grid = '';
+  [0, 25, 50, 75, 100].forEach(pct => {
+    const gx = pad.l + (pct / 100) * pw;
+    grid += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + rows.length * rowH}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${gx}" y="${pad.t + rows.length * rowH + 16}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace">${pct}%</text>`;
+  });
+
+  const topLegend = `
+    <rect x="${pad.l}" y="8" width="14" height="14" fill="#22bfd7" stroke="#151b20" stroke-width="1"/>
+    <text x="${pad.l + 20}" y="19" font-size="11" font-weight="700" font-family="Inter, sans-serif">C_lat (Lateral)</text>
+    <rect x="${pad.l + 130}" y="8" width="14" height="14" fill="#ffc83e" stroke="#151b20" stroke-width="1"/>
+    <text x="${pad.l + 150}" y="19" font-size="11" font-weight="700" font-family="Inter, sans-serif">C_area (Vertical)</text>
+    <rect x="${pad.l + 270}" y="8" width="14" height="14" fill="#f38469" stroke="#151b20" stroke-width="1"/>
+    <text x="${pad.l + 290}" y="19" font-size="11" font-weight="700" font-family="Inter, sans-serif">C_fringe (Diagonal)</text>
+  `;
 
   const bars = rows.map((r, i) => {
     const y = pad.t + i * rowH + 4;
@@ -568,18 +616,23 @@ function renderBreakdown() {
     const sub = `Lat ${r.pct_lat}% · Area ${r.pct_area}% · Fringe ${r.pct_fringe}%`;
     return `
       <g style="cursor:pointer" onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
-        <text x="${pad.l - 8}" y="${y + h - 3}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace">${r.topology}</text>
+        <text x="${pad.l - 8}" y="${y + h - 4}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace">${r.topology}</text>
         <rect x="${pad.l}" y="${y}" width="${wLat}" height="${h}" fill="#22bfd7" stroke="#151b20" stroke-width="1"/>
+        ${r.pct_lat >= 12 ? `<text x="${pad.l + wLat / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_lat.toFixed(0)}%</text>` : ''}
         <rect x="${pad.l + wLat}" y="${y}" width="${wArea}" height="${h}" fill="#ffc83e" stroke="#151b20" stroke-width="1"/>
+        ${r.pct_area >= 12 ? `<text x="${pad.l + wLat + wArea / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_area.toFixed(0)}%</text>` : ''}
         <rect x="${pad.l + wLat + wArea}" y="${y}" width="${wFringe}" height="${h}" fill="#f38469" stroke="#151b20" stroke-width="1"/>
+        ${r.pct_fringe >= 12 ? `<text x="${pad.l + wLat + wArea + wFringe / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_fringe.toFixed(0)}%</text>` : ''}
       </g>
     `;
   }).join('');
 
   document.getElementById('breakdown-chart').innerHTML = `
     <svg data-base-w="${W}" viewBox="0 0 ${W} ${H}" style="${applyZoomStyle('breakdown', W)} background:#fffaf0;">
+      ${topLegend}
+      ${grid}
       ${bars}
-      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Flux Component Share (%) at ${brkSize}×${brkSize} µm — Cyan: C_lat | Yellow: C_area | Coral: C_fringe</text>
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Coupling Component Share (%) at ${brkSize}×${brkSize} µm</text>
     </svg>
   `;
 }
