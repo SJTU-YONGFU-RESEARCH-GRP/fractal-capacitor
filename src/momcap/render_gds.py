@@ -22,6 +22,18 @@ _METAL_PALETTE = [
 ]
 _VIA_COLOR = ("#ff7f0e", "#a85000", 0)  # Solid orange-gold for vias
 
+# Website neo-brutalist palette on warm cream background (#fbf7ec)
+_WEBSITE_METAL_PALETTE = [
+    ("#17becf", "#092629", 9),   # Layer 0 (M1): Cyan
+    ("#8275e8", "#3b3087", 5),   # Layer 1 (M2): Purple
+    ("#f27457", "#4a3630", 10),  # Layer 2 (M3): Coral
+    ("#0d9488", "#064e47", 11),  # Layer 3 (M4): Teal
+]
+_WEBSITE_VIA_COLOR = ("#ffc83e", "#151b20", 0)  # Solid yellow-gold + ink border
+_WEBSITE_BG_HEX = "#fbf7ec"
+_WEBSITE_BG_RGB = (251, 247, 236)
+_WEBSITE_INK_RGB = (21, 27, 32)
+
 
 def is_klayout_available(klayout_cmd: str = "klayout") -> bool:
     """Return True if KLayout CLI is available on PATH."""
@@ -32,11 +44,14 @@ def write_klayout_lyp(
     stackup: StackupConfig,
     lyp_path: str | Path,
     visible_layers: set[tuple[int, int]] | None = None,
+    theme: str = "default",
 ) -> Path:
     """Write a KLayout `.lyp` layer-properties XML file matching `stackup` GDS layers."""
+    metal_palette = _WEBSITE_METAL_PALETTE if theme == "website" else _METAL_PALETTE
+    via_color = _WEBSITE_VIA_COLOR if theme == "website" else _VIA_COLOR
     entries: list[str] = []
     for idx, layer in enumerate(stackup.layers):
-        fill_c, frame_c, dither = _METAL_PALETTE[idx % len(_METAL_PALETTE)]
+        fill_c, frame_c, dither = metal_palette[idx % len(metal_palette)]
         vis = "true" if (visible_layers is None or (layer.gds_layer, layer.gds_datatype) in visible_layers) else "false"
         entries.append(
             f"""  <properties>
@@ -59,7 +74,7 @@ def write_klayout_lyp(
         )
 
     for via in stackup.vias:
-        fill_c, frame_c, dither = _VIA_COLOR
+        fill_c, frame_c, dither = via_color
         vis = "true" if (visible_layers is None or (via.gds_layer, via.gds_datatype) in visible_layers) else "false"
         entries.append(
             f"""  <properties>
@@ -96,8 +111,8 @@ mw.load_layout(input_gds, 0)
 lv = mw.current_view()
 if lyp_file:
     lv.load_layer_props(lyp_file)
-if white_bg == "1":
-    lv.set_config("background-color", "#ffffff")
+if bg_color:
+    lv.set_config("background-color", bg_color)
     lv.set_config("grid-visible", "false")
     lv.set_config("text-visible", "true")
     lv.set_config("default-text-size", "0.15")
@@ -116,6 +131,7 @@ def render_gds_to_image(
     white_background: bool = True,
     klayout_cmd: str = "klayout",
     visible_layers: set[tuple[int, int]] | None = None,
+    theme: str = "default",
 ) -> Path:
     """Render a GDSII file to a PNG image using headless KLayout."""
     if not is_klayout_available(klayout_cmd):
@@ -135,11 +151,13 @@ def render_gds_to_image(
 
         lyp_arg = ""
         if stackup is not None:
-            lyp_path = write_klayout_lyp(stackup, tmp / "stackup.lyp", visible_layers=visible_layers)
+            lyp_path = write_klayout_lyp(stackup, tmp / "stackup.lyp", visible_layers=visible_layers, theme=theme)
             lyp_arg = str(lyp_path)
 
         env = os.environ.copy()
         env.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+        bg_color = _WEBSITE_BG_HEX if theme == "website" else ("#ffffff" if white_background else "")
 
         cmd = [
             klayout_cmd,
@@ -155,7 +173,7 @@ def render_gds_to_image(
             "-rd",
             f"img_h={height}",
             "-rd",
-            f"white_bg={'1' if white_background else '0'}",
+            f"bg_color={bg_color}",
             "-r",
             str(script_path),
         ]
@@ -194,6 +212,7 @@ def render_gds_4panel(
     panel_size: int = 800,
     white_background: bool = True,
     klayout_cmd: str = "klayout",
+    theme: str = "default",
 ) -> Path:
     """Render a 2x2 composite PNG: Combined (all layers+vias) and per-layer+via views."""
     from PIL import Image, ImageDraw, ImageFont
@@ -232,8 +251,14 @@ def render_gds_4panel(
     pad = 16
     canvas_w = 2 * panel_size + 3 * pad
     canvas_h = 2 * (panel_size + header_h) + 3 * pad
-    bg = (255, 255, 255) if white_background else (20, 20, 20)
-    fg = (20, 20, 20) if white_background else (240, 240, 240)
+    if theme == "website":
+        bg = _WEBSITE_BG_RGB
+        fg = _WEBSITE_INK_RGB
+        border_rgb = _WEBSITE_INK_RGB
+    else:
+        bg = (255, 255, 255) if white_background else (20, 20, 20)
+        fg = (20, 20, 20) if white_background else (240, 240, 240)
+        border_rgb = (200, 200, 200)
     canvas = Image.new("RGB", (canvas_w, canvas_h), bg)
     draw = ImageDraw.Draw(canvas)
     try:
@@ -253,6 +278,7 @@ def render_gds_4panel(
                 white_background=white_background,
                 klayout_cmd=klayout_cmd,
                 visible_layers=vis,
+                theme=theme,
             )
             col = idx % 2
             row = idx // 2
@@ -261,7 +287,7 @@ def render_gds_4panel(
             draw.text((x0 + 8, y0 + 8), title, fill=fg, font=font)
             with Image.open(sub_png) as im:
                 canvas.paste(im.convert("RGB"), (x0, y0 + header_h))
-            draw.rectangle([x0, y0 + header_h, x0 + panel_size - 1, y0 + header_h + panel_size - 1], outline=(200, 200, 200), width=2)
+            draw.rectangle([x0, y0 + header_h, x0 + panel_size - 1, y0 + header_h + panel_size - 1], outline=border_rgb, width=2)
 
     canvas.save(out)
     return out

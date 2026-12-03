@@ -1,0 +1,14 @@
+{
+  "name": "decl_moire_8x2_tight_3L",
+  "mode": "multigrid_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.14,
+  "gx": 8,
+  "gy": 2,
+  "jitter": 0.001,
+  "z_invert_odd": true,
+  "field_modes": ["moire", "moire", "moire"],
+  "add_vias": true,
+  "seed": 709
+}
