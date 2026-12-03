@@ -34,21 +34,17 @@
 
   <nav class="tabs-bar" aria-label="Primary Navigation">
     <div class="tabs-inner">
-      <button class="tab-btn active" data-tab="database">Benchmark Table (Table II)</button>
-      <button class="tab-btn" data-tab="ideas">AI-Discovered &amp; IP Gallery (Fig. 2)</button>
-      <button class="tab-btn" data-tab="benchmarking">Pareto &amp; Scaling (Figs. 3–6)</button>
-      <button class="tab-btn" data-tab="taxonomy">Taxonomy &amp; Literature (Table I)</button>
+      <button class="tab-btn active" data-tab="database">Benchmark</button>
+      <button class="tab-btn" data-tab="ideas">AI-Discovered &amp; IP Gallery</button>
+      <button class="tab-btn" data-tab="benchmarking">Pareto &amp; Scaling</button>
     </div>
   </nav>
 
   <main class="container">
-    <!-- TAB 1: BENCHMARK TABLE -->
+    <!-- TAB 1: BENCHMARK -->
     <section id="tab-database" class="tab-panel active">
       <div class="section-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">MOM Capacitor Benchmark (FreePDK45 M1–M3, &epsilon;<sub>r</sub> = 2.5)</h2>
-          <span class="tag tag-yellow">Paper Table II</span>
-        </div>
+        <h2>MOM Capacitor Benchmark (FreePDK45 M1–M3, &epsilon;<sub>r</sub> = 2.5)</h2>
         <p class="section-sub">
           Unified DRC-verified benchmark across <strong>Mixed-Signal</strong> (density, <i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub>) and <strong>RF</strong> (<i>Q</i> @ 5 GHz, <i>R</i><sub>s</sub>) metrics. Hover any row to preview its 4-panel layout, or select up to 3 topologies to compare side by side.
         </p>
@@ -85,21 +81,10 @@
     <!-- TAB 2: AI DISCOVERED & IP GALLERY -->
     <section id="tab-ideas" class="tab-panel">
       <div class="section-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">AI-Generated Declarative-IR Gallery (20&times;20 &micro;m)</h2>
-          <span class="tag tag-cyan">Paper Fig. 2</span>
-        </div>
+        <h2>AI-Generated Declarative-IR Gallery (20&times;20 &micro;m)</h2>
         <p class="section-sub">
           Unique DRC-clean topologies discovered via the declarative IR (<code>unit_cell_tiling</code>, <code>lsystem</code>, <code>routing_graph</code>). Demonstrates <strong>iso-Pareto geometric diversity</strong> for IP protection, PDK differentiation, and layout watermarking without sacrificing SOTA density or <i>Q</i>. Click any layout to enlarge.
         </p>
-
-        <div class="toolbar">
-          <span style="font-weight:800; font-size:0.84rem;">Circuit Preset:</span>
-          <button class="filter-btn preset-btn active" data-preset="balanced">Balanced</button>
-          <button class="filter-btn preset-btn" data-preset="mixed_signal">Mixed-Signal (SAR-ADC / Decap)</button>
-          <button class="filter-btn preset-btn" data-preset="rf">RF High-<i>Q</i></button>
-          <button class="filter-btn preset-btn" data-preset="ip_unique">IP-Unique (Novelty)</button>
-        </div>
 
         <div class="weights-grid">
           <div class="weight-item">
@@ -129,9 +114,12 @@
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">3D Pareto Frontier: Density / Layer vs. RF <i>Q</i> @ 5 GHz vs. <i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub></h2>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-yellow">Paper Fig. 6</span>
-            <button class="btn-mini" onclick="exportChartSvg('#pareto-chart svg', 'momcap_pareto_frontier.svg')">Export SVG</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-mini" onclick="setZoom('pareto', -0.25)">Zoom -</button>
+            <span id="pareto-zoom-lbl" class="mono" style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
+            <button class="btn-mini" onclick="setZoom('pareto', 0.25)">Zoom +</button>
+            <button class="btn-mini" onclick="setZoom('pareto', 0)">Reset</button>
+            <button class="btn-mini" onclick="exportChartSvg('#pareto-chart svg', 'momcap_pareto_frontier.svg')">Save SVG</button>
           </div>
         </div>
         <p class="section-sub">
@@ -150,8 +138,12 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <button id="pareto-only-btn" class="filter-btn">Pareto-Optimal Only</button>
-            <button class="filter-btn pareto-yscale-btn active" data-scale="log">Y: Log</button>
-            <button class="filter-btn pareto-yscale-btn" data-scale="linear">Y: Linear</button>
+            <span style="font-weight:800; font-size:0.82rem; margin-left:4px;">X:</span>
+            <button class="filter-btn pareto-xscale-btn active" data-scale="linear">Lin</button>
+            <button class="filter-btn pareto-xscale-btn" data-scale="log">Log</button>
+            <span style="font-weight:800; font-size:0.82rem; margin-left:4px;">Y:</span>
+            <button class="filter-btn pareto-yscale-btn" data-scale="linear">Lin</button>
+            <button class="filter-btn pareto-yscale-btn active" data-scale="log">Log</button>
           </div>
         </div>
 
@@ -169,27 +161,43 @@
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Footprint Scaling (10&times;10 &rarr; 100&times;100 &micro;m)</h2>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-cyan">Paper Figs. 3 &amp; 4</span>
-            <button class="btn-mini" onclick="exportChartSvg('#scaling-chart svg', 'momcap_size_scaling.svg')">Export SVG</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-mini" onclick="setZoom('scaling', -0.25)">Zoom -</button>
+            <span id="scaling-zoom-lbl" class="mono" style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
+            <button class="btn-mini" onclick="setZoom('scaling', 0.25)">Zoom +</button>
+            <button class="btn-mini" onclick="setZoom('scaling', 0)">Reset</button>
+            <button class="btn-mini" onclick="exportChartSvg('#scaling-chart svg', 'momcap_size_scaling.svg')">Save SVG</button>
           </div>
         </div>
         <p class="section-sub">Asymptotic density convergence as busbar overhead decays across footprint sizes. Hover any data point or legend label to preview the 4-panel layout.</p>
-        <div class="toolbar">
-          <span style="font-weight:800; font-size:0.84rem;">Metric:</span>
-          <button class="filter-btn scale-metric-btn active" data-metric="density">Total Density (fF/&micro;m&sup2;)</button>
-          <button class="filter-btn scale-metric-btn" data-metric="density_per_layer">Density / Layer</button>
-          <button class="filter-btn scale-metric-btn" data-metric="c_total_ff">Total Capacitance (fF)</button>
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-weight:800; font-size:0.84rem;">Metric:</span>
+            <button class="filter-btn scale-metric-btn active" data-metric="density">Total Density (fF/&micro;m&sup2;)</button>
+            <button class="filter-btn scale-metric-btn" data-metric="density_per_layer">Density / Layer</button>
+            <button class="filter-btn scale-metric-btn" data-metric="c_total_ff">Total Capacitance (fF)</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-weight:800; font-size:0.82rem;">X:</span>
+            <button class="filter-btn scale-xscale-btn active" data-scale="linear">Lin</button>
+            <button class="filter-btn scale-xscale-btn" data-scale="log">Log</button>
+            <span style="font-weight:800; font-size:0.82rem; margin-left:4px;">Y:</span>
+            <button class="filter-btn scale-yscale-btn active" data-scale="linear">Lin</button>
+            <button class="filter-btn scale-yscale-btn" data-scale="log">Log</button>
+          </div>
         </div>
-        <div id="scaling-chart" class="chart-box"></div>
+        <div id="scaling-chart" class="chart-box" style="overflow:auto;"></div>
       </div>
 
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin:0;">Coupling Component Breakdown (<i>C</i><sub>lat</sub> / <i>C</i><sub>area</sub> / <i>C</i><sub>fringe</sub>)</h2>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="tag tag-lime">Paper Fig. 5</span>
-            <button class="btn-mini" onclick="exportChartSvg('#breakdown-chart svg', 'momcap_coupling_breakdown.svg')">Export SVG</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-mini" onclick="setZoom('breakdown', -0.25)">Zoom -</button>
+            <span id="breakdown-zoom-lbl" class="mono" style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
+            <button class="btn-mini" onclick="setZoom('breakdown', 0.25)">Zoom +</button>
+            <button class="btn-mini" onclick="setZoom('breakdown', 0)">Reset</button>
+            <button class="btn-mini" onclick="exportChartSvg('#breakdown-chart svg', 'momcap_coupling_breakdown.svg')">Save SVG</button>
           </div>
         </div>
         <p class="section-sub">Aligned combs derive 81–87% from lateral flux (<i>C</i><sub>lat</sub>), whereas alternating fractals shift 21–28% into vertical <i>C</i><sub>area</sub> and 28–31% into <i>C</i><sub>fringe</sub>. Hover any row to preview its 4-panel layout.</p>
@@ -199,57 +207,7 @@
           <button class="filter-btn brk-size-btn" data-size="20">20&times;20 &micro;m</button>
           <button class="filter-btn brk-size-btn" data-size="100">100&times;100 &micro;m</button>
         </div>
-        <div id="breakdown-chart" class="chart-box"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: TAXONOMY & LITERATURE -->
-    <section id="tab-taxonomy" class="tab-panel">
-      <div class="section-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">MOM Capacitor Taxonomy &amp; Declarative IR Primitives</h2>
-          <span class="tag tag-cyan">Section II &amp; III</span>
-        </div>
-        <div class="taxonomy-grid">
-          <div class="tax-card">
-            <h3>1. Parallel &amp; Vernier Combs</h3>
-            <p class="section-sub" style="margin:0;"><code>fingers_aligned</code>, <code>native_pitch_comb</code>, <code>dense_tab_comb</code>. Dominated by lateral flux (<i>C</i><sub>lat</sub>); peak density (<code>1.747 fF/&micro;m&sup2;</code> at 100&micro;m).</p>
-          </div>
-          <div class="tax-card">
-            <h3>2. Space-Filling Curves &amp; Trees</h3>
-            <p class="section-sub" style="margin:0;"><code>hilbert_*</code>, <code>peano_alternating</code>, <code>cross_alternating</code>, <code>kaust_fractal_tree</code>. Balanced density &amp; <i>Q</i> (<code>942.2</code> at 20&micro;m) via isotropic routing.</p>
-          </div>
-          <div class="tax-card">
-            <h3>3. Woven &amp; 3D Lattices</h3>
-            <p class="section-sub" style="margin:0;"><code>kaust_woven</code>, <code>voxel_woven</code>, <code>decl_cross_lattice_3L</code>. Multi-layer parallel current paths &amp; via stitching for RF <i>Q</i> &gt; 10<sup>4</sup>.</p>
-          </div>
-          <div class="tax-card">
-            <h3>4. Symmetric Spirals &amp; AI IR</h3>
-            <p class="section-sub" style="margin:0;"><code>dual_spiral</code> &amp; declarative-IR generators (<code>unit_cell_tiling</code>, <code>lsystem</code>, <code>routing_graph</code>) for iso-Pareto IP diversity.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">Prior-Art Literature Comparison (12 Analyzed Papers + This Work)</h2>
-          <span class="tag tag-yellow">Paper Table I</span>
-        </div>
-        <div class="table-wrap" style="margin-top:12px;">
-          <table id="lit-table">
-            <thead>
-              <tr>
-                <th>Authors</th>
-                <th>Year</th>
-                <th>Venue</th>
-                <th>Title</th>
-                <th>Family</th>
-                <th>Key Focus</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
+        <div id="breakdown-chart" class="chart-box" style="overflow:auto;"></div>
       </div>
     </section>
   </main>

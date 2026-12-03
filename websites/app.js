@@ -7,18 +7,16 @@ let compareList = [];
 
 let paretoDs = 'all';
 let paretoY = 'q_5ghz';
+let paretoXScale = 'linear';
 let paretoYScale = 'log';
 let paretoOnly = false;
 
 let scaleMetric = 'density';
+let scaleXScale = 'linear';
+let scaleYScale = 'linear';
 let brkSize = 10;
 
-const PRESETS = {
-  balanced:     { dens: 35, q: 30, csub: 20, nov: 15 },
-  mixed_signal: { dens: 50, q: 10, csub: 30, nov: 10 },
-  rf:           { dens: 15, q: 60, csub: 15, nov: 10 },
-  ip_unique:    { dens: 25, q: 20, csub: 15, nov: 40 },
-};
+const chartZoom = { pareto: 1.0, scaling: 1.0, breakdown: 1.0 };
 
 const FAMILY_COLORS = {
   'AI Declarative IR': '#22bfd7',
@@ -46,7 +44,23 @@ async function init() {
   renderPareto();
   renderScaling();
   renderBreakdown();
-  renderLiterature();
+}
+
+window.setZoom = function(key, delta) {
+  chartZoom[key] = delta === 0 ? 1.0 : Math.min(2.5, Math.max(0.5, chartZoom[key] + delta));
+  document.getElementById(`${key}-zoom-lbl`).textContent = `${Math.round(chartZoom[key] * 100)}%`;
+  const svg = document.querySelector(`#${key}-chart svg`);
+  if (svg) {
+    const baseW = Number(svg.getAttribute('data-base-w') || 820);
+    svg.style.width = `${Math.round(baseW * chartZoom[key])}px`;
+    svg.style.maxWidth = 'none';
+  }
+};
+
+function applyZoomStyle(key, baseW) {
+  const z = chartZoom[key];
+  if (z === 1.0) return `max-width:${baseW}px; width:100%;`;
+  return `width:${Math.round(baseW * z)}px; max-width:none;`;
 }
 
 function getLayoutImage(topology) {
@@ -171,22 +185,8 @@ window.toggleCompare = function(key, cb) {
 };
 
 function setupGalleryControls() {
-  document.querySelectorAll('.preset-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      const p = PRESETS[b.dataset.preset];
-      document.getElementById('w-dens').value = p.dens;
-      document.getElementById('w-q').value = p.q;
-      document.getElementById('w-csub').value = p.csub;
-      document.getElementById('w-nov').value = p.nov;
-      syncWeightLabels();
-      renderGallery();
-    });
-  });
   ['w-dens', 'w-q', 'w-csub', 'w-nov'].forEach(id => {
     document.getElementById(id).addEventListener('input', () => {
-      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
       syncWeightLabels();
       renderGallery();
     });
@@ -263,6 +263,12 @@ function setupBenchmarkControls() {
     paretoY = b.dataset.y;
     renderPareto();
   }));
+  document.querySelectorAll('.pareto-xscale-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pareto-xscale-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    paretoXScale = b.dataset.scale;
+    renderPareto();
+  }));
   document.querySelectorAll('.pareto-yscale-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.pareto-yscale-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
@@ -279,6 +285,18 @@ function setupBenchmarkControls() {
     document.querySelectorAll('.scale-metric-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     scaleMetric = b.dataset.metric;
+    renderScaling();
+  }));
+  document.querySelectorAll('.scale-xscale-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.scale-xscale-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    scaleXScale = b.dataset.scale;
+    renderScaling();
+  }));
+  document.querySelectorAll('.scale-yscale-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.scale-yscale-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    scaleYScale = b.dataset.scale;
     renderScaling();
   }));
   document.querySelectorAll('.brk-size-btn').forEach(b => b.addEventListener('click', () => {
@@ -298,14 +316,15 @@ function renderPareto() {
   const W = 820, H = 430, pad = { l: 74, r: 28, t: 24, b: 52 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
-  const xs = pts.map(p => p.density_per_layer);
+  const xsRaw = pts.map(p => p.density_per_layer);
   const ysRaw = pts.map(p => p[paretoY]);
+  const xs = paretoXScale === 'log' ? xsRaw.map(v => Math.log10(Math.max(1e-3, v))) : xsRaw;
   const ys = paretoYScale === 'log' ? ysRaw.map(v => Math.log10(Math.max(1e-3, v))) : ysRaw;
 
-  const xMin = Math.max(0, Math.min(...xs) * 0.92);
-  const xMax = Math.max(...xs) * 1.05;
-  const yMin = Math.min(...ys) * 0.95;
-  const yMax = Math.max(...ys) * 1.05;
+  const xMin = paretoXScale === 'log' ? Math.min(...xs) - 0.05 : Math.max(0, Math.min(...xs) * 0.92);
+  const xMax = paretoXScale === 'log' ? Math.max(...xs) + 0.05 : Math.max(...xs) * 1.05;
+  const yMin = paretoYScale === 'log' ? Math.min(...ys) - 0.1 : Math.min(...ys) * 0.95;
+  const yMax = paretoYScale === 'log' ? Math.max(...ys) + 0.1 : Math.max(...ys) * 1.05;
 
   const sx = x => pad.l + ((x - xMin) / Math.max(1e-6, xMax - xMin)) * pw;
   const sy = y => pad.t + ph - ((y - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
@@ -314,8 +333,9 @@ function renderPareto() {
   for (let i = 0; i <= 5; i++) {
     const xv = xMin + (i / 5) * (xMax - xMin);
     const gx = sx(xv);
+    const xLabel = paretoXScale === 'log' ? Math.pow(10, xv).toFixed(2) : xv.toFixed(2);
     grid += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + ph}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
-    grid += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">${xv.toFixed(2)}</text>`;
+    grid += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">${xLabel}</text>`;
 
     const yv = yMin + (i / 5) * (yMax - yMin);
     const gy = sy(yv);
@@ -325,7 +345,7 @@ function renderPareto() {
   }
 
   const circles = pts.map(p => {
-    const cx = sx(p.density_per_layer);
+    const cx = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
     const cy = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
     const fill = p.is_pareto ? '#ffc83e' : (FAMILY_COLORS[p.family] || '#22bfd7');
     const r = p.is_pareto ? 7.5 : 5.5;
@@ -335,11 +355,11 @@ function renderPareto() {
 
   const yTitle = paretoY === 'q_5ghz' ? 'Q @ 5 GHz' : 'C_total / C_sub';
   document.getElementById('pareto-chart').innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
+    <svg data-base-w="${W}" viewBox="0 0 ${W} ${H}" style="${applyZoomStyle('pareto', W)} background:#fffaf0;">
       ${grid}
       <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
       ${circles}
-      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Per-Layer Capacitance Density (fF / µm² / layer)</text>
+      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Per-Layer Capacitance Density (fF / µm² / layer, ${paretoXScale})</text>
       <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t + ph / 2})" font-size="12" font-weight="800" font-family="Inter, sans-serif">${yTitle} (${paretoYScale})</text>
     </svg>
   `;
@@ -379,11 +399,22 @@ function renderScaling() {
   const W = 820, H = 380, pad = { l: 74, r: 190, t: 24, b: 48 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
   const sizes = [10, 20, 50, 100];
-  const vals = rows.map(r => r[scaleMetric]);
-  const yMin = 0, yMax = Math.max(...vals, 1) * 1.1;
 
-  const sx = s => pad.l + (sizes.indexOf(s) / (sizes.length - 1)) * pw;
-  const sy = v => pad.t + ph - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+  const xRaw = sizes.map(s => scaleXScale === 'log' ? Math.log10(s) : s);
+  const xMin = Math.min(...xRaw), xMax = Math.max(...xRaw);
+
+  const vals = rows.map(r => scaleYScale === 'log' ? Math.log10(Math.max(1e-3, r[scaleMetric])) : r[scaleMetric]);
+  const yMin = scaleYScale === 'log' ? Math.min(...vals) - 0.1 : 0;
+  const yMax = scaleYScale === 'log' ? Math.max(...vals) + 0.1 : Math.max(...vals, 1) * 1.1;
+
+  const sx = s => {
+    const xv = scaleXScale === 'log' ? Math.log10(s) : s;
+    return pad.l + ((xv - xMin) / Math.max(1e-6, xMax - xMin)) * pw;
+  };
+  const sy = v => {
+    const yv = scaleYScale === 'log' ? Math.log10(Math.max(1e-3, v)) : v;
+    return pad.t + ph - ((yv - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+  };
 
   let grid = '';
   sizes.forEach(s => {
@@ -392,10 +423,12 @@ function renderScaling() {
     grid += `<text x="${gx}" y="${pad.t + ph + 18}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace">${s}µm</text>`;
   });
   for (let i = 0; i <= 5; i++) {
-    const yv = (i / 5) * yMax;
-    const gy = sy(yv);
+    const yv = yMin + (i / 5) * (yMax - yMin);
+    const gy = pad.t + ph - (i / 5) * ph;
+    const yDisp = scaleYScale === 'log' ? Math.pow(10, yv) : yv;
+    const lbl = yDisp >= 100 ? Math.round(yDisp) : yDisp.toFixed(2);
     grid += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + pw}" y2="${gy}" stroke="#d9d1b8" stroke-dasharray="3,3"/>`;
-    grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yv >= 100 ? Math.round(yv) : yv.toFixed(2)}</text>`;
+    grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${lbl}</text>`;
   }
 
   let paths = '', legend = '';
@@ -413,12 +446,12 @@ function renderScaling() {
   });
 
   document.getElementById('scaling-chart').innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
+    <svg data-base-w="${W}" viewBox="0 0 ${W} ${H}" style="${applyZoomStyle('scaling', W)} background:#fffaf0;">
       ${grid}
       <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
       ${paths}
       ${legend}
-      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm)</text>
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm, X: ${scaleXScale}, Y: ${scaleYScale})</text>
     </svg>
   `;
 }
@@ -451,25 +484,11 @@ function renderBreakdown() {
   }).join('');
 
   document.getElementById('breakdown-chart').innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
+    <svg data-base-w="${W}" viewBox="0 0 ${W} ${H}" style="${applyZoomStyle('breakdown', W)} background:#fffaf0;">
       ${bars}
       <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Flux Component Share (%) at ${brkSize}×${brkSize} µm — Cyan: C_lat | Yellow: C_area | Coral: C_fringe</text>
     </svg>
   `;
-}
-
-function renderLiterature() {
-  document.querySelector('#lit-table tbody').innerHTML = DATA.literature.map(p => {
-    const isOurs = p.authors === 'This Work';
-    return `<tr style="${isOurs ? 'background:var(--yellow-soft);font-weight:700;' : ''}">
-      <td>${p.authors}</td>
-      <td class="mono">${p.year}</td>
-      <td>${p.venue}</td>
-      <td>${p.title}</td>
-      <td><span class="tag ${isOurs ? 'tag-yellow' : 'tag-cyan'}">${p.family}</span></td>
-      <td>${p.focus}</td>
-    </tr>`;
-  }).join('');
 }
 
 function setupModals() {
