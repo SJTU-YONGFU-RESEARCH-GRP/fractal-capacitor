@@ -3717,8 +3717,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T04:26:11.358279+00:00",
-      "is_ai": false,
-      "family": "Parallel & Vernier Combs"
+      "is_ai": false
     },
     {
       "topology": "kaust_woven",
@@ -3743,8 +3742,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T04:26:16.971559+00:00",
-      "is_ai": false,
-      "family": "Woven & 3D Lattices"
+      "is_ai": false
     },
     {
       "topology": "decl_meander_weave_3L",
@@ -3780,8 +3778,7 @@
         "SAME_NET_SPACING"
       ],
       "timestamp": "2026-12-02T04:26:19.988736+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_meander_weave_3L",
@@ -3806,8 +3803,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T04:26:29.048680+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_meander_weave_3L",
@@ -3832,8 +3828,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T04:26:38.284818+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_cross_lattice_3L",
@@ -3858,8 +3853,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T04:32:22.263663+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_mortise_tenon_3L",
@@ -3884,8 +3878,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T07:33:30.601561+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_hilbert_dual_3L",
@@ -3910,8 +3903,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T07:59:11.817355+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_field_mst_3L",
@@ -3936,8 +3928,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T10:50:28.631394+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_coupled_lsystem_3L",
@@ -3962,8 +3953,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T10:50:36.330416+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_field_mst_3L",
@@ -3988,8 +3978,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T10:57:41.137404+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_coupled_lsystem_3L",
@@ -4014,8 +4003,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T10:57:43.515483+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_field_mst_zinv_3L",
@@ -4040,8 +4028,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T12:03:27.967316+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_multigrid_mst_3L",
@@ -4066,8 +4053,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T14:24:03.846692+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_moire_5col_3L",
@@ -4092,8 +4078,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:07:27.642900+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_tiled_spiral_4x4_3L",
@@ -4120,8 +4105,7 @@
         "FLOATING_ISLAND"
       ],
       "timestamp": "2026-12-02T16:11:34.375133+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_moire_8col_3L",
@@ -4146,8 +4130,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:18:28.763797+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_coupled_lsystem_zinv_3L",
@@ -4172,8 +4155,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:23:00.348808+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_widebus_moire_4col_3L",
@@ -4198,8 +4180,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:32:44.174112+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_archimedean_spiral_mst_3L",
@@ -4224,8 +4205,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:37:01.075235+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_saddle_5col_3L",
@@ -4250,8 +4230,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:51:01.578547+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_archimedean_3col_3L",
@@ -4276,8 +4255,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T16:52:04.087544+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_archimedean_5col_3L",
@@ -4302,8 +4280,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T17:05:02.543568+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_chirped_spiral_3L",
@@ -4328,8 +4305,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T17:08:11.126051+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_d4_cross_7x7_3L",
@@ -4354,8 +4330,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T17:09:12.552779+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_archimedean_4col_3L",
@@ -4380,8 +4355,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-02T17:16:43.323185+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_archimedean_8col_3L",
@@ -4406,8 +4380,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-03T06:57:19.801565+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_archimedean_2col_3L",
@@ -4432,8 +4405,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-03T07:02:20.819761+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_diamond_lattice_3L",
@@ -4458,8 +4430,7 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-03T07:17:00.741664+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
     },
     {
       "topology": "decl_chebyshev_spiral_3L",
@@ -4484,15 +4455,89 @@
       ],
       "failure_rules": [],
       "timestamp": "2026-12-03T07:17:01.742254+00:00",
-      "is_ai": true,
-      "family": "AI Declarative IR"
+      "is_ai": true
+    },
+    {
+      "topology": "decl_chebyshev_3col_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.70051,
+      "q_5ghz": 1770.55,
+      "c_csub_ratio": 43.398,
+      "r_series_ohm": 0.02139,
+      "novelty": 0.1728,
+      "hv_gain": 0.001122,
+      "signature": [
+        0.7368,
+        0.0775,
+        0.1857,
+        0.5615,
+        0.6264,
+        1.0,
+        0.5414
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T07:30:29.352116+00:00",
+      "is_ai": true
+    },
+    {
+      "topology": "decl_chebyshev_2col_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.75327,
+      "q_5ghz": 1268.39,
+      "c_csub_ratio": 45.805,
+      "r_series_ohm": 0.02776,
+      "novelty": 0.1016,
+      "hv_gain": 0.002573,
+      "signature": [
+        0.7375,
+        0.0771,
+        0.1854,
+        0.4208,
+        0.63,
+        1.0,
+        0.5172
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T07:31:16.439493+00:00",
+      "is_ai": true
+    },
+    {
+      "topology": "decl_chebyshev_5col_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.63503,
+      "q_5ghz": 2529.46,
+      "c_csub_ratio": 39.618,
+      "r_series_ohm": 0.01651,
+      "novelty": 0.1174,
+      "hv_gain": 0.000125,
+      "signature": [
+        0.7332,
+        0.0826,
+        0.1842,
+        0.6742,
+        0.6068,
+        1.0,
+        0.5672
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T07:43:01.542788+00:00",
+      "is_ai": true
     }
   ],
   "ai_gallery": [
     {
       "topology": "decl_archimedean_2col_3L",
       "image": "assets/images/3L_decl_archimedean_2col_3L_20um.png",
-      "density": 0,
+      "density": 2.1764,
       "density_per_layer": 0.72548,
       "q_5ghz": 1316.96,
       "c_csub_ratio": 44.115,
@@ -4503,13 +4548,13 @@
       "pct_fringe": 0,
       "novelty": 0.162,
       "hv_gain": 0.00374,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_archimedean_3col_3L",
       "image": "assets/images/3L_decl_archimedean_3col_3L_20um.png",
-      "density": 0,
+      "density": 2.0278,
       "density_per_layer": 0.67595,
       "q_5ghz": 1834.89,
       "c_csub_ratio": 41.877,
@@ -4520,13 +4565,13 @@
       "pct_fringe": 0,
       "novelty": 0.031,
       "hv_gain": 0.002,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_archimedean_4col_3L",
       "image": "assets/images/3L_decl_archimedean_4col_3L_20um.png",
-      "density": 0,
+      "density": 1.9146,
       "density_per_layer": 0.63821,
       "q_5ghz": 2263.8,
       "c_csub_ratio": 39.585,
@@ -4537,13 +4582,13 @@
       "pct_fringe": 0,
       "novelty": 0.068,
       "hv_gain": 0.00023,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_archimedean_spiral_mst_3L",
       "image": "assets/images/3L_decl_archimedean_spiral_mst_3L_20um.png",
-      "density": 0,
+      "density": 2.3231,
       "density_per_layer": 0.77436,
       "q_5ghz": 717.97,
       "c_csub_ratio": 46.63,
@@ -4554,13 +4599,47 @@
       "pct_fringe": 0,
       "novelty": 0.019,
       "hv_gain": 0.0692,
-      "is_pareto": false,
+      "is_pareto": true,
+      "drc_ok": true
+    },
+    {
+      "topology": "decl_chebyshev_2col_3L",
+      "image": "assets/images/3L_decl_chebyshev_2col_3L_20um.png",
+      "density": 2.2598,
+      "density_per_layer": 0.75327,
+      "q_5ghz": 1268.39,
+      "c_csub_ratio": 45.805,
+      "r_series_ohm": 0.02776,
+      "c_total_ff": 0,
+      "pct_lat": 0,
+      "pct_area": 0,
+      "pct_fringe": 0,
+      "novelty": 0.102,
+      "hv_gain": 0.00257,
+      "is_pareto": true,
+      "drc_ok": true
+    },
+    {
+      "topology": "decl_chebyshev_3col_3L",
+      "image": "assets/images/3L_decl_chebyshev_3col_3L_20um.png",
+      "density": 2.1015,
+      "density_per_layer": 0.70051,
+      "q_5ghz": 1770.55,
+      "c_csub_ratio": 43.398,
+      "r_series_ohm": 0.02139,
+      "c_total_ff": 0,
+      "pct_lat": 0,
+      "pct_area": 0,
+      "pct_fringe": 0,
+      "novelty": 0.173,
+      "hv_gain": 0.00112,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_chebyshev_spiral_3L",
       "image": "assets/images/3L_decl_chebyshev_spiral_3L_20um.png",
-      "density": 0,
+      "density": 2.409,
       "density_per_layer": 0.80299,
       "q_5ghz": 692.37,
       "c_csub_ratio": 48.354,
@@ -4571,7 +4650,7 @@
       "pct_fringe": 0,
       "novelty": 0.006,
       "hv_gain": 0.03047,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
@@ -4588,13 +4667,13 @@
       "pct_fringe": 24.0,
       "novelty": 0.079,
       "hv_gain": 0.00018,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_field_mst_3L",
       "image": "assets/images/3L_decl_field_mst_3L_20um.png",
-      "density": 0,
+      "density": 2.0138,
       "density_per_layer": 0.67128,
       "q_5ghz": 828.21,
       "c_csub_ratio": 40.423,
@@ -4611,7 +4690,7 @@
     {
       "topology": "decl_field_mst_zinv_3L",
       "image": "assets/images/3L_decl_field_mst_zinv_3L_20um.png",
-      "density": 0,
+      "density": 2.1278,
       "density_per_layer": 0.70928,
       "q_5ghz": 783.85,
       "c_csub_ratio": 42.711,
@@ -4622,7 +4701,7 @@
       "pct_fringe": 0,
       "novelty": 0.067,
       "hv_gain": 0.03732,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
@@ -4639,7 +4718,7 @@
       "pct_fringe": 17.2,
       "novelty": 0.422,
       "hv_gain": 0.09297,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
@@ -4656,13 +4735,13 @@
       "pct_fringe": 23.2,
       "novelty": 0.453,
       "hv_gain": 0.00046,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_moire_5col_3L",
       "image": "assets/images/3L_decl_moire_5col_3L_20um.png",
-      "density": 0,
+      "density": 1.8828,
       "density_per_layer": 0.6276,
       "q_5ghz": 2559.4,
       "c_csub_ratio": 39.155,
@@ -4673,13 +4752,13 @@
       "pct_fringe": 0,
       "novelty": 0.168,
       "hv_gain": 0.0038,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_moire_8col_3L",
       "image": "assets/images/3L_decl_moire_8col_3L_20um.png",
-      "density": 0,
+      "density": 1.6792,
       "density_per_layer": 0.55972,
       "q_5ghz": 2939.09,
       "c_csub_ratio": 36.75,
@@ -4690,7 +4769,7 @@
       "pct_fringe": 0,
       "novelty": 0.061,
       "hv_gain": 0.0007,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
@@ -4707,13 +4786,13 @@
       "pct_fringe": 16.6,
       "novelty": 0.691,
       "hv_gain": 0.01631,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     },
     {
       "topology": "decl_multigrid_mst_3L",
       "image": "assets/images/3L_decl_multigrid_mst_3L_20um.png",
-      "density": 0,
+      "density": 1.9796,
       "density_per_layer": 0.65988,
       "q_5ghz": 1879.56,
       "c_csub_ratio": 40.881,
@@ -4724,7 +4803,7 @@
       "pct_fringe": 0,
       "novelty": 0.519,
       "hv_gain": 0.00264,
-      "is_pareto": false,
+      "is_pareto": true,
       "drc_ok": true
     }
   ],
@@ -4841,6 +4920,8 @@
     "3L_decl_archimedean_3col_3L_20um.png",
     "3L_decl_archimedean_4col_3L_20um.png",
     "3L_decl_archimedean_spiral_mst_3L_20um.png",
+    "3L_decl_chebyshev_2col_3L_20um.png",
+    "3L_decl_chebyshev_3col_3L_20um.png",
     "3L_decl_chebyshev_spiral_3L_20um.png",
     "3L_decl_cross_lattice_3L_20um.png",
     "3L_decl_field_mst_3L_20um.png",

@@ -2,7 +2,6 @@
 
 let DATA = null;
 let dbSize = 20;
-let dbLayer = '3';
 let dbSort = { key: 'density', dir: -1 };
 let compareList = [];
 
@@ -12,7 +11,6 @@ let paretoYScale = 'log';
 let paretoOnly = false;
 
 let scaleMetric = 'density';
-let scaleLayer = 3;
 let brkSize = 10;
 
 const PRESETS = {
@@ -51,6 +49,51 @@ async function init() {
   renderLiterature();
 }
 
+function getLayoutImage(topology) {
+  const fname = `3L_${topology}_20um.png`;
+  if (DATA && DATA.available_images && DATA.available_images.includes(fname)) {
+    return `assets/images/${fname}`;
+  }
+  return null;
+}
+
+window.showHoverPreview = function(topology, ev, subtitle) {
+  const box = document.getElementById('hover-preview');
+  const img = getLayoutImage(topology);
+  if (!img) {
+    box.style.display = 'none';
+    return;
+  }
+  box.innerHTML = `
+    <img src="${img}" alt="${topology} 4-panel layout">
+    <div class="hover-preview-meta">
+      <div class="hover-preview-title">${topology}</div>
+      ${subtitle ? `<div class="mono" style="opacity:0.85;">${subtitle}</div>` : ''}
+    </div>
+  `;
+  box.style.display = 'block';
+  moveHoverPreview(ev);
+};
+
+window.moveHoverPreview = function(ev) {
+  const box = document.getElementById('hover-preview');
+  if (box.style.display === 'none') return;
+  const pad = 16;
+  const w = 280;
+  const h = box.offsetHeight || 280;
+  let x = ev.clientX + pad;
+  let y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = window.innerHeight - h - 8;
+  if (y < 8) y = 8;
+  box.style.left = `${x}px`;
+  box.style.top = `${y}px`;
+};
+
+window.hideHoverPreview = function() {
+  document.getElementById('hover-preview').style.display = 'none';
+};
+
 function setupTabs() {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -58,6 +101,7 @@ function setupTabs() {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      hideHoverPreview();
     });
   });
 }
@@ -69,14 +113,6 @@ function setupDatabaseControls() {
       document.querySelectorAll('.db-size-btn').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       dbSize = Number(b.dataset.size);
-      renderDatabase();
-    });
-  });
-  document.querySelectorAll('.db-layer-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('.db-layer-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      dbLayer = b.dataset.layer;
       renderDatabase();
     });
   });
@@ -92,8 +128,7 @@ function setupDatabaseControls() {
 
 function renderDatabase() {
   const q = document.getElementById('db-search').value.trim().toLowerCase();
-  let rows = DATA.scaling.filter(r => r.target_um === dbSize);
-  if (dbLayer !== 'all') rows = rows.filter(r => r.num_layers === Number(dbLayer));
+  let rows = DATA.scaling.filter(r => r.target_um === dbSize && r.num_layers === 3);
   if (q) rows = rows.filter(r => r.topology.toLowerCase().includes(q));
 
   rows.sort((a, b) => {
@@ -107,9 +142,9 @@ function renderDatabase() {
     const key = `${r.topology}|${r.num_layers}|${r.target_um}`;
     const checked = compareList.includes(key) ? 'checked' : '';
     const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">AI IR</span>` : '';
-    return `<tr>
+    const sub = `${r.density.toFixed(3)} fF/µm² · Q=${r.q_5ghz.toLocaleString()}`;
+    return `<tr onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
       <td><span class="mono" style="font-weight:700;">${r.topology}</span>${aiBadge}</td>
-      <td class="mono">${r.num_layers}L</td>
       <td class="mono">${r.c_total_ff.toFixed(1)}</td>
       <td class="mono" style="font-weight:700;">${r.density.toFixed(3)}</td>
       <td class="mono">${r.density_per_layer.toFixed(3)}</td>
@@ -196,7 +231,7 @@ function renderGallery() {
   document.getElementById('ai-gallery-grid').innerHTML = scored.map((item, idx) => `
     <div class="gallery-card">
       <div class="gallery-thumb" onclick="openImageModal('${item.topology}', '${item.image}')">
-        <img src="${item.image}" alt="${item.topology} 20um 3L layout" loading="lazy">
+        <img src="${item.image}" alt="${item.topology} 20um layout" loading="lazy">
       </div>
       <div class="gallery-body">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -246,12 +281,6 @@ function setupBenchmarkControls() {
     scaleMetric = b.dataset.metric;
     renderScaling();
   }));
-  document.querySelectorAll('.scale-layer-btn').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.scale-layer-btn').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    scaleLayer = Number(b.dataset.layer);
-    renderScaling();
-  }));
   document.querySelectorAll('.brk-size-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.brk-size-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
@@ -261,7 +290,7 @@ function setupBenchmarkControls() {
 }
 
 function renderPareto() {
-  let pts = DATA.pareto.filter(p => p.drc_passed);
+  let pts = DATA.pareto.filter(p => p.drc_passed && p.num_layers === 3);
   if (paretoDs === 'ai') pts = pts.filter(p => p.is_ai);
   else if (paretoDs === 'baseline') pts = pts.filter(p => !p.is_ai);
   if (paretoOnly) pts = pts.filter(p => p.is_pareto);
@@ -295,12 +324,13 @@ function renderPareto() {
     grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yLabel}</text>`;
   }
 
-  const circles = pts.map((p, i) => {
+  const circles = pts.map(p => {
     const cx = sx(p.density_per_layer);
     const cy = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
     const fill = p.is_pareto ? '#ffc83e' : (FAMILY_COLORS[p.family] || '#22bfd7');
     const r = p.is_pareto ? 7.5 : 5.5;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6" style="cursor:pointer" onclick="showParetoDetail(${DATA.pareto.indexOf(p)})"><title>${p.topology} (${p.num_layers}L): ${p.density_per_layer} fF/um2/L, Q=${p.q_5ghz}</title></circle>`;
+    const sub = `${p.density_per_layer} fF/µm²/L · Q=${p.q_5ghz.toLocaleString()}`;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6" style="cursor:pointer" onmouseenter="showHoverPreview('${p.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()" onclick="showParetoDetail(${DATA.pareto.indexOf(p)})"></circle>`;
   }).join('');
 
   const yTitle = paretoY === 'q_5ghz' ? 'Q @ 5 GHz' : 'C_total / C_sub';
@@ -323,7 +353,7 @@ window.showParetoDetail = function(idx) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div>
         <strong class="mono" style="font-size:1.05rem;">${p.topology}</strong>
-        <span class="tag tag-cyan" style="margin-left:8px;">${p.num_layers}L &middot; ${p.family}</span>
+        <span class="tag tag-cyan" style="margin-left:8px;">${p.family}</span>
         ${p.is_pareto ? '<span class="tag tag-yellow" style="margin-left:6px;">&#9733; Pareto Optimal</span>' : ''}
       </div>
       <div class="mono" style="font-size:0.86rem;">
@@ -341,7 +371,7 @@ function renderScaling() {
     'native_pitch_comb', 'dual_spiral', 'kaust_fractal_tree', 'kaust_woven',
     'fingers_aligned', 'peano_alternating', 'decl_cross_lattice_3L', 'decl_meander_weave_3L'
   ];
-  const rows = DATA.scaling.filter(r => r.num_layers === scaleLayer && focusTopos.includes(r.topology));
+  const rows = DATA.scaling.filter(r => r.num_layers === 3 && focusTopos.includes(r.topology));
   const byTopo = {};
   rows.forEach(r => { (byTopo[r.topology] = byTopo[r.topology] || []).push(r); });
   Object.values(byTopo).forEach(arr => arr.sort((a, b) => a.target_um - b.target_um));
@@ -374,11 +404,12 @@ function renderScaling() {
     const pts = byTopo[topo].map(r => `${sx(r.target_um)},${sy(r[scaleMetric])}`).join(' ');
     paths += `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts}"/>`;
     byTopo[topo].forEach(r => {
-      paths += `<circle cx="${sx(r.target_um)}" cy="${sy(r[scaleMetric])}" r="4" fill="${col}" stroke="#151b20" stroke-width="1"><title>${topo} @ ${r.target_um}µm: ${r[scaleMetric]}</title></circle>`;
+      const sub = `${r.target_um}µm · ${r[scaleMetric]}`;
+      paths += `<circle cx="${sx(r.target_um)}" cy="${sy(r[scaleMetric])}" r="4.5" fill="${col}" stroke="#151b20" stroke-width="1" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()"></circle>`;
     });
     const ly = pad.t + 16 + idx * 20;
     legend += `<line x1="${pad.l + pw + 12}" y1="${ly}" x2="${pad.l + pw + 30}" y2="${ly}" stroke="${col}" stroke-width="3"/>`;
-    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.5" font-family="JetBrains Mono, monospace">${topo}</text>`;
+    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.5" font-family="JetBrains Mono, monospace" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '20µm layout')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">${topo}</text>`;
   });
 
   document.getElementById('scaling-chart').innerHTML = `
@@ -387,7 +418,7 @@ function renderScaling() {
       <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
       ${paths}
       ${legend}
-      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm) — ${scaleLayer}L</text>
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Footprint Width (µm)</text>
     </svg>
   `;
 }
@@ -408,18 +439,21 @@ function renderBreakdown() {
     const wLat = (r.pct_lat / 100) * pw;
     const wArea = (r.pct_area / 100) * pw;
     const wFringe = (r.pct_fringe / 100) * pw;
+    const sub = `Lat ${r.pct_lat}% · Area ${r.pct_area}% · Fringe ${r.pct_fringe}%`;
     return `
-      <text x="${pad.l - 8}" y="${y + h - 3}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace">${r.topology}</text>
-      <rect x="${pad.l}" y="${y}" width="${wLat}" height="${h}" fill="#22bfd7" stroke="#151b20" stroke-width="1"><title>C_lat: ${r.pct_lat}%</title></rect>
-      <rect x="${pad.l + wLat}" y="${y}" width="${wArea}" height="${h}" fill="#ffc83e" stroke="#151b20" stroke-width="1"><title>C_area: ${r.pct_area}%</title></rect>
-      <rect x="${pad.l + wLat + wArea}" y="${y}" width="${wFringe}" height="${h}" fill="#f38469" stroke="#151b20" stroke-width="1"><title>C_fringe: ${r.pct_fringe}%</title></rect>
+      <g style="cursor:pointer" onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
+        <text x="${pad.l - 8}" y="${y + h - 3}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace">${r.topology}</text>
+        <rect x="${pad.l}" y="${y}" width="${wLat}" height="${h}" fill="#22bfd7" stroke="#151b20" stroke-width="1"/>
+        <rect x="${pad.l + wLat}" y="${y}" width="${wArea}" height="${h}" fill="#ffc83e" stroke="#151b20" stroke-width="1"/>
+        <rect x="${pad.l + wLat + wArea}" y="${y}" width="${wFringe}" height="${h}" fill="#f38469" stroke="#151b20" stroke-width="1"/>
+      </g>
     `;
   }).join('');
 
   document.getElementById('breakdown-chart').innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px; background:#fffaf0;">
       ${bars}
-      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Flux Component Share (%) at ${brkSize}×${brkSize} µm (3L) — Cyan: C_lat | Yellow: C_area | Coral: C_fringe</text>
+      <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Flux Component Share (%) at ${brkSize}×${brkSize} µm — Cyan: C_lat | Yellow: C_area | Coral: C_fringe</text>
     </svg>
   `;
 }
@@ -458,13 +492,13 @@ function openCompareModal() {
       const [topo, nl, sz] = k.split('|');
       return DATA.scaling.find(r => r.topology === topo && r.num_layers === Number(nl) && r.target_um === Number(sz));
     }).filter(Boolean);
-    body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Metric</th>${items.map(i => `<th class="mono">${i.topology} (${i.num_layers}L)</th>`).join('')}</tr></thead><tbody>
+    body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Metric</th>${items.map(i => `<th class="mono">${i.topology}</th>`).join('')}</tr></thead><tbody>
       <tr><td>C_total (fF)</td>${items.map(i => `<td class="mono">${i.c_total_ff}</td>`).join('')}</tr>
       <tr><td>Density (fF/µm²)</td>${items.map(i => `<td class="mono"><strong>${i.density}</strong></td>`).join('')}</tr>
-      <tr><td>Density/L</td>${items.map(i => `<td class="mono">${i.density_per_layer}</td>`).join('')}</tr>
+      <tr><td>Density / Layer</td>${items.map(i => `<td class="mono">${i.density_per_layer}</td>`).join('')}</tr>
       <tr><td>R_s (Ω)</td>${items.map(i => `<td class="mono">${i.r_series_ohm}</td>`).join('')}</tr>
       <tr><td>Q @ 5 GHz</td>${items.map(i => `<td class="mono">${i.q_5ghz.toLocaleString()}</td>`).join('')}</tr>
-      <tr><td>C / C_sub</td>${items.map(i => `<td class="mono">${i.c_csub_ratio}</td>`).join('')}</tr>
+      <tr><td>C_total / C_sub</td>${items.map(i => `<td class="mono">${i.c_csub_ratio}</td>`).join('')}</tr>
       <tr><td>C_lat / C_area / C_fringe (%)</td>${items.map(i => `<td class="mono">${i.pct_lat}% / ${i.pct_area}% / ${i.pct_fringe}%</td>`).join('')}</tr>
     </tbody></table></div>`;
   }
@@ -472,7 +506,7 @@ function openCompareModal() {
 }
 
 window.openImageModal = function(title, src) {
-  document.getElementById('img-modal-title').textContent = title + ' (20×20 µm, 3L)';
+  document.getElementById('img-modal-title').textContent = title + ' (20×20 µm, 4-Panel)';
   document.getElementById('img-modal-body').innerHTML = `<img src="${src}" alt="${title}" style="max-width:100%; max-height:70vh; border:2px solid #151b20;">`;
   document.getElementById('img-modal').style.display = 'flex';
 };

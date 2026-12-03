@@ -680,3 +680,38 @@ tr:hover td { background: var(--yellow-soft); }
   margin: 0 0 6px;
   font-size: 0.98rem;
 }
+
+
+/* Floating Hover Preview Card (4-panel capacitor figure) */
+.hover-preview {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  width: 280px;
+  background: var(--cream);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--hard-shadow-lg);
+  overflow: hidden;
+}
+
+.hover-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0d1216;
+  border-bottom: var(--border-ink);
+}
+
+.hover-preview-meta {
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+
+.hover-preview-title {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.82rem;
+  margin-bottom: 3px;
+  word-break: break-word;
+}
