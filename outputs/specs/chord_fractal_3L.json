@@ -1,0 +1,9 @@
+{
+  "name": "decl_chord_fractal_3L",
+  "mode": "chord_fractal",
+  "num_layers": 3,
+  "size_um": 4.0,
+  "depth": 3,
+  "z_invert_odd": true,
+  "add_vias": true
+}

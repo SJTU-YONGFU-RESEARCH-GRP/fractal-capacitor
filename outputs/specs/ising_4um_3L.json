@@ -1,0 +1,9 @@
+{
+  "name": "decl_ising_4um_3L",
+  "mode": "ising_labyrinth",
+  "num_layers": 3,
+  "size_um": 4.0,
+  "z_invert_odd": true,
+  "add_vias": true,
+  "seed": 2032
+}

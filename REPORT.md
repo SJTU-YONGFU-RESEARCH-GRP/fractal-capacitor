@@ -78,6 +78,7 @@
   - [3L `decl_uct_spiral_5x5_zalign_3L` (20×20 µm)](#3l-decl_uct_spiral_5x5_zalign_3l-2020-µm)
   - [3L `decl_uct_comb_16x16_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_16x16_zalign_3l-2020-µm)
   - [3L `decl_uct_comb_20x20_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_20x20_zalign_3l-2020-µm)
+  - [3L `decl_uct_s_interlock_7x7_3L` (20×20 µm)](#3l-decl_uct_s_interlock_7x7_3l-2020-µm)
 
 ---
 
@@ -569,3 +570,8 @@ Declarative-IR (`unit_cell_tiling`, `16x16` interdigitated comb, `z_invert_odd=f
 Declarative-IR (`unit_cell_tiling`, `20x20` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z comb; achieves `1.485 fF/µm²` (`0.495 fF/µm²/L`, +4.6% over `fingers_alternating`) with `Q@5GHz = 50578.0` (`hv_gain = 0.002177`).
 
 ![3L `decl_uct_comb_20x20_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_20x20_zalign_3L_20um.png)
+
+### 3L `decl_uct_s_interlock_7x7_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `7x7` S-meander interlock, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z S-interlock; achieves `1.360 fF/µm²` (`0.453 fF/µm²/L`, +31.7% over `fingers_alternating`) with `Q@5GHz = 70074.8` (`hv_gain = 0.000101`).
+
+![3L `decl_uct_s_interlock_7x7_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_s_interlock_7x7_3L_20um.png)

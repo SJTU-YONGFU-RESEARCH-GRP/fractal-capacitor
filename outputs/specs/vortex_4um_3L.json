@@ -1,0 +1,14 @@
+{
+  "name": "decl_vortex_4um_3L",
+  "mode": "field_mst",
+  "num_layers": 3,
+  "size_um": 4.0,
+  "field_modes": [
+    "vortex",
+    "dipole",
+    "harmonic"
+  ],
+  "z_invert_odd": true,
+  "add_vias": true,
+  "seed": 2031
+}

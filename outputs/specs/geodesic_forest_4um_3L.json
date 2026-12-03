@@ -1,0 +1,9 @@
+{
+  "name": "decl_geodesic_forest_4um_3L",
+  "mode": "geodesic_forest",
+  "num_layers": 3,
+  "size_um": 4.0,
+  "z_invert_odd": true,
+  "add_vias": true,
+  "seed": 42
+}

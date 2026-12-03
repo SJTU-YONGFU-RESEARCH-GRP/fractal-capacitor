@@ -333,6 +333,10 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "Declarative-IR (`unit_cell_tiling`, `20x20` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) "
         "high-Q aligned-Z comb; achieves `1.485 fF/µm²` (`0.495 fF/µm²/L`, +4.6% over `fingers_alternating`) with `Q@5GHz = 50578.0` (`hv_gain = 0.002177`)."
     ),
+    "decl_uct_s_interlock_7x7_3L": (
+        "Declarative-IR (`unit_cell_tiling`, `7x7` S-meander interlock, `z_invert_odd=false`, `replicate_layers=true`) "
+        "high-Q aligned-Z S-interlock; achieves `1.360 fF/µm²` (`0.453 fF/µm²/L`, +31.7% over `fingers_alternating`) with `Q@5GHz = 70074.8` (`hv_gain = 0.000101`)."
+    ),
 }
 
 
@@ -590,7 +594,7 @@ def build_layout_for_size(
     elif topology == "decl_hilbert_dual_3L":
         spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
         unit = compile_topology_spec(spec, stackup)
-    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L", "decl_archimedean_4col_3L", "decl_archimedean_2col_3L", "decl_chebyshev_spiral_3L", "decl_chebyshev_2col_3L", "decl_chebyshev_3col_3L", "decl_chebyshev_4col_3L", "decl_chebyshev_5col_3L", "decl_chebyshev_zero_jitter_3L", "decl_chebyshev_7col_3L", "decl_chebyshev_tight_3L", "decl_chebyshev_8col_tight_3L", "decl_chebyshev_9col_tight_3L", "decl_chebyshev_2col_tight_3L", "decl_chebyshev_3col_tight_3L", "decl_chebyshev_4col_tight_3L", "decl_chebyshev_5col_tight_3L", "decl_moire_6col_tight_3L", "decl_saddle_7col_tight_3L", "decl_uct_comb_mir_zalign_3L", "decl_uct_comb_8x8_2x2_zalign_3L", "decl_uct_4x4_bar_zalign_3L", "decl_uct_5x5_sparse_zalign_3L", "decl_uct_4x4_comb_zalign_3L", "decl_uct_comb_1x1_zalign_3L", "decl_uct_comb_8x8_zalign_3L", "decl_uct_comb_10x10_zalign_3L", "decl_uct_comb_12x12_zalign_3L", "decl_uct_spiral_7x7_zalign_3L", "decl_uct_htree_6x6_zalign_3L", "decl_uct_spiral_5x5_zalign_3L", "decl_uct_comb_16x16_zalign_3L", "decl_uct_comb_20x20_zalign_3L"):
+    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L", "decl_archimedean_4col_3L", "decl_archimedean_2col_3L", "decl_chebyshev_spiral_3L", "decl_chebyshev_2col_3L", "decl_chebyshev_3col_3L", "decl_chebyshev_4col_3L", "decl_chebyshev_5col_3L", "decl_chebyshev_zero_jitter_3L", "decl_chebyshev_7col_3L", "decl_chebyshev_tight_3L", "decl_chebyshev_8col_tight_3L", "decl_chebyshev_9col_tight_3L", "decl_chebyshev_2col_tight_3L", "decl_chebyshev_3col_tight_3L", "decl_chebyshev_4col_tight_3L", "decl_chebyshev_5col_tight_3L", "decl_moire_6col_tight_3L", "decl_saddle_7col_tight_3L", "decl_uct_comb_mir_zalign_3L", "decl_uct_comb_8x8_2x2_zalign_3L", "decl_uct_4x4_bar_zalign_3L", "decl_uct_5x5_sparse_zalign_3L", "decl_uct_4x4_comb_zalign_3L", "decl_uct_comb_1x1_zalign_3L", "decl_uct_comb_8x8_zalign_3L", "decl_uct_comb_10x10_zalign_3L", "decl_uct_comb_12x12_zalign_3L", "decl_uct_spiral_7x7_zalign_3L", "decl_uct_htree_6x6_zalign_3L", "decl_uct_spiral_5x5_zalign_3L", "decl_uct_comb_16x16_zalign_3L", "decl_uct_comb_20x20_zalign_3L", "decl_uct_s_interlock_7x7_3L"):
         spec_map = {
             "decl_field_mst_3L": "outputs/specs/field_mst_3L.json",
             "decl_field_mst_zinv_3L": "outputs/specs/field_mst_zinv_3L.json",
@@ -630,6 +634,7 @@ def build_layout_for_size(
             "decl_uct_spiral_5x5_zalign_3L": "outputs/specs/uct_spiral_5x5_zalign_3L.json",
             "decl_uct_comb_16x16_zalign_3L": "outputs/specs/uct_comb_16x16_zalign_3L.json",
             "decl_uct_comb_20x20_zalign_3L": "outputs/specs/uct_comb_20x20_zalign_3L.json",
+            "decl_uct_s_interlock_7x7_3L": "outputs/specs/uct_s_interlock_7x7_3L.json",
         }
         spec = json.loads(Path(spec_map[topology]).read_text(encoding="utf-8"))
         spec["size_um"] = float(target_um)
@@ -1009,6 +1014,7 @@ def main() -> None:
         (stk3, "decl_uct_spiral_5x5_zalign_3L"),
         (stk3, "decl_uct_comb_16x16_zalign_3L"),
         (stk3, "decl_uct_comb_20x20_zalign_3L"),
+        (stk3, "decl_uct_s_interlock_7x7_3L"),
     ]
 
     if args.replot and cache_json.exists():

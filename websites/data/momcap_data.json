@@ -4471,6 +4471,21 @@
       "c_total_ff": 18.15,
       "r_series_ohm": 0.03467,
       "footprint_um2": 12.22
+    },
+    {
+      "topology": "decl_uct_s_interlock_7x7_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": true,
+      "is_ai": true,
+      "family": "Unit-Cell Tiling / Aligned-Z S-Interlock",
+      "density_per_layer": 0.45332,
+      "density": 1.36,
+      "q_5ghz": 70074.82,
+      "c_csub_ratio": 23.923,
+      "c_total_ff": 2.22,
+      "r_series_ohm": 0.20426,
+      "footprint_um2": 1.64
     }
   ],
   "catalog": [
@@ -6097,6 +6112,31 @@
       "failure_rules": [],
       "timestamp": "2026-12-03T11:58:53.980994+00:00",
       "is_ai": true
+    },
+    {
+      "topology": "decl_uct_s_interlock_7x7_3L",
+      "num_layers": 3,
+      "drc_passed": true,
+      "accepted": true,
+      "reason": "PARETO_HV_GAIN",
+      "density_per_layer": 0.45332,
+      "q_5ghz": 70074.82,
+      "c_csub_ratio": 23.923,
+      "r_series_ohm": 0.20426,
+      "novelty": 0.0958,
+      "hv_gain": 0.000101,
+      "signature": [
+        0.7076,
+        0.0,
+        0.2924,
+        0.614,
+        0.9541,
+        0.7671,
+        0.8076
+      ],
+      "failure_rules": [],
+      "timestamp": "2026-12-03T12:56:51.806757+00:00",
+      "is_ai": true
     }
   ],
   "ai_gallery": [
@@ -6864,6 +6904,23 @@
       "hv_gain": 0.002177,
       "is_pareto": true,
       "drc_ok": true
+    },
+    {
+      "topology": "decl_uct_s_interlock_7x7_3L",
+      "image": "assets/images/3L_decl_uct_s_interlock_7x7_3L_20um.png",
+      "density": 1.36,
+      "density_per_layer": 0.45332,
+      "q_5ghz": 70074.82,
+      "c_csub_ratio": 23.923,
+      "r_series_ohm": 0.20426,
+      "c_total_ff": 2.22,
+      "pct_lat": 70.8,
+      "pct_area": 0.0,
+      "pct_fringe": 29.2,
+      "novelty": 0.0958,
+      "hv_gain": 0.000101,
+      "is_pareto": true,
+      "drc_ok": true
     }
   ],
   "literature": [
@@ -7018,6 +7075,7 @@
     "3L_decl_uct_comb_8x8_zalign_3L_20um.png",
     "3L_decl_uct_comb_mir_zalign_3L_20um.png",
     "3L_decl_uct_htree_6x6_zalign_3L_20um.png",
+    "3L_decl_uct_s_interlock_7x7_3L_20um.png",
     "3L_decl_uct_spiral_5x5_zalign_3L_20um.png",
     "3L_decl_uct_spiral_7x7_zalign_3L_20um.png",
     "3L_dense_tab_comb_20um.png",
