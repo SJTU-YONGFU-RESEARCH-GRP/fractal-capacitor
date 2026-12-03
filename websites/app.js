@@ -475,6 +475,23 @@ function renderPareto() {
     grid += `<text x="${pad.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace">${yLabel}</text>`;
   }
 
+  // Dynamic 2-D Pareto envelope over currently eligible points
+  const eligiblePts = pts.filter(p => p._dyn_eligible);
+  const envSorted = [...eligiblePts].sort((a, b) => (b.density_per_layer - a.density_per_layer) || (b[paretoY] - a[paretoY]));
+  let bestY = -Infinity;
+  const envCoords = [];
+  for (const p of envSorted) {
+    if (p[paretoY] > bestY) {
+      bestY = p[paretoY];
+      const ex = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
+      const ey = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
+      envCoords.push(`${ex.toFixed(1)},${ey.toFixed(1)}`);
+    }
+  }
+  const envelopeLine = envCoords.length >= 2
+    ? `<polyline fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4" stroke-opacity="0.8" points="${envCoords.join(' ')}"/>`
+    : '';
+
   const circles = pts.map(p => {
     const cx = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
     const cy = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
@@ -491,6 +508,7 @@ function renderPareto() {
     <svg data-base-w="${W}" viewBox="0 0 ${W} ${H}" style="${applyZoomStyle('pareto', W)} background:#fffaf0;">
       ${grid}
       <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#151b20" stroke-width="2"/>
+      ${envelopeLine}
       ${circles}
       <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter, sans-serif">Per-Layer Capacitance Density (fF / µm² / layer, ${paretoXScale})</text>
       <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t + ph / 2})" font-size="12" font-weight="800" font-family="Inter, sans-serif">${yTitle} (${paretoYScale})</text>
