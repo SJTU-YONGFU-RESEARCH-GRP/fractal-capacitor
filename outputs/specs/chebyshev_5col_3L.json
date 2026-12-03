@@ -1,0 +1,13 @@
+{
+  "name": "decl_chebyshev_5col_3L",
+  "mode": "multigrid_mst",
+  "num_layers": 3,
+  "size_um": 20.0,
+  "rail_width_um": 0.24,
+  "gx": 5,
+  "jitter": 0.001,
+  "z_invert_odd": true,
+  "field_modes": ["chebyshev", "chebyshev", "chebyshev"],
+  "add_vias": true,
+  "seed": 802
+}

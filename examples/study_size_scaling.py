@@ -210,6 +210,16 @@ TOPOLOGY_DESCRIPTIONS: dict[str, str] = {
         "parallel-fed Chebyshev spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `2.102 fF/µm²` "
         "(`0.701 fF/µm²/L`, +25.0% over `fingers_alternating`) while raising `Q@5GHz` to `1770.6` (`hv_gain = 0.001122`)."
     ),
+    "decl_chebyshev_4col_3L": (
+        "Declarative-IR (`multigrid_mst`, `gx=4`, `chebyshev` $L_\\infty$ spiral field, `jitter=0.001`, `z_invert_odd=true`) 4-column "
+        "parallel-fed Chebyshev spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `1.977 fF/µm²` "
+        "(`0.659 fF/µm²/L`, +17.6% over `fingers_alternating`) with `8.5% C_area`, `Q@5GHz = 2192.1`, and `hv_gain = 0.000468`."
+    ),
+    "decl_chebyshev_5col_3L": (
+        "Declarative-IR (`multigrid_mst`, `gx=5`, `chebyshev` $L_\\infty$ spiral field, `jitter=0.001`, `z_invert_odd=true`) 5-column "
+        "parallel-fed Chebyshev spiral MST with via-strapped internal (`-`, `+`) busbar spines; achieves `1.905 fF/µm²` "
+        "(`0.635 fF/µm²/L`, +13.3% over `fingers_alternating`) and pushes `Q@5GHz` to `2529.5` (`hv_gain = 0.000125`)."
+    ),
 }
 
 
@@ -467,7 +477,7 @@ def build_layout_for_size(
     elif topology == "decl_hilbert_dual_3L":
         spec = json.loads(Path("outputs/specs/hilbert_dual_3L.json").read_text(encoding="utf-8"))
         unit = compile_topology_spec(spec, stackup)
-    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L", "decl_archimedean_4col_3L", "decl_archimedean_2col_3L", "decl_chebyshev_spiral_3L", "decl_chebyshev_2col_3L", "decl_chebyshev_3col_3L"):
+    elif topology in ("decl_field_mst_3L", "decl_field_mst_zinv_3L", "decl_multigrid_mst_3L", "decl_moire_5col_3L", "decl_moire_8col_3L", "decl_archimedean_spiral_mst_3L", "decl_archimedean_4col_3L", "decl_archimedean_2col_3L", "decl_chebyshev_spiral_3L", "decl_chebyshev_2col_3L", "decl_chebyshev_3col_3L", "decl_chebyshev_4col_3L", "decl_chebyshev_5col_3L"):
         spec_map = {
             "decl_field_mst_3L": "outputs/specs/field_mst_3L.json",
             "decl_field_mst_zinv_3L": "outputs/specs/field_mst_zinv_3L.json",
@@ -480,6 +490,8 @@ def build_layout_for_size(
             "decl_chebyshev_spiral_3L": "outputs/specs/chebyshev_spiral_3L.json",
             "decl_chebyshev_2col_3L": "outputs/specs/chebyshev_2col_3L.json",
             "decl_chebyshev_3col_3L": "outputs/specs/chebyshev_3col_3L.json",
+            "decl_chebyshev_4col_3L": "outputs/specs/chebyshev_4col_3L.json",
+            "decl_chebyshev_5col_3L": "outputs/specs/chebyshev_5col_3L.json",
         }
         spec = json.loads(Path(spec_map[topology]).read_text(encoding="utf-8"))
         spec["size_um"] = float(target_um)
@@ -832,6 +844,8 @@ def main() -> None:
         (stk3, "decl_chebyshev_spiral_3L"),
         (stk3, "decl_chebyshev_2col_3L"),
         (stk3, "decl_chebyshev_3col_3L"),
+        (stk3, "decl_chebyshev_4col_3L"),
+        (stk3, "decl_chebyshev_5col_3L"),
     ]
 
     if args.replot and cache_json.exists():
