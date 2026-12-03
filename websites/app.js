@@ -171,7 +171,7 @@ function renderDatabase() {
   tbody.innerHTML = rows.map(r => {
     const key = `${r.topology}|${r.num_layers}|${r.target_um}`;
     const checked = compareList.includes(key) ? 'checked' : '';
-    const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">AI IR</span>` : '';
+    const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">AI</span>` : '';
     const sub = `${r.density.toFixed(3)} fF/µm² · Q=${r.q_5ghz.toLocaleString()}`;
     const imgSrc = getLayoutImage(r.topology);
     const rowClick = imgSrc ? `onclick="openImageModal('${r.topology}', '${imgSrc}')"` : '';
@@ -463,7 +463,7 @@ window.showParetoDetail = function (idx) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div>
         <strong class="mono" style="font-size:1.05rem;">${p.topology}</strong>
-        <span class="tag tag-cyan" style="margin-left:8px;">${p.family}</span>
+        <span class="tag tag-cyan" style="margin-left:8px;">${p.is_ai ? 'AI-Generated' : p.family}</span>
         ${p._dyn_pareto ? '<span class="tag tag-yellow" style="margin-left:6px;">&#9733; Pareto Optimal</span>' : ''}
       </div>
       <div class="mono" style="font-size:0.86rem;">
