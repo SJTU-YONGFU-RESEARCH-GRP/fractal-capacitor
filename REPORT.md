@@ -59,6 +59,7 @@
   - [3L `decl_chebyshev_8col_tight_3L` (20×20 µm)](#3l-decl_chebyshev_8col_tight_3l-2020-µm)
   - [3L `decl_chebyshev_9col_tight_3L` (20×20 µm)](#3l-decl_chebyshev_9col_tight_3l-2020-µm)
   - [3L `decl_chebyshev_2col_tight_3L` (20×20 µm)](#3l-decl_chebyshev_2col_tight_3l-2020-µm)
+  - [3L `decl_chebyshev_3col_tight_3L` (20×20 µm)](#3l-decl_chebyshev_3col_tight_3l-2020-µm)
 
 ---
 
@@ -455,3 +456,8 @@ Declarative-IR (`multigrid_mst`, `gx=9`, `rail_width_um=0.18`, `chebyshev` $L_\i
 Declarative-IR (`multigrid_mst`, `gx=2`, `rail_width_um=0.18`, `chebyshev` $L_\infty$ spiral field, `jitter=0.0`, `z_invert_odd=true`) tight-rail 2-column parallel-fed Chebyshev spiral MST; achieves `2.257 fF/µm²` (`0.752 fF/µm²/L`, +34.3% over `fingers_alternating`) with `Q@5GHz = 1275.6` (`hv_gain = 0.000957`).
 
 ![3L `decl_chebyshev_2col_tight_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_2col_tight_3L_20um.png)
+
+### 3L `decl_chebyshev_3col_tight_3L` (20×20 µm)
+Declarative-IR (`multigrid_mst`, `gx=3`, `rail_width_um=0.18`, `chebyshev` $L_\infty$ spiral field, `jitter=0.0`, `z_invert_odd=true`) tight-rail 3-column parallel-fed Chebyshev spiral MST; achieves `2.177 fF/µm²` (`0.726 fF/µm²/L`, +29.5% over `fingers_alternating`) with `Q@5GHz = 1735.2` (`hv_gain = 0.001526`).
+
+![3L `decl_chebyshev_3col_tight_3L` (20×20 µm)](outputs/scaling/images/3L_decl_chebyshev_3col_tight_3L_20um.png)
