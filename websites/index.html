@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +8,15 @@
   <link rel="canonical" href="https://sjtu-yongfu-research-grp.github.io/fractal-capacitor/">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-group" href="#database">
         <div class="brand-badge">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18h3V3H5m5 0v18h3V3h-3m6 0v18h3V3h-3M2 11h3v2H2v-2m17 0h3v2h-3v-2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3v18h3V3H5m5 0v18h3V3h-3m6 0v18h3V3h-3M2 11h3v2H2v-2m17 0h3v2h-3v-2z" />
+          </svg>
           <span>MOMCAP</span>
         </div>
         <div class="brand-meta">
@@ -24,8 +28,12 @@
           <span>&#9878; Compare</span>
           <span id="compare-count-badge" class="badge-count">0</span>
         </button>
-        <a class="btn-neo btn-cyan" href="https://github.com/SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor" target="_blank" rel="noopener noreferrer" title="Star on GitHub" aria-label="Star on GitHub">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <a class="btn-neo btn-cyan" href="https://github.com/SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor" target="_blank"
+          rel="noopener noreferrer" title="Star on GitHub" aria-label="Star on GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+          </svg>
           <span>&#9733; Star</span>
           <span id="github-star-count" class="badge-count">0</span>
         </a>
@@ -47,10 +55,13 @@
       <div class="section-card">
         <h2>MOM Capacitor Benchmark (&epsilon;<sub>r</sub> = 2.5)</h2>
         <p class="section-sub">
-          Unified DRC-verified benchmark across <strong>Mixed-Signal</strong> (density, <i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub>) and <strong>RF</strong> (<i>Q</i> @ 5 GHz, <i>R</i><sub>s</sub>) metrics. Hover any row to preview its 4-panel layout, or select up to 3 topologies to compare side by side.
+          Unified DRC-verified benchmark across <strong>Mixed-Signal</strong> (density, <i>C</i><sub>total</sub> /
+          <i>C</i><sub>sub</sub>) and <strong>RF</strong> (<i>Q</i> @ 5 GHz, <i>R</i><sub>s</sub>) metrics. Hover any
+          row to preview its 4-panel layout, or select up to 3 topologies to compare side by side.
         </p>
         <div class="toolbar" style="justify-content:space-between;">
-          <input id="db-search" class="search-input" type="text" placeholder="Search topology (e.g., native_pitch_comb, dual_spiral, kaust_woven, decl_cross_lattice)...">
+          <input id="db-search" class="search-input" type="text"
+            placeholder="Search topology (e.g., native_pitch_comb, dual_spiral, kaust_woven, decl_cross_lattice)...">
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <span style="font-weight:800; font-size:0.84rem;">Footprint:</span>
             <button class="filter-btn db-size-btn" data-size="10">10&micro;m</button>
@@ -84,7 +95,10 @@
       <div class="section-card">
         <h2>AI-Generated Declarative-IR Gallery (20&times;20 &micro;m)</h2>
         <p class="section-sub">
-          Unique DRC-clean topologies discovered via the declarative IR (<code>unit_cell_tiling</code>, <code>lsystem</code>, <code>routing_graph</code>). Demonstrates <strong>iso-Pareto geometric diversity</strong> for IP protection, PDK differentiation, and layout watermarking without sacrificing SOTA density or <i>Q</i>. Click any layout to enlarge.
+          Unique DRC-clean topologies discovered via the declarative IR (<code>unit_cell_tiling</code>,
+          <code>lsystem</code>, <code>routing_graph</code>). Demonstrates <strong>iso-Pareto geometric
+            diversity</strong> for IP protection, PDK differentiation, and layout watermarking without sacrificing SOTA
+          density or <i>Q</i>. Click any layout to enlarge.
         </p>
 
         <div class="weights-grid">
@@ -97,7 +111,8 @@
             <input id="w-q" type="range" min="0" max="100" value="30">
           </div>
           <div class="weight-item">
-            <label><span>Substrate Isolation (<i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub>)</span><span id="w-csub-val" class="mono">0.20</span></label>
+            <label><span>Substrate Isolation (<i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub>)</span><span
+                id="w-csub-val" class="mono">0.20</span></label>
             <input id="w-csub" type="range" min="0" max="100" value="20">
           </div>
           <div class="weight-item">
@@ -114,17 +129,22 @@
     <section id="tab-benchmarking" class="tab-panel">
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">3D Pareto Frontier: Density / Layer vs. RF <i>Q</i> @ 5 GHz vs. <i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub></h2>
+          <h2 style="margin:0;">3D Pareto Frontier: Density / Layer vs. RF <i>Q</i> @ 5 GHz vs. <i>C</i><sub>total</sub>
+            / <i>C</i><sub>sub</sub></h2>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <button class="btn-mini" onclick="setZoom('pareto', -0.25)">Zoom -</button>
-            <span id="pareto-zoom-lbl" class="mono" style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
+            <span id="pareto-zoom-lbl" class="mono"
+              style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
             <button class="btn-mini" onclick="setZoom('pareto', 0.25)">Zoom +</button>
             <button class="btn-mini" onclick="setZoom('pareto', 0)">Reset</button>
-            <button class="btn-mini" onclick="exportChartSvg('#pareto-chart svg', 'momcap_pareto_frontier.svg')">Save SVG</button>
+            <button class="btn-mini" onclick="exportChartSvg('#pareto-chart svg', 'momcap_pareto_frontier.svg')">Save
+              SVG</button>
           </div>
         </div>
         <p class="section-sub">
-          Explore the trade-off between <strong>Mixed-Signal</strong> (density / layer, <i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub>) and <strong>RF</strong> (<i>Q</i> @ 5 GHz) objectives. Hover any bubble to preview its 4-panel capacitor layout, or click to inspect full metrics.
+          Explore the trade-off between <strong>Mixed-Signal</strong> (density / layer, <i>C</i><sub>total</sub> /
+          <i>C</i><sub>sub</sub>) and <strong>RF</strong> (<i>Q</i> @ 5 GHz) objectives. Hover any bubble to preview its
+          4-panel capacitor layout, or click to inspect full metrics.
         </p>
 
         <div class="toolbar" style="justify-content:space-between;">
@@ -135,7 +155,8 @@
             <button class="filter-btn pareto-ds-btn" data-ds="ai">AI Declarative IR</button>
             <span style="font-weight:800; font-size:0.84rem; margin-left:8px;">Y-Axis:</span>
             <button class="filter-btn pareto-y-btn active" data-y="q_5ghz"><i>Q</i> @ 5 GHz</button>
-            <button class="filter-btn pareto-y-btn" data-y="c_csub_ratio"><i>C</i><sub>total</sub> / <i>C</i><sub>sub</sub></button>
+            <button class="filter-btn pareto-y-btn" data-y="c_csub_ratio"><i>C</i><sub>total</sub> /
+              <i>C</i><sub>sub</sub></button>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <button id="pareto-only-btn" class="filter-btn">Pareto-Optimal Only</button>
@@ -164,17 +185,21 @@
           <h2 style="margin:0;">Footprint Scaling (10&times;10 &rarr; 100&times;100 &micro;m)</h2>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <button class="btn-mini" onclick="setZoom('scaling', -0.25)">Zoom -</button>
-            <span id="scaling-zoom-lbl" class="mono" style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
+            <span id="scaling-zoom-lbl" class="mono"
+              style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
             <button class="btn-mini" onclick="setZoom('scaling', 0.25)">Zoom +</button>
             <button class="btn-mini" onclick="setZoom('scaling', 0)">Reset</button>
-            <button class="btn-mini" onclick="exportChartSvg('#scaling-chart svg', 'momcap_size_scaling.svg')">Save SVG</button>
+            <button class="btn-mini" onclick="exportChartSvg('#scaling-chart svg', 'momcap_size_scaling.svg')">Save
+              SVG</button>
           </div>
         </div>
-        <p class="section-sub">Asymptotic density convergence as busbar overhead decays across footprint sizes. Hover any data point or legend label to preview the 4-panel layout.</p>
+        <p class="section-sub">Asymptotic density convergence as busbar overhead decays across footprint sizes. Hover
+          any data point or legend label to preview the 4-panel layout.</p>
         <div class="toolbar" style="justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <span style="font-weight:800; font-size:0.84rem;">Metric:</span>
-            <button class="filter-btn scale-metric-btn active" data-metric="density">Total Density (fF/&micro;m&sup2;)</button>
+            <button class="filter-btn scale-metric-btn active" data-metric="density">Total Density
+              (fF/&micro;m&sup2;)</button>
             <button class="filter-btn scale-metric-btn" data-metric="density_per_layer">Density / Layer</button>
             <button class="filter-btn scale-metric-btn" data-metric="c_total_ff">Total Capacitance (fF)</button>
           </div>
@@ -192,16 +217,21 @@
 
       <div class="section-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0;">Coupling Component Breakdown (<i>C</i><sub>lat</sub> / <i>C</i><sub>area</sub> / <i>C</i><sub>fringe</sub>)</h2>
+          <h2 style="margin:0;">Coupling Component Breakdown (<i>C</i><sub>lat</sub> / <i>C</i><sub>area</sub> /
+            <i>C</i><sub>fringe</sub>)</h2>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <button class="btn-mini" onclick="setZoom('breakdown', -0.25)">Zoom -</button>
-            <span id="breakdown-zoom-lbl" class="mono" style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
+            <span id="breakdown-zoom-lbl" class="mono"
+              style="font-size:0.78rem; min-width:42px; text-align:center;">100%</span>
             <button class="btn-mini" onclick="setZoom('breakdown', 0.25)">Zoom +</button>
             <button class="btn-mini" onclick="setZoom('breakdown', 0)">Reset</button>
-            <button class="btn-mini" onclick="exportChartSvg('#breakdown-chart svg', 'momcap_coupling_breakdown.svg')">Save SVG</button>
+            <button class="btn-mini"
+              onclick="exportChartSvg('#breakdown-chart svg', 'momcap_coupling_breakdown.svg')">Save SVG</button>
           </div>
         </div>
-        <p class="section-sub">Aligned combs derive 81–87% from lateral flux (<i>C</i><sub>lat</sub>), whereas alternating fractals shift 21–28% into vertical <i>C</i><sub>area</sub> and 28–31% into <i>C</i><sub>fringe</sub>. Hover any row to preview its 4-panel layout.</p>
+        <p class="section-sub">Aligned combs derive 81–87% from lateral flux (<i>C</i><sub>lat</sub>), whereas
+          alternating fractals shift 21–28% into vertical <i>C</i><sub>area</sub> and 28–31% into
+          <i>C</i><sub>fringe</sub>. Hover any row to preview its 4-panel layout.</p>
         <div class="toolbar">
           <span style="font-weight:800; font-size:0.84rem;">Footprint:</span>
           <button class="filter-btn brk-size-btn active" data-size="10">10&times;10 &micro;m</button>
@@ -226,10 +256,21 @@
 
   <!-- IMAGE LIGHTBOX MODAL -->
   <div id="img-modal" class="modal-backdrop" style="display:none;">
-    <div class="modal-card" style="max-width:720px;">
+    <div class="modal-card" style="max-width:860px; width:95%;">
       <div class="modal-head">
         <h3 id="img-modal-title" style="margin:0;">Layout Preview</h3>
-        <button id="close-img-btn" class="btn-mini">Close</button>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button class="btn-mini" onclick="downloadModalPng(600)">Save 600 DPI PNG</button>
+          <button class="btn-mini" onclick="downloadModalPng(1200)">Save 1200 DPI PNG</button>
+          <button id="close-img-btn" class="btn-mini">Close</button>
+        </div>
+      </div>
+      <div class="toolbar" style="margin:10px 16px 0; justify-content:center;">
+        <button class="filter-btn subplot-btn active" data-panel="-1" onclick="selectSubplot(-1)">All 4 Panels</button>
+        <button class="filter-btn subplot-btn" data-panel="0" onclick="selectSubplot(0)">1. Combined</button>
+        <button class="filter-btn subplot-btn" data-panel="1" onclick="selectSubplot(1)">2. M1 + V1</button>
+        <button class="filter-btn subplot-btn" data-panel="2" onclick="selectSubplot(2)">3. M2 + V2</button>
+        <button class="filter-btn subplot-btn" data-panel="3" onclick="selectSubplot(3)">4. M3</button>
       </div>
       <div id="img-modal-body" class="modal-body" style="text-align:center;"></div>
     </div>
@@ -240,4 +281,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

@@ -55,10 +55,10 @@ async function fetchGithubStars() {
       const el = document.getElementById('github-star-count');
       if (el && typeof d.stargazers_count === 'number') el.textContent = d.stargazers_count;
     }
-  } catch (_) {}
+  } catch (_) { }
 }
 
-window.setZoom = function(key, delta) {
+window.setZoom = function (key, delta) {
   chartZoom[key] = delta === 0 ? 1.0 : Math.min(2.5, Math.max(0.5, chartZoom[key] + delta));
   document.getElementById(`${key}-zoom-lbl`).textContent = `${Math.round(chartZoom[key] * 100)}%`;
   const svg = document.querySelector(`#${key}-chart svg`);
@@ -83,7 +83,7 @@ function getLayoutImage(topology) {
   return null;
 }
 
-window.showHoverPreview = function(topology, ev, subtitle) {
+window.showHoverPreview = function (topology, ev, subtitle) {
   const box = document.getElementById('hover-preview');
   const img = getLayoutImage(topology);
   if (!img) {
@@ -101,7 +101,7 @@ window.showHoverPreview = function(topology, ev, subtitle) {
   moveHoverPreview(ev);
 };
 
-window.moveHoverPreview = function(ev) {
+window.moveHoverPreview = function (ev) {
   const box = document.getElementById('hover-preview');
   if (box.style.display === 'none') return;
   const pad = 16;
@@ -116,7 +116,7 @@ window.moveHoverPreview = function(ev) {
   box.style.top = `${y}px`;
 };
 
-window.hideHoverPreview = function() {
+window.hideHoverPreview = function () {
   document.getElementById('hover-preview').style.display = 'none';
 };
 
@@ -182,7 +182,7 @@ function renderDatabase() {
   }).join('');
 }
 
-window.toggleCompare = function(key, cb) {
+window.toggleCompare = function (key, cb) {
   if (cb.checked) {
     if (compareList.length >= 3) {
       cb.checked = false;
@@ -377,7 +377,7 @@ function renderPareto() {
   `;
 }
 
-window.showParetoDetail = function(idx) {
+window.showParetoDetail = function (idx) {
   const p = DATA.pareto[idx];
   const box = document.getElementById('bubble-detail');
   box.style.display = 'block';
@@ -536,13 +536,132 @@ function openCompareModal() {
   modal.style.display = 'flex';
 }
 
-window.openImageModal = function(title, src) {
-  document.getElementById('img-modal-title').textContent = title + ' (20×20 µm, 4-Panel)';
-  document.getElementById('img-modal-body').innerHTML = `<img src="${src}" alt="${title}" style="max-width:100%; max-height:70vh; border:2px solid #151b20;">`;
+let modalImgState = { title: '', src: '', panel: -1, imgObj: null };
+const PANEL_COORDS = [
+  { name: 'Combined (All Layers + Vias)', sx: 16, sy: 60, sw: 800, sh: 800 },
+  { name: 'M1 + V1', sx: 832, sy: 60, sw: 800, sh: 800 },
+  { name: 'M2 + V2', sx: 16, sy: 920, sw: 800, sh: 800 },
+  { name: 'M3', sx: 832, sy: 920, sw: 800, sh: 800 },
+];
+
+window.openImageModal = function (title, src) {
+  modalImgState = { title, src, panel: -1, imgObj: null };
+  document.getElementById('img-modal-title').textContent = title + ' (20×20 µm)';
   document.getElementById('img-modal').style.display = 'flex';
+  const img = new Image();
+  img.onload = () => {
+    modalImgState.imgObj = img;
+    selectSubplot(-1);
+  };
+  img.src = src;
 };
 
-window.exportChartSvg = function(selector, filename) {
+window.selectSubplot = function (panelIdx) {
+  modalImgState.panel = panelIdx;
+  document.querySelectorAll('.subplot-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.panel) === panelIdx);
+  });
+  const body = document.getElementById('img-modal-body');
+  const img = modalImgState.imgObj;
+  if (!img) return;
+
+  if (panelIdx === -1) {
+    body.innerHTML = `
+      <p style="margin:0 0 8px; font-size:0.82rem; opacity:0.8;">Click any of the 4 quadrants below (or use the buttons above) to zoom into an individual layer subplot.</p>
+      <img id="modal-4panel-img" src="${modalImgState.src}" alt="${modalImgState.title}" style="max-width:100%; max-height:66vh; border:2px solid #151b20; cursor:zoom-in;" onclick="handle4PanelClick(event)">
+    `;
+  } else {
+    const p = PANEL_COORDS[panelIdx];
+    const scaleX = img.naturalWidth / 1648;
+    const scaleY = img.naturalHeight / 1736;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(p.sw * scaleX);
+    canvas.height = Math.round(p.sh * scaleY);
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, p.sx * scaleX, p.sy * scaleY, p.sw * scaleX, p.sh * scaleY, 0, 0, canvas.width, canvas.height);
+    body.innerHTML = `
+      <p style="margin:0 0 8px; font-size:0.84rem; font-weight:700;">${p.name} — Click image to return to 4-panel view</p>
+      <img src="${canvas.toDataURL('image/png')}" alt="${modalImgState.title} ${p.name}" style="max-width:100%; max-height:66vh; border:2px solid #151b20; image-rendering:pixelated; cursor:zoom-out;" onclick="selectSubplot(-1)">
+    `;
+  }
+};
+
+window.handle4PanelClick = function (ev) {
+  const rect = ev.target.getBoundingClientRect();
+  const rx = (ev.clientX - rect.left) / rect.width;
+  const ry = (ev.clientY - rect.top) / rect.height;
+  const col = rx < 0.5 ? 0 : 1;
+  const row = ry < 0.5 ? 0 : 1;
+  selectSubplot(row * 2 + col);
+};
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    c ^= bytes[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function injectPngDpi(pngBytes, dpi) {
+  const ppm = Math.round(dpi / 0.0254);
+  const phys = new Uint8Array(21);
+  const dv = new DataView(phys.buffer);
+  dv.setUint32(0, 9);
+  phys[4] = 112; phys[5] = 72; phys[6] = 89; phys[7] = 115; // pHYs
+  dv.setUint32(8, ppm);
+  dv.setUint32(12, ppm);
+  phys[16] = 1; // meters
+  dv.setUint32(17, crc32(phys.slice(4, 17)));
+  // Insert after IHDR (8 byte signature + 25 byte IHDR = 33)
+  const out = new Uint8Array(pngBytes.length + phys.length);
+  out.set(pngBytes.slice(0, 33), 0);
+  out.set(phys, 33);
+  out.set(pngBytes.slice(33), 33 + phys.length);
+  return out;
+}
+
+window.downloadModalPng = function (dpi) {
+  const img = modalImgState.imgObj;
+  if (!img) return;
+  const pIdx = modalImgState.panel;
+  const targetPx = dpi >= 1200 ? 3200 : 2400;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+
+  if (pIdx === -1) {
+    const aspect = img.naturalHeight / img.naturalWidth;
+    canvas.width = targetPx;
+    canvas.height = Math.round(targetPx * aspect);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  } else {
+    const p = PANEL_COORDS[pIdx];
+    const scaleX = img.naturalWidth / 1648;
+    const scaleY = img.naturalHeight / 1736;
+    canvas.width = targetPx;
+    canvas.height = targetPx;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, p.sx * scaleX, p.sy * scaleY, p.sw * scaleX, p.sh * scaleY, 0, 0, targetPx, targetPx);
+  }
+
+  canvas.toBlob(async blob => {
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    const withDpi = injectPngDpi(buf, dpi);
+    const outBlob = new Blob([withDpi], { type: 'image/png' });
+    const url = URL.createObjectURL(outBlob);
+    const a = document.createElement('a');
+    const suffix = pIdx === -1 ? '4panel' : `panel${pIdx + 1}`;
+    a.href = url;
+    a.download = `${modalImgState.title}_${suffix}_${dpi}dpi.png`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, 'image/png');
+};
+
+window.exportChartSvg = function (selector, filename) {
   const svg = document.querySelector(selector);
   if (!svg) return;
   const serializer = new XMLSerializer();
