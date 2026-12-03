@@ -238,12 +238,11 @@ def render_gds_4panel(
         lbl2 = f"{layers[1].name} + {vias[1].name}" if len(vias) >= 2 else layers[1].name
         panels.append((lbl2, vis2))
     else:
-        panels.append((layers[0].name, {_lpair(0)}))
+        panels.append(("M2 (N/A in 1L)", set()))
     if len(layers) >= 3:
         panels.append((layers[2].name, {_lpair(2)}))
     else:
-        idx_last = len(layers) - 1
-        panels.append((layers[idx_last].name, {_lpair(idx_last)}))
+        panels.append((f"M3 (N/A in {len(layers)}L)", set()))
 
     out = Path(out_png).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -269,24 +268,35 @@ def render_gds_4panel(
     with tempfile.TemporaryDirectory(prefix="momcap_4panel_") as tmpdir:
         tmp = Path(tmpdir)
         for idx, (title, vis) in enumerate(panels):
-            sub_png = render_gds_to_image(
-                gds_path=gds_path,
-                out_png=tmp / f"panel_{idx}.png",
-                stackup=stackup,
-                width=panel_size,
-                height=panel_size,
-                white_background=white_background,
-                klayout_cmd=klayout_cmd,
-                visible_layers=vis,
-                theme=theme,
-            )
             col = idx % 2
             row = idx // 2
             x0 = pad + col * (panel_size + pad)
             y0 = pad + row * (panel_size + header_h + pad)
             draw.text((x0 + 8, y0 + 8), title, fill=fg, font=font)
-            with Image.open(sub_png) as im:
-                canvas.paste(im.convert("RGB"), (x0, y0 + header_h))
+            if vis is not None and len(vis) == 0:
+                msg = "Not in stackup"
+                bbox = draw.textbbox((0, 0), msg, font=font)
+                tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+                draw.text(
+                    (x0 + (panel_size - tw) // 2, y0 + header_h + (panel_size - th) // 2),
+                    msg,
+                    fill=(140, 135, 125),
+                    font=font,
+                )
+            else:
+                sub_png = render_gds_to_image(
+                    gds_path=gds_path,
+                    out_png=tmp / f"panel_{idx}.png",
+                    stackup=stackup,
+                    width=panel_size,
+                    height=panel_size,
+                    white_background=white_background,
+                    klayout_cmd=klayout_cmd,
+                    visible_layers=vis,
+                    theme=theme,
+                )
+                with Image.open(sub_png) as im:
+                    canvas.paste(im.convert("RGB"), (x0, y0 + header_h))
             draw.rectangle([x0, y0 + header_h, x0 + panel_size - 1, y0 + header_h + panel_size - 1], outline=border_rgb, width=2)
 
     canvas.save(out)
