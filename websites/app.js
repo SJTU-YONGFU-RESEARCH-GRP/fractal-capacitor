@@ -37,7 +37,7 @@ const SCALING_PALETTE = [
 ];
 
 async function init() {
-  const res = await fetch('data/momcap_data.json');
+  const res = await fetch('data/momcap_data.json?v=2');
   DATA = await res.json();
   setupTabs();
   setupDatabaseControls();
@@ -581,7 +581,7 @@ function renderScaling() {
     });
     const ly = pad.t + 14 + idx * 18;
     legend += `<line x1="${pad.l + pw + 12}" y1="${ly}" x2="${pad.l + pw + 30}" y2="${ly}" stroke="${col}" stroke-width="2.8" ${dash}/>`;
-    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.2" font-family="JetBrains Mono, monospace" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '20µm layout')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">${topo}</text>`;
+    legend += `<text x="${pad.l + pw + 36}" y="${ly + 4}" font-size="10.2" font-family="Inter, sans-serif" font-weight="600" style="cursor:pointer" onmouseenter="showHoverPreview('${topo}', event, '20µm layout')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">${getDisplayName(topo)}</text>`;
   });
 
   const yTitleMap = {
@@ -640,7 +640,7 @@ function renderBreakdown() {
     const sub = `Lat ${r.pct_lat}% · Area ${r.pct_area}% · Fringe ${r.pct_fringe}%`;
     return `
       <g style="cursor:pointer" onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
-        <text x="${pad.l - 8}" y="${y + h - 4}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace">${r.topology}</text>
+        <text x="${pad.l - 8}" y="${y + h - 4}" text-anchor="end" font-size="10.5" font-family="Inter, sans-serif" font-weight="600">${getDisplayName(r.topology)}</text>
         <rect x="${pad.l}" y="${y}" width="${wLat}" height="${h}" fill="#22bfd7" stroke="#151b20" stroke-width="1"/>
         ${r.pct_lat >= 12 ? `<text x="${pad.l + wLat / 2}" y="${y + h - 4}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${r.pct_lat.toFixed(0)}%</text>` : ''}
         <rect x="${pad.l + wLat}" y="${y}" width="${wArea}" height="${h}" fill="#ffc83e" stroke="#151b20" stroke-width="1"/>
