@@ -66,6 +66,13 @@
   - [3L `decl_saddle_7col_tight_3L` (20×20 µm)](#3l-decl_saddle_7col_tight_3l-2020-µm)
   - [3L `decl_uct_comb_mir_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_mir_zalign_3l-2020-µm)
   - [3L `decl_uct_comb_8x8_2x2_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_8x8_2x2_zalign_3l-2020-µm)
+  - [3L `decl_uct_4x4_bar_zalign_3L` (20×20 µm)](#3l-decl_uct_4x4_bar_zalign_3l-2020-µm)
+  - [3L `decl_uct_5x5_sparse_zalign_3L` (20×20 µm)](#3l-decl_uct_5x5_sparse_zalign_3l-2020-µm)
+  - [3L `decl_uct_4x4_comb_zalign_3L` (20×20 µm)](#3l-decl_uct_4x4_comb_zalign_3l-2020-µm)
+  - [3L `decl_uct_comb_1x1_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_1x1_zalign_3l-2020-µm)
+  - [3L `decl_uct_comb_8x8_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_8x8_zalign_3l-2020-µm)
+  - [3L `decl_uct_comb_10x10_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_10x10_zalign_3l-2020-µm)
+  - [3L `decl_uct_comb_12x12_zalign_3L` (20×20 µm)](#3l-decl_uct_comb_12x12_zalign_3l-2020-µm)
 
 ---
 
@@ -497,3 +504,38 @@ Declarative-IR (`unit_cell_tiling`, `6x6` interdigitated comb, `nx=1`, `ny=2`, `
 Declarative-IR (`unit_cell_tiling`, `8x8` interdigitated comb, `nx=2`, `ny=2`, `z_invert_odd=false`, `replicate_layers=true`) aligned-Z 2x2-tiled high-Q comb; achieves `0.691 fF/µm²` (`0.230 fF/µm²/L`) with `Q@5GHz = 89579.8`, `C/Csub = 16.9`, and `hv_gain = 0.002672`.
 
 ![3L `decl_uct_comb_8x8_2x2_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_8x8_2x2_zalign_3L_20um.png)
+
+### 3L `decl_uct_4x4_bar_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `4x4` parallel bars, `z_invert_odd=false`, `replicate_layers=true`) ultra-high-Q aligned-Z bar pair; achieves `0.190 fF/µm²` (`0.063 fF/µm²/L`) with `Q@5GHz = 321568.6` (`hv_gain = 0.000468`).
+
+![3L `decl_uct_4x4_bar_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_4x4_bar_zalign_3L_20um.png)
+
+### 3L `decl_uct_5x5_sparse_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `5x5` sparse L-comb, `z_invert_odd=false`, `replicate_layers=true`) ultra-high-Q aligned-Z comb; achieves `0.331 fF/µm²` (`0.110 fF/µm²/L`) with `Q@5GHz = 219838.3` (`hv_gain = 0.000471`).
+
+![3L `decl_uct_5x5_sparse_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_5x5_sparse_zalign_3L_20um.png)
+
+### 3L `decl_uct_4x4_comb_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `4x4` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z comb; achieves `1.053 fF/µm²` (`0.351 fF/µm²/L`, +8.7% over `fingers_alternating`) with `Q@5GHz = 96830.5` (`hv_gain = 0.004595`).
+
+![3L `decl_uct_4x4_comb_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_4x4_comb_zalign_3L_20um.png)
+
+### 3L `decl_uct_comb_1x1_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `6x6` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z comb; achieves `1.208 fF/µm²` (`0.403 fF/µm²/L`, +22.8% over `fingers_alternating`) with `Q@5GHz = 80308.1` (`hv_gain = 0.003673`).
+
+![3L `decl_uct_comb_1x1_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_1x1_zalign_3L_20um.png)
+
+### 3L `decl_uct_comb_8x8_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `8x8` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z comb; achieves `1.280 fF/µm²` (`0.427 fF/µm²/L`, +22.2% over `fingers_alternating`) with `Q@5GHz = 72672.2` (`hv_gain = 0.001880`).
+
+![3L `decl_uct_comb_8x8_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_8x8_zalign_3L_20um.png)
+
+### 3L `decl_uct_comb_10x10_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `10x10` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z comb; achieves `1.335 fF/µm²` (`0.445 fF/µm²/L`, +13.5% over `fingers_alternating`) with `Q@5GHz = 66994.9` (`hv_gain = 0.001380`).
+
+![3L `decl_uct_comb_10x10_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_10x10_zalign_3L_20um.png)
+
+### 3L `decl_uct_comb_12x12_zalign_3L` (20×20 µm)
+Declarative-IR (`unit_cell_tiling`, `12x12` interdigitated comb, `z_invert_odd=false`, `replicate_layers=true`) high-Q aligned-Z comb; achieves `1.379 fF/µm²` (`0.460 fF/µm²/L`, +10.8% over `fingers_alternating`) with `Q@5GHz = 62460.2` (`hv_gain = 0.001570`).
+
+![3L `decl_uct_comb_12x12_zalign_3L` (20×20 µm)](outputs/scaling/images/3L_decl_uct_comb_12x12_zalign_3L_20um.png)
