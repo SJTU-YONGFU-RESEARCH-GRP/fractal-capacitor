@@ -1,4 +1,0 @@
-|  | TABLE I |  |
-| --- | --- | --- |
-| SUMMARY TABLE | OF TRADITIONAL | AND THE |
-| PROPOSED | FRACTAL | PATTERNS |

@@ -3,3 +3,6 @@ outputs/scaling/gds/3L_cross_alternating_100um.gds
 outputs/scaling/gds/3L_hilbert_alternating_100um.gds
 outputs/scaling/gds/3L_peano_alternating_100um.gds
 outputs/scaling/gds/3L_voxel_woven_100um.gds
+
+# Private publications repo (tracked separately in fractal-capacitor-publications)
+publications/
