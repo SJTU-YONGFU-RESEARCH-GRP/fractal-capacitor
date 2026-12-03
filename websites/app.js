@@ -44,6 +44,18 @@ async function init() {
   renderPareto();
   renderScaling();
   renderBreakdown();
+  fetchGithubStars();
+}
+
+async function fetchGithubStars() {
+  try {
+    const r = await fetch('https://api.github.com/repos/SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor');
+    if (r.ok) {
+      const d = await r.json();
+      const el = document.getElementById('github-star-count');
+      if (el && typeof d.stargazers_count === 'number') el.textContent = d.stargazers_count;
+    }
+  } catch (_) {}
 }
 
 window.setZoom = function(key, delta) {
