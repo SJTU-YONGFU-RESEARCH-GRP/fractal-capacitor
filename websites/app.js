@@ -169,7 +169,9 @@ function renderDatabase() {
     const checked = compareList.includes(key) ? 'checked' : '';
     const aiBadge = r.is_ai ? `<span class="tag tag-cyan" style="margin-left:6px;font-size:0.7rem;">AI IR</span>` : '';
     const sub = `${r.density.toFixed(3)} fF/µm² · Q=${r.q_5ghz.toLocaleString()}`;
-    return `<tr onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
+    const imgSrc = getLayoutImage(r.topology);
+    const rowClick = imgSrc ? `onclick="openImageModal('${r.topology}', '${imgSrc}')"` : '';
+    return `<tr style="${imgSrc ? 'cursor:pointer;' : ''}" ${rowClick} onmouseenter="showHoverPreview('${r.topology}', event, '${sub}')" onmousemove="moveHoverPreview(event)" onmouseleave="hideHoverPreview()">
       <td><span class="mono" style="font-weight:700;">${r.topology}</span>${aiBadge}</td>
       <td class="mono">${r.c_total_ff.toFixed(1)}</td>
       <td class="mono" style="font-weight:700;">${r.density.toFixed(3)}</td>
@@ -177,7 +179,7 @@ function renderDatabase() {
       <td class="mono">${r.r_series_ohm.toFixed(3)}</td>
       <td class="mono">${r.q_5ghz.toLocaleString()}</td>
       <td class="mono">${r.c_csub_ratio.toFixed(1)}</td>
-      <td><input type="checkbox" ${checked} onchange="toggleCompare('${key}', this)"></td>
+      <td onclick="event.stopPropagation()"><input type="checkbox" ${checked} onchange="toggleCompare('${key}', this)"></td>
     </tr>`;
   }).join('');
 }
@@ -324,6 +326,11 @@ function renderPareto() {
   if (paretoDs === 'ai') pts = pts.filter(p => p.is_ai);
   else if (paretoDs === 'baseline') pts = pts.filter(p => !p.is_ai);
   if (paretoOnly) pts = pts.filter(p => p.is_pareto);
+
+  if (pts.length === 0) {
+    document.getElementById('pareto-chart').innerHTML = '<p style="padding:24px; text-align:center; font-weight:700;">No designs match the selected filter.</p>';
+    return;
+  }
 
   const W = 820, H = 430, pad = { l: 74, r: 28, t: 24, b: 52 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
@@ -548,10 +555,17 @@ window.openImageModal = function (title, src) {
   modalImgState = { title, src, panel: -1, imgObj: null };
   document.getElementById('img-modal-title').textContent = title + ' (20×20 µm)';
   document.getElementById('img-modal').style.display = 'flex';
+  document.querySelectorAll('.subplot-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.panel) === -1);
+  });
+  document.getElementById('img-modal-body').innerHTML = `
+    <p style="margin:0 0 8px; font-size:0.82rem; opacity:0.8;">Click any of the 4 quadrants below (or use the buttons above) to zoom into an individual layer subplot.</p>
+    <img id="modal-4panel-img" src="${src}" alt="${title}" style="max-width:100%; max-height:66vh; border:2px solid #151b20; cursor:zoom-in;" onclick="handle4PanelClick(event)">
+  `;
   const img = new Image();
   img.onload = () => {
     modalImgState.imgObj = img;
-    selectSubplot(-1);
+    if (modalImgState.panel !== -1) selectSubplot(modalImgState.panel);
   };
   img.src = src;
 };
@@ -563,7 +577,6 @@ window.selectSubplot = function (panelIdx) {
   });
   const body = document.getElementById('img-modal-body');
   const img = modalImgState.imgObj;
-  if (!img) return;
 
   if (panelIdx === -1) {
     body.innerHTML = `
@@ -571,6 +584,7 @@ window.selectSubplot = function (panelIdx) {
       <img id="modal-4panel-img" src="${modalImgState.src}" alt="${modalImgState.title}" style="max-width:100%; max-height:66vh; border:2px solid #151b20; cursor:zoom-in;" onclick="handle4PanelClick(event)">
     `;
   } else {
+    if (!img) return;
     const p = PANEL_COORDS[panelIdx];
     const scaleX = img.naturalWidth / 1648;
     const scaleY = img.naturalHeight / 1736;
