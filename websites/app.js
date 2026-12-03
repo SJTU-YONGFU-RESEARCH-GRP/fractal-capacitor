@@ -246,10 +246,12 @@ function renderGallery() {
     return { ...x, score };
   }).sort((a, b) => b.score - a.score);
 
-  document.getElementById('ai-gallery-grid').innerHTML = scored.map((item, idx) => `
+  document.getElementById('ai-gallery-grid').innerHTML = scored.map((item, idx) => {
+    const imgSrc = item.image.startsWith('assets/images/') ? item.image : `assets/images/${item.image}`;
+    return `
     <div class="gallery-card">
-      <div class="gallery-thumb" onclick="openImageModal('${item.topology}', '${item.image}')">
-        <img src="${item.image}" alt="${item.topology} 20um layout" loading="lazy">
+      <div class="gallery-thumb" onclick="openImageModal('${item.topology}', '${imgSrc}')">
+        <img src="${imgSrc}" alt="${item.topology} 20um layout" loading="lazy">
       </div>
       <div class="gallery-body">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -265,7 +267,8 @@ function renderGallery() {
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function setupBenchmarkControls() {

@@ -5768,7 +5768,7 @@
     },
     {
       "topology": "native_pitch_comb",
-      "image": "3L_native_pitch_comb_20um.png",
+      "image": "assets/images/3L_native_pitch_comb_20um.png",
       "density": 1.5134,
       "density_per_layer": 0.50448,
       "q_5ghz": 5773.12,
@@ -5785,7 +5785,7 @@
     },
     {
       "topology": "kaust_woven",
-      "image": "3L_kaust_woven_20um.png",
+      "image": "assets/images/3L_kaust_woven_20um.png",
       "density": 1.3602,
       "density_per_layer": 0.45341,
       "q_5ghz": 33957.66,
@@ -5802,7 +5802,7 @@
     },
     {
       "topology": "decl_chebyshev_zero_jitter_3L",
-      "image": "3L_decl_chebyshev_zero_jitter_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_zero_jitter_3L_20um.png",
       "density": 2.4098,
       "density_per_layer": 0.80326,
       "q_5ghz": 692.14,
@@ -5819,7 +5819,7 @@
     },
     {
       "topology": "decl_chebyshev_7col_3L",
-      "image": "3L_decl_chebyshev_7col_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_7col_3L_20um.png",
       "density": 1.6467,
       "density_per_layer": 0.5489,
       "q_5ghz": 3180.98,
@@ -5836,7 +5836,7 @@
     },
     {
       "topology": "decl_chebyshev_8col_tight_3L",
-      "image": "3L_decl_chebyshev_8col_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_8col_tight_3L_20um.png",
       "density": 1.6504,
       "density_per_layer": 0.55013,
       "q_5ghz": 3313.79,
@@ -5853,7 +5853,7 @@
     },
     {
       "topology": "decl_chebyshev_tight_3L",
-      "image": "3L_decl_chebyshev_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_tight_3L_20um.png",
       "density": 2.4071,
       "density_per_layer": 0.80238,
       "q_5ghz": 697.97,
@@ -5870,7 +5870,7 @@
     },
     {
       "topology": "decl_chebyshev_9col_tight_3L",
-      "image": "3L_decl_chebyshev_9col_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_9col_tight_3L_20um.png",
       "density": 1.5546,
       "density_per_layer": 0.5182,
       "q_5ghz": 3538.86,
@@ -5887,7 +5887,7 @@
     },
     {
       "topology": "decl_chebyshev_2col_tight_3L",
-      "image": "3L_decl_chebyshev_2col_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_2col_tight_3L_20um.png",
       "density": 2.2574,
       "density_per_layer": 0.75246,
       "q_5ghz": 1275.63,
@@ -5904,7 +5904,7 @@
     },
     {
       "topology": "decl_chebyshev_3col_tight_3L",
-      "image": "3L_decl_chebyshev_3col_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_3col_tight_3L_20um.png",
       "density": 2.1769,
       "density_per_layer": 0.72564,
       "q_5ghz": 1735.25,
@@ -5921,7 +5921,7 @@
     },
     {
       "topology": "decl_chebyshev_5col_tight_3L",
-      "image": "3L_decl_chebyshev_5col_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_5col_tight_3L_20um.png",
       "density": 1.9002,
       "density_per_layer": 0.63339,
       "q_5ghz": 2541.19,
@@ -5938,7 +5938,7 @@
     },
     {
       "topology": "decl_chebyshev_4col_tight_3L",
-      "image": "3L_decl_chebyshev_4col_tight_3L_20um.png",
+      "image": "assets/images/3L_decl_chebyshev_4col_tight_3L_20um.png",
       "density": 2.0888,
       "density_per_layer": 0.69627,
       "q_5ghz": 2121.87,
