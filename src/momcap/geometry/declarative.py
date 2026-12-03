@@ -1159,6 +1159,12 @@ def _compile_field_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capacito
                 return sum(math.cos(14.0 * (px_n * math.cos(2.0 * math.pi * k / 5.0) + py_n * math.sin(2.0 * math.pi * k / 5.0))) for k in range(5))
             if fmode == "harmonic_comb":
                 return px_n + 0.25 * math.sin(4.0 * math.pi * py_n)
+            if fmode == "bessel_wave":
+                return math.cos(24.0 * r - 0.7854) / math.sqrt(r + 0.08) + 0.05 * px_n
+            if fmode == "lissajous_fm":
+                return math.cos(12.0 * math.pi * px_n + 0.5 * math.sin(4.0 * math.pi * py_n)) + 0.03 * py_n
+            if fmode == "sawtooth_fold":
+                return abs(((4.0 * px_n) % 2.0) - 1.0) + 0.02 * py_n
             return math.sin(8.0 * r)
 
         jitter = float(spec.get("jitter", 0.05))
@@ -1471,6 +1477,12 @@ def _compile_multigrid_mst(spec: dict[str, Any], stackup: StackupConfig) -> Capa
                         return sum(math.cos(14.0 * (px_n * math.cos(2.0 * math.pi * k / 5.0) + py_n * math.sin(2.0 * math.pi * k / 5.0))) for k in range(5))
                     if fmode == "harmonic_comb":
                         return px_n + 0.25 * math.sin(4.0 * math.pi * py_n)
+                    if fmode == "bessel_wave":
+                        return math.cos(24.0 * r - 0.7854) / math.sqrt(r + 0.08) + 0.05 * px_n
+                    if fmode == "lissajous_fm":
+                        return math.cos(12.0 * math.pi * px_n + 0.5 * math.sin(4.0 * math.pi * py_n)) + 0.03 * py_n
+                    if fmode == "sawtooth_fold":
+                        return abs(((4.0 * px_n) % 2.0) - 1.0) + 0.02 * py_n
                     return math.cos(4.0 * math.pi * px_n + py_n) + math.sin(4.0 * math.pi * py_n - px_n)
 
                 jitter_mg = float(spec.get("jitter", 0.04))
