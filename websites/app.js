@@ -482,12 +482,12 @@ function renderPareto() {
   for (const p of envSorted) {
     const px = sx(paretoXScale === 'log' ? Math.log10(Math.max(1e-3, p.density_per_layer)) : p.density_per_layer);
     const py = sy(paretoYScale === 'log' ? Math.log10(Math.max(1e-3, p[paretoY])) : p[paretoY]);
-    // In SVG y-coords (smaller py = larger value), upper hull keeps clockwise turns (cross <= 0)
+    // In SVG y-coords (smaller py = larger value), upper hull pops counter-clockwise / downward dips (cross <= 0)
     while (hullRaw.length >= 2) {
       const a = hullRaw[hullRaw.length - 2];
       const b = hullRaw[hullRaw.length - 1];
       const cross = (b.px - a.px) * (py - a.py) - (b.py - a.py) * (px - a.px);
-      if (cross >= 0) hullRaw.pop();
+      if (cross <= 0) hullRaw.pop();
       else break;
     }
     hullRaw.push({ px, py });
