@@ -601,7 +601,7 @@ function renderScaling() {
   });
   const W = 860, H = Math.max(390, 64 + topoKeys.length * 19), pad = { l: 78, r: 210, t: 24, b: 50 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-  const sizes = [10, 20, 50, 100];
+  const sizes = [10, 20, 35, 50, 100];
 
   const xRaw = sizes.map(s => scaleXScale === 'log' ? Math.log10(s) : s);
   const xMin = Math.min(...xRaw), xMax = Math.max(...xRaw);
@@ -675,7 +675,9 @@ function renderBreakdown() {
     'cross_aligned', 'cross_alternating',
     'decl_cross_lattice_3L', 'decl_meander_weave_3L', 'decl_hilbert_dual_3L', 'decl_mortise_tenon_3L',
     'decl_chebyshev_zero_jitter_3L', 'decl_chebyshev_4col_tight_3L',
-    'decl_moire_6col_tight_3L', 'decl_saddle_7col_tight_3L'
+    'decl_moire_6col_tight_3L', 'decl_saddle_7col_tight_3L',
+    'decl_uct_4x4_bar_zalign_3L', 'decl_uct_htree_6x6_zalign_3L',
+    'decl_uct_spiral_7x7_zalign_3L', 'decl_uct_s_interlock_7x7_3L'
   ];
   let rows = DATA.scaling.filter(r => r.num_layers === 3 && r.target_um === brkSize);
   if (brkSet === 'key') rows = rows.filter(r => keyTopos.includes(r.topology));

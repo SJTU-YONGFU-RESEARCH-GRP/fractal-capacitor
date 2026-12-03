@@ -194,6 +194,40 @@ def check_drc(
                     message=f"'-' terminal has {minus_islands} disconnected components",
                 )
             )
+        if any(r.terminal == "shield" for r in layout.rects):
+            shield_islands = _count_connected_components(layout, "shield", tol=tol)
+            if shield_islands > 1:
+                violations.append(
+                    DRCViolation(
+                        rule="FLOATING_ISLAND",
+                        message=f"'shield' terminal has {shield_islands} disconnected components",
+                    )
+                )
+
+    # 4. Port placement validation (when ports are declared)
+    for port in layout.ports:
+        if not (0 <= port.layer_idx < layout.num_layers):
+            violations.append(
+                DRCViolation(
+                    rule="PORT_LAYER",
+                    message=f"Port '{port.name}' layer_idx {port.layer_idx} out of bounds [0, {layout.num_layers - 1}]",
+                )
+            )
+            continue
+        on_metal = any(
+            r.terminal == port.terminal
+            and (r.x0 - tol) <= port.x <= (r.x1 + tol)
+            and (r.y0 - tol) <= port.y <= (r.y1 + tol)
+            for r in layout.rects_on_layer(port.layer_idx)
+        )
+        if not on_metal:
+            violations.append(
+                DRCViolation(
+                    rule="PORT_FLOATING",
+                    layer_name=stackup.layers[port.layer_idx].name,
+                    message=f"Port '{port.name}' ({port.terminal}) at ({port.x:.3f}, {port.y:.3f}) does not lie on matching metal",
+                )
+            )
 
     return DRCReport(
         passed=len(violations) == 0,

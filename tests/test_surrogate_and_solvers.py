@@ -100,3 +100,16 @@ def test_gds_and_solver_dry_run_export(tmp_path: Path) -> None:
         png_path = render_gds_to_image(gds_file, tmp_path / "test_cap.png", stackup=stk, width=640, height=480)
         assert png_path.exists()
         assert png_path.stat().st_size > 1000
+
+
+def test_surrogate_physical_invariants() -> None:
+    import math
+
+    stk = get_stackup_preset("freepdk45_m1_m3", num_layers=3)
+    layout = generate_finger_mom(stk, num_fingers=10, finger_length_um=5.0, z_mode="aligned")
+    res = evaluate_surrogate(layout, stk)
+    assert math.isclose(res.c_total_ff, res.c_lat_ff + res.c_area_ff + res.c_fringe_ff, rel_tol=1e-9)
+    assert res.c_area_ff == 0.0
+    assert res.r_series_ohm > 0.0 and res.c_sub_ff > 0.0
+    expected_q = 1.0 / (2.0 * math.pi * 5e9 * res.c_total_ff * 1e-15 * res.r_series_ohm)
+    assert math.isclose(res.q_factor(5e9), expected_q, rel_tol=1e-9)

@@ -177,16 +177,17 @@ def evaluate_surrogate(layout: CapacitorLayout, stackup: StackupConfig) -> Surro
                 elif diag > 0.0 and diag <= 3.0 * via_rule.min_spacing_um:
                     c_fringe += 0.25 * EPS0_FF_PER_UM * eps_ild * (h_ild / (1.0 + diag / via_rule.min_spacing_um))
 
-    # 3. Substrate parasitic capacitance C_sub (primarily bottom layer + unshielded upper area)
+    # 3. Substrate parasitic capacitance C_sub (sums both '+' and '-' areas;
+    #    uses stackup.eps_r_ild and geometry-blind 1/(k+1) lower-layer shielding weight)
     c_sub = 0.0
     for k in range(layout.num_layers):
         layer = stackup.layers[k]
-        # Higher layers are partially shielded by lower metal; simple 1/(k+1) shielding weight
         shield_weight = 1.0 / (k + 1)
         area_k = sum(r.area for r in layout.rects_on_layer(k) if r.terminal in ("+", "-"))
         c_sub += shield_weight * EPS0_FF_PER_UM * stackup.eps_r_ild * (area_k / layer.z_bottom_um)
 
-    # 4. Effective series resistance R_s (parallel combination across active layers + via R)
+    # 4. Effective series resistance R_s (lumped branch-parallel heuristic across layers + via R;
+    #    omits dielectric tan(delta), substrate loss R_sub, skin/proximity effects, and L_s/SRF)
     inv_r_sum = 0.0
     x0, y0, x1, y1 = layout.bbox
     span = max(x1 - x0, y1 - y0, 0.1)
@@ -196,7 +197,7 @@ def evaluate_surrogate(layout: CapacitorLayout, stackup: StackupConfig) -> Surro
             continue
         r_sq = stackup.layers[k].sheet_resistance_ohm_sq
         avg_w = sum(r.min_dim for r in rects_k) / len(rects_k)
-        # Effective parallel branch count scales with total metal width / avg_w
+        # Heuristic parallel branch count proportional to primitive rect count
         n_branches = max(1.0, len(rects_k) * 0.25)
         r_layer = r_sq * (span / max(avg_w, 1e-3)) / n_branches
         inv_r_sum += 1.0 / max(r_layer, 1e-6)
