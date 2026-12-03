@@ -6782,6 +6782,22 @@
       "q_5ghz": 34073.39,
       "c_csub_ratio": 32.429,
       "r_series_ohm": 0.01023
+    },
+    {
+      "topology": "samavati_koch",
+      "num_layers": 3,
+      "drc_passed": true,
+      "is_pareto": false,
+      "is_ai": false,
+      "family": "Space-Filling Curves & Trees",
+      "density_per_layer": 0.1629,
+      "density": 0.4887,
+      "q_5ghz": 53886.6,
+      "c_csub_ratio": 7.02,
+      "c_total_ff": 4.677,
+      "r_series_ohm": 0.1263,
+      "footprint_um2": 9.57,
+      "display_name": "Samavati Koch Fractal"
     }
   ],
   "catalog": [
@@ -10156,6 +10172,25 @@
       "is_pareto": true,
       "is_ai": true,
       "drc_ok": true
+    },
+    {
+      "topology": "samavati_koch",
+      "display_name": "Samavati Koch Fractal",
+      "image": "assets/images/3L_samavati_koch_20um.png",
+      "density": 0.4887,
+      "density_per_layer": 0.1629,
+      "q_5ghz": 53886.6,
+      "c_csub_ratio": 7.02,
+      "r_series_ohm": 0.1263,
+      "c_total_ff": 4.677,
+      "pct_lat": 70.6,
+      "pct_area": 0.0,
+      "pct_fringe": 29.4,
+      "novelty": 0.25,
+      "hv_gain": 0.0,
+      "is_pareto": false,
+      "is_ai": false,
+      "drc_ok": true
     }
   ],
   "literature": [
@@ -10359,7 +10394,8 @@
     "3L_voxel_woven_20um.png",
     "3L_wang_adaptive_cell_20um.png",
     "3L_wang_pillar_20um.png",
-    "3L_wang_sandwich_20um.png"
+    "3L_wang_sandwich_20um.png",
+    "3L_samavati_koch_20um.png"
   ],
   "display_names": {
     "fingers_alternating": "Interdigital Comb",
@@ -10454,6 +10490,7 @@
     "wang_pillar": "Pillar MOM Cell",
     "decl_uct_comb_24x24_zalign_3L": "Aligned-Z 24\u00d724 Comb Cell",
     "decl_uct_comb_36x36_zalign_3L": "Aligned-Z 36\u00d736 Comb Cell",
-    "decl_uct_comb_44x44_zalign_3L": "Aligned-Z 44\u00d744 Comb Cell"
+    "decl_uct_comb_44x44_zalign_3L": "Aligned-Z 44\u00d744 Comb Cell",
+    "samavati_koch": "Samavati Koch Fractal"
   }
 }
