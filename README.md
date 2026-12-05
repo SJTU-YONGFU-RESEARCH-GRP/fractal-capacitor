@@ -1,16 +1,32 @@
-# fractal-capacitor
+# fractal-capacitor (MOMCAP)
 
 [![GitHub](https://img.shields.io/badge/GitHub-fractal--capacitor-181717?logo=github)](https://github.com/SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor)
+[![Website](https://img.shields.io/badge/Website-MOMCAP%20Benchmark-22bfd7?logo=googlechrome&logoColor=white)](https://sjtu-yongfu-research-grp.github.io/fractal-capacitor/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-green?logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by/4.0/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776ab.svg)](https://www.python.org/downloads/)
 
-**Repository:** [SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor](https://github.com/SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor)
+**MOMCAP** is an open-source Python toolkit, declarative geometry IR, and agentic Pareto exploration benchmark for designing, verifying, and benchmarking 1-to-3-layer Metal-Oxide-Metal (MOM) capacitors across **Mixed-Signal** (capacitance density, substrate isolation) and **RF** ($Q$ @ 5 GHz, series resistance $R_s$) objectives.
 
-`momcap` is a Python library and exploration toolkit for designing, verifying, and benchmarking 1-to-3-layer fractal, interdigitated finger, and 3D-voxel Metal-Oxide-Metal (MOM) capacitors with DRC/connectivity checks, analytical/semi-empirical capacitance surrogate modeling, GDSII export, KLayout rendering, and EM solver backends (`openEMS`, `DeviceCAD`).
+- **Interactive Benchmark**: https://sjtu-yongfu-research-grp.github.io/fractal-capacitor/
+- **Repository**: https://github.com/SJTU-YONGFU-RESEARCH-GRP/fractal-capacitor
+- **License**: CC BY 4.0 (see [LICENSE](LICENSE))
+
+## TL;DR
+
+- **Technology & Stackup**: 45 nm FreePDK45 BEOL (`M1–M3`, $\varepsilon_r = 2.5$), with presets `freepdk45_m1_m3`, `freepdk45_m2_m4`, and `generic_3layer`
+- **Benchmark Scope**: 135 topologies in the 3D Pareto & literature benchmark, 94 DRC-clean layouts in the Capacitor Gallery, 230 multi-footprint scaling runs (`10×10 µm` to `100×100 µm`), and 13 literature baselines (1998–2026)
+- **Topology Families**: AI Declarative IR (`declarative.py`), Parallel & Vernier Combs, Woven & 3D Lattices, Space-Filling Curves & Trees, and Symmetric Spirals
+- **Multi-Objective Trade-offs**: Density per layer ($\text{fF}/\mu\text{m}^2/\text{L}$), RF quality factor ($Q$ @ 5 GHz), substrate isolation ($C_{\text{total}} / C_{\text{sub}}$), and **iso-Pareto geometric diversity** for IP protection and layout watermarking
+- **Verification & Backends**: Built-in DRC & 3D net connectivity (`check_drc`), analytical/semi-empirical surrogate (`evaluate_surrogate`), GDSII export (`gdstk`), headless KLayout rendering, and `openEMS` / `DeviceCAD` EM solver backends
 
 ## Table of contents
 
-- [Features](#features)
+- [Website & Benchmark Overview](#website--benchmark-overview)
+- [Sample Layouts](#sample-layouts)
+- [Evaluation and Baselines](#evaluation-and-baselines)
+  - [3-Layer 20×20 µm Benchmark Highlights](#3-layer-2020-m-benchmark-highlights)
+  - [Asymptotic Footprint Scaling (10×10 → 100×100 µm)](#asymptotic-footprint-scaling-1010--100100-m)
+  - [Literature Context (1998–2026)](#literature-context-19982026)
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
   - [1. Clone and install](#1-clone-and-install)
@@ -18,29 +34,116 @@
   - [3. Run the size-scaling study](#3-run-the-size-scaling-study)
   - [4. Python API](#4-python-api)
 - [Agent skill (`capacitor`)](#agent-skill-capacitor)
-- [Evaluation and baselines](#evaluation-and-baselines)
 - [Project layout](#project-layout)
 - [Development](#development)
 - [License](#license)
 
-## Features
+## Website & Benchmark Overview
 
-- **1–3 layer MOM topologies**:
-  - **Interdigitated fingers** (`generate_finger_mom`): `aligned`, `alternating`, and `staggered` multi-layer stacking modes.
-  - **Compact alternating comb** (`generate_compact_comb_mom`): `min_width` horizontal busbars + opposite-polarity outer fingers next to vertical via rails (beats `fingers_alternating` on $\text{density}/L$).
-  - **Via-tab alternating comb** (`generate_via_tab_comb_mom`): `min_width` vertical rails with corner via-landing tabs and guaranteed even finger count.
-  - **Multi-tab alternating comb** (`generate_multi_tab_comb_mom`): `min_width` vertical rails with distributed periodic via-landing tabs.
-  - **Dense-tab alternating comb** (`generate_dense_tab_comb_mom`): `min_width` vertical rails with tightest DRC-legal via-tab pitch (`pad_w + s_min`).
-  - **Native-pitch Vernier comb** (`generate_native_pitch_comb_mom`): packs each layer at its own native BEOL pitch (`M1` at `0.065/0.065 µm`, `M2–M3` at `0.070/0.070 µm`) for a 3D Vernier interweave, achieving #1 $\text{density}/L$ (`0.581 fF/µm²/L` at `100×100 µm`).
-  - **3D cross-layer via-wall comb** (`generate_via_wall_comb_mom`): `M1–VIA1–M2–VIA2–M3` vertical electrode walls throughout the active core harvesting via-to-via lateral capacitance through the ILD.
-  - **Dual interleaved spiral** (`generate_dual_spiral_mom`): 180°-symmetric non-comb dual rectangular spiral using each layer's native minimum pitch (`M1` at `0.065/0.065 µm`, `M2–M3` at `0.070/0.070 µm`) with alternating cross-layer polarity and dense-tab vertical rail strapping.
-  - **KAUST 3D over-under woven lattice** (`generate_kaust_woven_mom`): differential 3D interwoven weft/warp mesh (`M1`/`M3` horizontal, `M2` vertical) tied at staggered same-polarity checkerboard via nodes for ultra-low $R_s$ (`0.01 Ω`) and high $Q$.
-  - **KAUST complementary Hilbert-tree** (`generate_kaust_fractal_tree_mom`): central Signal spine interlocking with an outer Ground frame via `w_min`/`s_min` tree branches (`0` core vias) and alternating `M1–M3` polarity via `dense_tab` side rails.
-  - **Space-filling & interwoven fractals**: Hilbert (`generate_hilbert_mom`, `generate_hilbert_dense_mom` with `w_min`/`s_min` stride-4 interleaving, and 3-layer orthogonal `generate_hilbert_woven_mom`), Peano (`generate_peano_mom`), and Cross (`generate_cross_fractal_mom`).
-  - **3D voxel search**: Woven/checkerboard 3D voxel grids (`generate_voxel_mom`, `generate_3d_woven_grid`, `generate_3d_checkerboard_grid`) with simulated annealing optimization (`optimize_voxel_sa`).
-- **BEOL stackup presets**: `freepdk45_m1_m3`, `freepdk45_m2_m4`, and `generic_3layer` via `get_stackup_preset`.
-- **Verification & modeling**: Built-in DRC and net connectivity checks (`check_drc`) plus an analytical/semi-empirical surrogate (`evaluate_surrogate`) breaking down $C_{\text{lat}}$, $C_{\text{area}}$, $C_{\text{fringe}}$, $C_{\text{sub}}$, $R_s$, and $Q(f)$.
-- **GDSII & EM backends**: GDSII export (`export_gds` via `gdstk`), headless KLayout PNG rendering (`render_gds_to_image`), and job/script generation for `openEMS` and `DeviceCAD`.
+The [MOMCAP interactive benchmark](https://sjtu-yongfu-research-grp.github.io/fractal-capacitor/) (`websites/`) organizes all DRC-verified topologies into three interactive views:
+
+1. **Benchmark Table**: Sortable, searchable comparison across `10 µm`, `20 µm`, `50 µm`, and `100 µm` footprints covering $C_{\text{total}}$ (fF), Density ($\text{fF}/\mu\text{m}^2$), Density / Layer ($\text{fF}/\mu\text{m}^2/\text{L}$), $R_s$ ($\Omega$), $Q$ @ 5 GHz, and $C_{\text{total}} / C_{\text{sub}}$, with side-by-side comparison of up to 3 topologies and 4-panel layout previews.
+2. **Capacitor Gallery**: 94 unique DRC-clean topologies discovered through agentic exploration and declarative IR synthesis. Interactive preference sliders (Density / Layer, RF $Q$, Substrate Isolation, IP Novelty Score) highlight **iso-Pareto geometric diversity**—achieving near-identical SOTA density or $Q$ through distinct geometric motifs for IP protection, PDK differentiation, and layout watermarking.
+3. **Pareto & Scaling**:
+   - **3D Pareto Frontier**: Interactive 2D/3D Pareto envelope across Density / Layer, $Q$ @ 5 GHz, and $C_{\text{total}} / C_{\text{sub}}$ with linear/log axes and dataset filters (`Baseline / Literature` vs. `Agentic Design`).
+   - **Footprint Scaling (`10×10 → 100×100 µm`)**: Tracks asymptotic density convergence as busbar overhead decays across footprint sizes.
+   - **Coupling Component Breakdown ($C_{\text{lat}}$ / $C_{\text{area}}$ / $C_{\text{fringe}}$)**: Shows how aligned combs derive 80.9–81.0% of capacitance from lateral flux ($C_{\text{lat}}$), whereas alternating fractals shift 21–28% into vertical $C_{\text{area}}$ and 28–31% into $C_{\text{fringe}}$.
+
+## Sample Layouts
+
+Representative 3-layer (`20×20 µm`, `freepdk45_m1_m3`) 4-panel KLayout renders from the website gallery (`websites/assets/images/`):
+
+<table>
+  <tr>
+    <th>Chebyshev Zero-Jitter<br>(Peak Density / Layer)</th>
+    <th>Dual Hilbert L-System<br>(Fractal Agentic IR)</th>
+    <th>Lateral-Flux Comb<br>(Vernier Baseline)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="websites/assets/images/3L_decl_chebyshev_zero_jitter_3L_20um.png" alt="Chebyshev Zero-Jitter" width="260"/>
+      <div align="center"><code>decl_chebyshev_zero_jitter_3L</code></div>
+    </td>
+    <td align="center">
+      <img src="websites/assets/images/3L_decl_hilbert_dual_3L_20um.png" alt="Dual Hilbert L-System" width="260"/>
+      <div align="center"><code>decl_hilbert_dual_3L</code></div>
+    </td>
+    <td align="center">
+      <img src="websites/assets/images/3L_native_pitch_comb_20um.png" alt="Lateral-Flux Comb" width="260"/>
+      <div align="center"><code>native_pitch_comb</code></div>
+    </td>
+  </tr>
+  <tr>
+    <th>Dual Spiral<br>(Symmetric Spiral)</th>
+    <th>Woven Mesh<br>(Low-Rs 3D Lattice)</th>
+    <th>Hilbert Fractal (Aligned-Z)<br>(Ultra-High-Q Fractal)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="websites/assets/images/3L_dual_spiral_20um.png" alt="Dual Spiral" width="260"/>
+      <div align="center"><code>dual_spiral</code></div>
+    </td>
+    <td align="center">
+      <img src="websites/assets/images/3L_kaust_woven_20um.png" alt="Woven Mesh" width="260"/>
+      <div align="center"><code>kaust_woven</code></div>
+    </td>
+    <td align="center">
+      <img src="websites/assets/images/3L_hilbert_aligned_20um.png" alt="Hilbert Fractal (Aligned-Z)" width="260"/>
+      <div align="center"><code>hilbert_aligned</code></div>
+    </td>
+  </tr>
+</table>
+
+## Evaluation and Baselines
+
+All metrics below are from the unified 45 nm FreePDK45 (`freepdk45_m1_m3`, $\varepsilon_r = 2.5$) benchmark in [websites/data/momcap_data.json](websites/data/momcap_data.json). Full size-scaling tables and additional plots are available in [REPORT.md](REPORT.md).
+
+### 3-Layer 20×20 µm Benchmark Highlights
+
+| Topology | Display Name | Family | $C_{\text{total}}$ (fF) | Density (fF/µm²) | Density / Layer | $R_s$ (Ω) | $Q$ @ 5 GHz | $C_{\text{total}} / C_{\text{sub}}$ |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `decl_chebyshev_zero_jitter_3L` | Chebyshev Zero-Jitter | AI Declarative IR | 963.92 | 2.410 | **0.803** | 0.048 | 692.1 | 48.4 |
+| `decl_chebyshev_tight_3L` | Chebyshev Tight-Rail | AI Declarative IR | 962.84 | 2.407 | **0.802** | 0.047 | 698.0 | **49.2** |
+| `decl_archimedean_spiral_mst_3L` | Archimedean Spiral MST | AI Declarative IR | 929.24 | 2.323 | **0.774** | 0.048 | 718.0 | 46.6 |
+| `decl_chebyshev_3col_tight_3L` | Chebyshev 3-Col. Tight-Rail | AI Declarative IR | 870.76 | 2.177 | **0.726** | 0.021 | 1,735.2 | 45.9 |
+| `dual_spiral` | Dual Spiral | Symmetric Spirals | — | — | **0.516** | — | 4,096.5 | 35.0 |
+| `native_pitch_comb` | Lateral-Flux Comb | Parallel & Vernier Combs | — | — | **0.504** | 0.345 | 5,773.1 | 35.2 |
+| `decl_uct_comb_44x44_zalign_3L` | Aligned-Z 44×44 Comb Cell | AI Declarative IR | — | — | **0.530** | — | 34,073.4 | 32.4 |
+| `kaust_woven` | Woven Mesh | Woven & 3D Lattices | — | — | **0.453** | 0.051 | 33,957.7 | 33.5 |
+| `hilbert_aligned` | Hilbert Fractal (Aligned-Z) | Space-Filling Curves & Trees | — | — | **0.156** | — | **168,609.4** | 10.1 |
+| `sa_voxel_q_factor` | SA Voxel (Q-Opt.) | Parallel & Vernier Combs | — | — | **0.045** | — | **423,811.7** | 3.8 |
+
+### Asymptotic Footprint Scaling (10×10 → 100×100 µm)
+
+| Topology | Display Name | 10×10 µm Density / L | 20×20 µm Density / L | 50×50 µm Density / L | 100×100 µm Density / L | 100×100 µm $C_{\text{total}}$ (fF) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| `decl_chebyshev_zero_jitter_3L` | Chebyshev Zero-Jitter | 0.701 | 0.803 | 0.803 | **0.803** | 24,098.00 |
+| `decl_chebyshev_4col_tight_3L` | Chebyshev 4-Col. Tight-Rail | — | 0.696 | 0.696 | **0.696** | 20,888.00 |
+| `decl_moire_6col_tight_3L` | Moiré 6-Col. Tight-Rail | — | 0.636 | 0.636 | **0.636** | 19,078.00 |
+| `decl_hilbert_dual_3L` | Dual Hilbert L-System | 0.622 | — | 0.633 | **0.633** | 18,652.31 |
+| `native_pitch_comb` | Lateral-Flux Comb | 0.554 | — | 0.579 | **0.582** | 17,509.09 |
+| `dual_spiral` | Dual Spiral | 0.556 | — | 0.579 | **0.582** | 17,424.32 |
+| `dense_tab_comb` | Dense-Tab Comb | 0.559 | — | 0.576 | **0.579** | 17,399.98 |
+
+![Capacitance Density vs Size](outputs/scaling/scaling_density_vs_size.svg)
+
+### Literature Context (1998–2026)
+
+| Authors | Year | Venue | Focus |
+| :--- | :---: | :--- | :--- |
+| Samavati et al. | 1998 | IEEE JSSC | Foundational lateral-flux & fractal perimeter scaling |
+| Aparicio & Hajimiri | 2002 | IEEE JSSC | Theoretical density/matching bounds for BEOL MOM |
+| Gimeno et al. | 2009 | Spanish Conf. Electron Devices | Hilbert curve lateral flux density & parasitics |
+| Charania et al. | 2013 | IEEE TVLSI | $R_s$, $Q$, and decoupling impedance trade-offs |
+| Chien & Hsu | 2016 | IEEE TED | Chord-fractal perimeter enhancement |
+| Akhendra Kumar & Bheema Rao | 2016 | Electronics Letters | RF $Q$ and SRF optimization with fractal spirals |
+| Omran et al. | 2016 | IEEE TCAS-I | Sub-fF matching for mixed-signal SAR ADCs |
+| Chen et al. | 2017 | DATE | Mortise-tenon unit cell for SAR-ADC arrays |
+| Chou et al. | 2017 | IEEE TVLSI | Common-centroid 3D routing for data converters |
+| Wang et al. | 2020 | ACM/IEEE DAC | Automated adaptive MOM layout generation |
+| Huang, Li et al. | 2021 | IEEE ISCAS | Parameterized spiral MOM for density vs. precision |
+| Ray et al. | 2022 | IEEE TED | Moore fractal MOM in RF active filter |
+| **This Work** | **2026** | **ICAS Journal (Target)** | Unified 1–3L 45 nm benchmark, 3D Pareto (density/L, $Q$, $C/C_{\text{sub}}$), iso-Pareto IP diversity |
 
 ## Requirements
 
@@ -77,7 +180,7 @@ python examples/explore_1_to_3_layers.py --stackup freepdk45_m1_m3 --out-dir out
 
 ### 3. Run the size-scaling study
 
-Run the 10×10 µm to 100×100 µm size-scaling benchmark and regenerate [REPORT.md](REPORT.md) and plots under `outputs/scaling/`:
+Run the `10×10 µm` to `100×100 µm` size-scaling benchmark and regenerate [REPORT.md](REPORT.md) and plots under `outputs/scaling/`:
 
 ```bash
 python examples/study_size_scaling.py
@@ -120,23 +223,6 @@ python3 .agents/skills/capacitor/scripts/gds_chunks.py split outputs --untrack
 python3 .agents/skills/capacitor/scripts/gds_chunks.py restore outputs
 ```
 
-## Evaluation and baselines
-
-Full size-scaling tables (10×10 µm through 100×100 µm on `freepdk45_m1_m3`) and KLayout layout renders are documented in [REPORT.md](REPORT.md). Key 50×50 µm 3L surrogate baselines:
-
-| Layers | Topology | Actual Area (µm²) | $C_{\text{total}}$ (fF) | Density (fF/µm²) | $C_{\text{lat}}$ (%) | $C_{\text{area}}$ (%) | $C_{\text{fringe}}$ (%) | $R_s$ (Ω) | $Q$ @ 5 GHz |
-| :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1L | `fingers_aligned` | 2499.3 | 1342.30 | **0.537** | 87.1% | 0.0% | 12.9% | 1.52 | 15.6 |
-| 2L | `fingers_aligned` | 2502.5 | 2550.46 | **1.019** | 82.1% | 0.0% | 17.9% | 0.72 | 17.3 |
-| 3L | `fingers_alternating` | 2502.5 | 4298.28 | **1.718** | 73.7% | 10.7% | 15.6% | 0.48 | 15.4 |
-| 3L | `fingers_aligned` | 2502.5 | 3928.58 | **1.570** | 80.9% | 0.0% | 19.1% | 0.48 | 16.8 |
-| 3L | `cross_alternating` | 2634.7 | 1985.10 | **0.753** | 44.9% | 27.3% | 27.8% | 0.02 | 958.6 |
-| 3L | `peano_alternating` | 2335.6 | 1721.52 | **0.737** | 47.4% | 21.3% | 31.2% | 0.01 | 1974.5 |
-| 3L | `hilbert_alternating` | 2552.0 | 1787.98 | **0.701** | 49.6% | 22.1% | 28.3% | 0.01 | 1753.4 |
-| 3L | `voxel_woven` | 2458.9 | 1709.94 | **0.695** | 71.2% | 3.8% | 24.9% | 0.01 | 2673.1 |
-
-![Capacitance Density vs Size](outputs/scaling/scaling_density_vs_size.svg)
-
 ## Project layout
 
 ```text
@@ -146,25 +232,25 @@ fractal-capacitor/
 │   └── scripts/
 │       ├── gds_chunks.py
 │       └── run_capacitor_pipeline.py
-├── .gitignore
-├── pyproject.toml
-├── LICENSE
-├── README.md
-├── REPORT.md
 ├── examples/
 │   ├── explore_1_to_3_layers.py
 │   └── study_size_scaling.py
+├── publications/
 ├── src/momcap/
 │   ├── __init__.py
-│   ├── stackup.py
+│   ├── ablation.py
+│   ├── database.py
 │   ├── drc.py
-│   ├── surrogate.py
-│   ├── optimize.py
 │   ├── export_gds.py
+│   ├── optimize.py
+│   ├── plot_style.py
 │   ├── render_gds.py
+│   ├── stackup.py
+│   ├── surrogate.py
 │   ├── geometry/
 │   │   ├── base.py
 │   │   ├── compact_comb.py
+│   │   ├── declarative.py
 │   │   ├── dense_tab_comb.py
 │   │   ├── dual_spiral.py
 │   │   ├── fingers.py
@@ -180,9 +266,19 @@ fractal-capacitor/
 │       ├── devicecad_backend.py
 │       └── openems_backend.py
 ├── tests/
+│   ├── test_declarative_and_db.py
 │   ├── test_geometry_drc.py
 │   └── test_surrogate_and_solvers.py
-└── outputs/
+├── websites/
+│   ├── index.html
+│   ├── app.js
+│   ├── styles.css
+│   ├── data/momcap_data.json
+│   └── assets/images/
+├── LICENSE
+├── pyproject.toml
+├── README.md
+└── REPORT.md
 ```
 
 ## Development
